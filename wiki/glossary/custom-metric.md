@@ -3,8 +3,8 @@ title: Custom Metric
 category: glossary
 tags: [cloudwatch, metrics, observabilidad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.01 CloudWatch — Architecture Concepts.md", "raw/notas curso mejorado/07 Monitoring and logging/07.02 CloudWatch Data (Namespace, Datapoint, Metric, Dimensions).md"]
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.01 CloudWatch — Architecture Concepts.md", "raw/notas curso mejorado/07 Monitoring and logging/07.02 CloudWatch Data (Namespace, Datapoint, Metric, Dimensions).md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md"]
+updated: 2026-10-18
 ---
 
 # Custom Metric
@@ -20,6 +20,7 @@ Todo lo que no publica un servicio de AWS de forma nativa: memoria de una EC2 (v
 - [[CloudWatch]] — arquitectura (agent/API) y costos
 - [[observability-costs]] — cada combinación métrica + [[dimension]] se factura aparte
 - [[CloudWatchLogs]] — los metric filters publican custom metrics
+- [[Lambda]] — Embedded Metric Format (EMF): métricas propias escritas como logs JSON
 - También en: [[dva-troubleshooting]] · [[high-resolution-metric]] · [[metric-filter]] · [[percentile]]
 
 ## Dato de examen

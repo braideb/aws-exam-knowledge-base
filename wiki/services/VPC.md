@@ -235,7 +235,7 @@ Recorrido de un paquete desde una private subnet: la instancia envía con su IP 
 - **Tipos de conectividad**: **Public** (default; sale a internet vía IGW) y **Private** (sin EIP; para llegar a otras VPCs u on-premises vía Transit Gateway/VGW — si lo mandás al IGW, se descarta).
 - **Modo regional** (lanzado en nov-2025): un **único NAT GW regional** que se **expande y contrae solo** entre las AZs donde hay ENIs (hasta 60 min para expandirse a una AZ nueva), **no necesita public subnet**, trae su propia route table hacia el IGW, hasta 32 IPs por AZ. No soporta NAT privado. El NAT GW clásico pasa a llamarse **zonal**.
 - No se puede rutear hacia un NAT GW **a través de un peering** (cliente → peering → NAT → internet no funciona), ni desde VPN/Direct Connect vía VGW (sí vía Transit Gateway).
-- Uso frecuente en DVA: una **Lambda dentro de una VPC** no tiene internet → hay que ponerla en private subnets con ruta a un NAT GW.
+- Uso frecuente en DVA: una **[[Lambda]] dentro de una VPC** no tiene internet → hay que ponerla en private subnets con ruta a un NAT GW.
 
 > ⚠️ Outdated (curso): la **tabla** NAT instance vs NAT Gateway del curso todavía dice "escala hasta 45 Gbps" (el cuerpo de la nota ya se corrigió a 100 Gbps) → la doc actual dice 5 Gbps con escalado automático a 100 Gbps. La versión vieja de la nota decía que era "el único servicio que usa Elastic IPs" → falso, también se asocian a instancias y ENIs (ya corregido en el curso). "El NAT GW es AZ resilient y hay que poner uno por AZ" → sigue valiendo para el **zonal**, pero ahora existe el **regional**.
 

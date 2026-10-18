@@ -18,7 +18,7 @@ Los dos guardan secretos cifrados con [[KMS]] y se leen con permisos de [[IAM]].
 | Para qué | **Configuración** y secretos simples | **Secretos** (credenciales, API keys, certificados) |
 | Tipos | String, StringList, SecureString | Secretos (texto o JSON con varios pares clave/valor) |
 | Cifrado | Opcional (solo **SecureString** usa KMS) | **Siempre** con KMS |
-| **Rotación automática** | ❌ No | ✅ Sí: con **Lambda** o *managed rotation* (RDS, Aurora, Redshift, DocumentDB) |
+| **Rotación automática** | ❌ No | ✅ Sí: con **[[Lambda]]** o *managed rotation* (RDS, Aurora, Redshift, DocumentDB) |
 | Tamaño | Standard **4 KB**, Advanced **8 KB** | Secretos más grandes (certificados) ¹ |
 | Costo | **Standard gratis** (10.000 parámetros); Advanced y high-throughput de pago | Por **secreto/mes** y por **cada 10.000 llamadas** a la API |
 | Versionado | Últimas **100 versiones** ¹ | Versiones con **staging labels** ¹ |

@@ -3,8 +3,8 @@ title: IAM (Identity and Access Management)
 category: service
 tags: [iam, seguridad, users, groups, roles, sts, federacion, access-keys]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/02 Fundamentos y cuenta AWS/02.03 IAM — Conceptos básicos.md", "raw/notas curso mejorado/02 Fundamentos y cuenta AWS/02.04 IAM Access Keys.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.02 IAM Users.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.04 Restricciones y datos útiles de IAM.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.05 IAM Groups.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.06 IAM Roles.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.07 Cuándo usar IAM Roles - los cinco escenarios.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.08 Service-Linked Roles.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.09 Security Token Service (STS).md", "raw/doc oficial/IAM users - AWS Identity and Access Management.md", "raw/doc oficial/IAM roles - AWS Identity and Access Management.md", "raw/doc oficial/Temporary security credentials in IAM - AWS Identity and Access Management.md", "raw/doc oficial/Using AWS Identity and Access Management Access Analyzer - AWS Identity and Access Management.md", "raw/notas curso mejorado/09 Advanced EC2/09.03 EC2 Instance Roles e Instance Profiles.md", "raw/notas curso mejorado/10 Databases (SQL)/10.12 RDS IAM Authentication.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/02 Fundamentos y cuenta AWS/02.03 IAM — Conceptos básicos.md", "raw/notas curso mejorado/02 Fundamentos y cuenta AWS/02.04 IAM Access Keys.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.02 IAM Users.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.04 Restricciones y datos útiles de IAM.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.05 IAM Groups.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.06 IAM Roles.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.07 Cuándo usar IAM Roles - los cinco escenarios.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.08 Service-Linked Roles.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.09 Security Token Service (STS).md", "raw/doc oficial/IAM users - AWS Identity and Access Management.md", "raw/doc oficial/IAM roles - AWS Identity and Access Management.md", "raw/doc oficial/Temporary security credentials in IAM - AWS Identity and Access Management.md", "raw/doc oficial/Using AWS Identity and Access Management Access Analyzer - AWS Identity and Access Management.md", "raw/notas curso mejorado/09 Advanced EC2/09.03 EC2 Instance Roles e Instance Profiles.md", "raw/notas curso mejorado/10 Databases (SQL)/10.12 RDS IAM Authentication.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.10 Lambda Resource Policies.md"]
+updated: 2026-10-18
 ---
 
 # IAM — Identity and Access Management
@@ -120,7 +120,7 @@ Las tres primeras son las que hay que reconocer en el examen. `GetCallerIdentity
 
 Notas de cada uno que caen en el examen:
 
-- **(1) Es siempre el mismo patrón con nombres distintos**: *execution role* en Lambda, *[[instance-profile|instance profile]]* en EC2, *[[task-role|task role]]* en [[ECS]] ([[irsa|IRSA / Pod Identity]] en [[EKS]]), *service role* en CodeBuild o [[wiki/services/CloudFormation]]. Y **la aplicación no cambia nada**: los SDK recorren su cadena de credenciales y terminan tomando las del rol — migrar de access keys a rol suele ser **borrar la configuración de credenciales** y adjuntar el rol.
+- **(1) Es siempre el mismo patrón con nombres distintos**: *execution role* en Lambda, *[[instance-profile|instance profile]]* en EC2, *[[task-role|task role]]* en [[ECS]] ([[irsa|IRSA / Pod Identity]] en [[EKS]]), *service role* en [[CodeBuild]] o [[wiki/services/CloudFormation]]. Y **la aplicación no cambia nada**: los SDK recorren su cadena de credenciales y terminan tomando las del rol — migrar de access keys a rol suele ser **borrar la configuración de credenciales** y adjuntar el rol.
 - **(2) Break glass no es una feature de AWS**, es un **patrón**: rol con permisos elevados + trust policy que dice quién lo asume + fricción deliberada (MFA) + una **alerta automática** (Slack/PagerDuty) cada vez que alguien lo asume, para que "romper el vidrio" no pase desapercibido. Ventaja sobre dar permisos altos permanentes: el acceso **se vence solo** y [[CloudTrail]] registra tanto el `AssumeRole` como todo lo que se hizo después.
 - **(5) Object Owner**: cuando tus usuarios suben objetos al bucket del partner **asumiendo un rol de la cuenta del partner**, los objetos quedan siendo **propiedad del partner** — así se evita el problema clásico de "subí un archivo al bucket de otro y ni el dueño puede leerlo" (ver [[S3]]).
 
@@ -174,7 +174,7 @@ Relacionado: `iam:PassRole` = permiso para *entregarle* un rol a un servicio (co
 - Máximo **2 por user** (para rotar sin downtime: crear nueva → migrar → verificar → **desactivar** la vieja y esperar → borrar; si algo se rompe, se **reactiva** la vieja — desactivar es reversible, borrar no).
 - La **Secret Access Key se muestra una sola vez**.
 - Regla de oro: si algo corre **dentro de AWS**, usar **roles**, no access keys.
-- Otros tipos de credencial de un user: SSH keys (CodeCommit) y server certificates (usar **ACM** salvo en regions que ACM no soporta). Configuración de uso en la CLI: ver [[aws-cli]].
+- Otros tipos de credencial de un user: SSH keys (CodeCommit) y server certificates (usar **[[ACM]]** salvo en regions que ACM no soporta). Configuración de uso en la CLI: ver [[aws-cli]].
 - Un user creado por **CLI/API nace sin ninguna credencial**; desde la consola hay que elegir al menos password o access keys. Desactivar la password (consola) **no** afecta sus access keys ni sus permisos.
 - Alternativa reciente a las access keys para personas: **`aws login`** — la CLI/SDK se autentica con las credenciales de consola del user (requiere el permiso `SignInLocalDevelopmentAccess`).
 - Si una app usa credenciales de un IAM user (*service account*): **nunca embeber las keys en el código** — los SDK/CLI las leen de ubicaciones conocidas; mejor aún, un rol.
@@ -244,6 +244,8 @@ Como IAM es **global**, estos límites son **por cuenta, no por region**: no pod
 - [[RDS]] — **IAM database authentication**: un user o role con `rds-db:connect` genera un token de 15 minutos que reemplaza a la contraseña de la base. Autentica, pero no autoriza: los permisos dentro de la base siguen siendo del usuario local.
 - [[S3]] — bucket policies (resource) vs. identity policies.
 - [[CloudTrail]] — audita cada AssumeRole y llamada de API.
+- [[Lambda]] — execution role (salida) vs resource policy (entrada): [[execution-role-vs-resource-policy]].
+- [[CodeCommit]] — Git credentials y SSH keys de IAM users; Deny con `codecommit:References` para proteger `main`.
 
 ## Gotchas y trampas del examen
 

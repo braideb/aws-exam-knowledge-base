@@ -39,7 +39,7 @@ La línea de corte depende del modelo de servicio. Con **[[iaas|IaaS]]** ([[EC2]
 
 - Parchear el SO de una EC2 → **tuyo** (IaaS).
 - Parchear el motor de [[RDS]] → AWS aplica, vos elegís la ventana.
-- Parchear Lambda/DynamoDB → **AWS** (managed/[[serverless]]).
+- Parchear [[Lambda]]/DynamoDB → **AWS** (managed/[[serverless]]).
 - Configurar un Security Group → **siempre tuyo**.
 - Seguridad física del datacenter → **siempre AWS**.
 

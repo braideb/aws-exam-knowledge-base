@@ -2,8 +2,8 @@
 
 > Índice de todas las **demos prácticas** del curso (learn.cantrill.io), extraídas de las notas de `raw/notas curso mejorado/`. Cada demo linkea a la página wiki relacionada. El LLM lo actualiza cuando se ingestan notas nuevas con demos.
 
-**Última actualización:** 2026-10-10
-**Total de demos:** 63
+**Última actualización:** 2026-10-18
+**Total de demos:** 88
 
 ---
 
@@ -130,6 +130,46 @@
 | Custom Resources — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/28338903 | [[wiki/services/CloudFormation]] |
 | Custom Resources — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/29652962 | [[wiki/services/CloudFormation]] |
 
+## Route 53 y CloudFront (módulo 13)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| Health checks | https://learn.cantrill.io/courses/1101194/lectures/27832823 | [[Route53]] |
+| Using R53 and failover routing — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/27876488 | [[route53-routing-policies]] |
+| Using R53 and failover routing — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/30416859 | [[route53-routing-policies]] |
+| CloudFront behaviours *(muy recomendable)* | https://learn.cantrill.io/courses/1101194/lectures/27887477 | [[cloudfront-caching]] |
+| Origin types and origin architecture | https://learn.cantrill.io/courses/1101194/lectures/27887480 | [[CloudFront]] |
+| Adding a CDN to a static website — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/27887481 | [[CloudFront]] |
+| Adding a CDN to a static website — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/27887482 | [[CloudFront]] |
+| Adding an alternate CNAME and SSL | https://learn.cantrill.io/courses/1101194/lectures/29963892 | [[ACM]] |
+| Using Origin Access Control (OAC) | https://learn.cantrill.io/courses/1101194/lectures/27887490 | [[CloudFront]] |
+
+## Lambda (módulo 14)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| Uso general de Lambda | https://learn.cantrill.io/courses/1101194/lectures/30176082 | [[Lambda]] |
+| Aliases y versiones en Lambda | https://learn.cantrill.io/courses/1101194/lectures/30200149 | [[lambda-versions-and-aliases]] |
+| Environment variables | https://learn.cantrill.io/courses/1101194/lectures/28014605 | [[Lambda]] |
+| Monitoring, logging and tracing | https://learn.cantrill.io/courses/1101194/lectures/28014607 | [[Lambda]] |
+| Acceso a recursos privados de VPC con TheCatAPI — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/30169430 | [[lambda-in-vpc]] |
+| Acceso a recursos privados de VPC con TheCatAPI — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/30169431 | [[lambda-in-vpc]] |
+| Lambda layers | https://learn.cantrill.io/courses/1101194/lectures/28014613 | [[Lambda]] |
+
+## Developer Tools CI/CD (módulo 15)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| CodeCommit | https://learn.cantrill.io/courses/1101194/lectures/30415185 | [[CodeCommit]] |
+| CatPipeline Stage 0 — intro | https://learn.cantrill.io/courses/1101194/lectures/40856332 | [[ci-cd]] |
+| CatPipeline Stage 1 — CodeCommit | https://learn.cantrill.io/courses/1101194/lectures/40856333 | [[CodeCommit]] |
+| CatPipeline Stage 2 — build a Docker image w/ CodeBuild — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/40856334 | [[CodeBuild]] |
+| CatPipeline Stage 2 — build a Docker image w/ CodeBuild — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/40856335 | [[CodeBuild]] |
+| CatPipeline Stage 3 — joining the dots (pipeline) | https://learn.cantrill.io/courses/1101194/lectures/40856336 | [[CodePipeline]] |
+| CatPipeline Stage 4 — deploy our container w/ CodeDeploy — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/40856337 | [[CodeDeploy]] |
+| CatPipeline Stage 4 — deploy our container w/ CodeDeploy — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/40856338 | [[CodeDeploy]] |
+| CatPipeline Stage 5 — cleanup | https://learn.cantrill.io/courses/1101194/lectures/40856339 | [[ci-cd]] |
+
 ---
 
 ## Demos pendientes según las notas
@@ -149,3 +189,9 @@ Del módulo 10 (Databases SQL), las demos de **splitting de WordPress** y de **m
 Del módulo 11 (Advanced Storage), la demo de **implementación de EFS** (2 partes) tiene los comandos transcritos (`amazon-efs-utils`, línea en `/etc/fstab` con `tls`, montaje en dos instancias; ver [[11.03 Demostración - Implementación de EFS]]). Ojo: estos links usan otro curso (`courses/3028179`), no el `1101194` del resto. FSx for Windows y FSx for Lustre no traen demos.
 
 Del módulo 12 (CloudFormation), la demo de **cfn-signal / cfn-init / cfn-hup** tiene **los tres templates YAML completos** transcritos (ver [[12.11 Demostración - cfn-signal, cfn-init y cfn-hup]]), y la de **custom resources** trae el template + la Lambda en Python (ver [[12.18 Custom Resources]]). Las de **non-portable template** (partes 1 y 2) usan el curso `3028179`, como las de EFS. **Template v2 Portable** y **change sets** solo tienen el link y capturas descritas en la nota.
+
+Del módulo 13 (Route 53 y CloudFront), ninguna demo trae pasos transcritos: son solo links, y en algunos casos hay capturas descritas (por ejemplo, la arquitectura de *Adding a CDN to a static website* en [[13.19 AWS Certificate Manager (ACM)]]). La clase de **origin types** es una demo, y la nota la reemplaza por material de estudio ([[13.18 Origin Types and Architecture]]).
+
+Del módulo 14 (Lambda), la demo de **Lambda en VPC con EFS (TheCatAPI)** tiene **el lab completo** transcrito: stages 1A–1K, CloudFormation de 1 clic, EFS access point, red de la función, código Python y schedule de EventBridge (ver [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]). La de **monitoring** trae las capturas descritas; la de **layers** empieza a la mitad de la clase.
+
+Del módulo 15 (CI/CD), la serie **CatPipeline** (stages 0–5) tiene **todos los pasos** transcritos en un solo archivo: SSH key de CodeCommit, ECR, build project, inline policy, los dos buildspecs, el pipeline, ALB, cluster Fargate, task definition, service y deploy stage (ver [[15.06 Demostración - CatPipeline]]). El **Stage 5 (cleanup)** solo tiene el link. La demo de **CodeCommit** se apoya en capturas de la consola (ver [[15.02 AWS CodeCommit]]).

@@ -3,8 +3,8 @@ title: Execution role
 category: glossary
 tags: [lambda, iam, roles, permisos]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.11 Lambda en una VPC.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.11 Lambda en una VPC.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.10 Lambda Resource Policies.md"]
+updated: 2026-10-18
 ---
 
 # Execution role
@@ -20,6 +20,10 @@ Cuando Lambda invoca una función, asume ese role y le entrega a tu código [[te
 - [[lambda-in-vpc]] — necesita `AWSLambdaVPCAccessExecutionRole` para crear y borrar sus ENIs
 - [[IAM]] — escenarios de uso de roles
 - [[XRay]] — el execution role de una Lambda necesita `xray:PutTraceSegments` para enviar traces
+- [[Lambda]] — logs (`AWSLambdaBasicExecutionRole`), X-Ray (`AWSXRayDaemonWriteAccess`), VPC (`AWSLambdaVPCAccessExecutionRole`)
+- [[execution-role-vs-resource-policy]] — qué puede hacer la función vs quién puede invocarla
+- [[lambda-invocation-models]] — los event source mappings leen el origen con el execution role
+- [[cloudfront-functions-vs-lambda-edge]] — Lambda@Edge exige confiar también en `edgelambda.amazonaws.com`
 - También en: [[dva-development]] · [[dva-security]] · [[Organizations]] · [[ECS]] · [[task-role]] · [[SSMParameterStore]] · [[SecretsManager]] · [[EFS]] (Lambda que monta EFS necesita permisos de VPC) · [[dva-troubleshooting]] · [[ECR]]
 
 ## Dato de examen

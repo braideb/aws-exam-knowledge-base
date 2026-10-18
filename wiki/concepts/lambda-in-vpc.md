@@ -3,15 +3,17 @@ title: Lambda en una VPC
 category: concept
 tags: [lambda, vpc, networking, serverless, dva-development]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.11 Lambda en una VPC.md", "raw/doc oficial/Using Amazon RDS Proxy with AWS Lambda.md", "raw/doc oficial/Using the Amazon RDS Data API.md", "raw/notas curso mejorado/11 Advanced Storage/11.02 EFS — Performance, Throughput y Storage Classes.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.11 Lambda en una VPC.md", "raw/doc oficial/Using Amazon RDS Proxy with AWS Lambda.md", "raw/doc oficial/Using the Amazon RDS Data API.md", "raw/notas curso mejorado/11 Advanced Storage/11.02 EFS — Performance, Throughput y Storage Classes.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.06 Demostración - Lambda en VPC con EFS (TheCatAPI).md"]
+updated: 2026-10-18
 ---
 
 # Lambda en una VPC
 
 > ⚠️ **Fuente pendiente de revisión:** la sección del curso [[05.11 Lambda en una VPC]] está marcada por el humano como *"(Pendiente a revisar)"* (2026-09-23) y esta página todavía **no se contrastó con doc oficial** (no hay clippings del tema en `raw/doc oficial/`). Tratar los datos finos con cautela hasta cerrar esa revisión.
 
-> Esta página cubre **el ángulo de red** de Lambda, que es lo que el curso desarrolló hasta acá. La página de servicio completa de Lambda (concurrencia, layers, destinations, ciclo de vida de eventos) sigue pendiente — es el hueco #1 de [[dva-development]].
+> ✅ **Actualización 2026-10-18:** la demo del módulo 14 ([[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]) confirma lo central de esta página: ENIs en subnets privadas, salida por NAT, `AWSLambdaVPCAccessExecutionRole` y Hyperplane ENIs. La sección 05.11 sigue marcada como pendiente de revisión por el humano.
+
+> Esta página cubre **el ángulo de red** de Lambda. El resto del servicio (ciclo de vida, concurrencia, layers, destinations, versiones) vive en el hub [[Lambda]].
 
 ## Definición
 
@@ -45,7 +47,24 @@ El [[execution-role|execution role]] necesita permisos de EC2 para crear y borra
 
 Las ENIs y, sobre todo, las **IPs libres de las subnets**, son un recurso finito. Si la subnet se queda sin direcciones disponibles, las invocaciones fallan con errores del estilo **`ENILimitReached`**. Por eso conviene darle subnets con espacio de sobra y en **varias AZs**.
 
-> Dato fino: hoy Lambda usa **Hyperplane ENIs** compartidas, así que conectar una función a una VPC ya casi no agrega latencia de arranque (antes sí era un problema conocido).
+> Dato fino: desde 2019 Lambda usa **[[hyperplane-eni|Hyperplane ENIs]]** compartidas por combinación de subnet y security group, así que conectar una función a una VPC ya casi no agrega latencia de arranque (antes sí era un problema conocido).
+
+### "¿Corre dentro de la VPC o se conecta?"
+
+La función **sigue corriendo en la infraestructura de Lambda**: se **conecta** a la VPC mediante ENIs, y su tráfico sale **desde las subnets** configuradas. Por eso, al guardar la config de red, la consola muestra *Updating the function…* mientras asigna las ENIs (*curso, demo 14.06*).
+
+### EFS montado en la función (demo TheCatAPI)
+
+La demo del curso: una función `catdownloader` conectada a las subnets privadas de una VPC con NAT Gateways. Baja imágenes de TheCatAPI a un **[[EFS]]** compartido con dos servidores web EC2, invocada por un **schedule de [[EventBridge]] cada 2 minutos**.
+
+1. Crear un **EFS access point**: identidad [[posix|POSIX]] fija (UID/GID 1000) para todas las operaciones, y permisos `0777` con los que se crea el directorio raíz si no existe.
+2. Conectar la función a la VPC: subnets privadas + security group.
+3. *Add file system* con el access point y un **local mount path** absoluto bajo `/mnt/` (ej. `/mnt/efs`).
+4. Escribir en `/mnt/efs/…` desde el código.
+
+> **Cleanup:** las ENIs `AWS Lambda VPC ENI-…` pueden tardar en borrarse solas (bug conocido de Lambda en VPC), y eso puede trabar el borrado de la stack.
+
+![[Pasted image 20261018162803.png]]
 
 ## Patrones comunes
 
@@ -68,6 +87,12 @@ Lambda en VPC
 - *"Mi Lambda necesita storage persistente y compartido, más que `/tmp`"* → montar **[[EFS]]**. *(Complemento, doc de Lambda)*: exige **conectarla a la VPC** del file system, un **access point**, una ruta bajo `/mnt/`, el puerto **2049** abierto en los SGs de la función y del mount target, y los permisos de VPC en el [[execution-role]].
 - *"Consultar Aurora desde Lambda sin meterla en la VPC ni manejar conexiones"* → **RDS Data API** (HTTPS, credenciales en [[SecretsManager]]) ([[Aurora]]).
 
+## Demos del curso
+
+- Acceso a recursos privados de una VPC con TheCatAPI (Lambda + EFS + NAT + EventBridge): [parte 1](https://learn.cantrill.io/courses/1101194/lectures/30169430) · [parte 2](https://learn.cantrill.io/courses/1101194/lectures/30169431) — [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)|pasos del lab y código]]
+
+> 📖 Lectura profunda: [[05.11 Lambda en una VPC]] · [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]
+
 ## Ver también
 
-[[VPC]] · [[vpc-endpoints]] · [[nat-gateway-vs-nat-instance]] · [[execution-role]] · [[EFS]] · [[dva-development]]
+[[Lambda]] · [[VPC]] · [[vpc-endpoints]] · [[nat-gateway-vs-nat-instance]] · [[execution-role]] · [[hyperplane-eni]] · [[EFS]] · [[dva-development]]

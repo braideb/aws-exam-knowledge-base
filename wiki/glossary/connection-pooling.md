@@ -13,7 +13,7 @@ updated: 2026-10-03
 
 ## Definición
 
-Abrir una conexión a una base relacional cuesta CPU y memoria, y la base tiene un tope (`max_connections`). Un pool reparte unas pocas conexiones "calientes" entre muchos clientes. En AWS lo da gestionado **RDS Proxy**, clave con **Lambda**, que puede escalar a miles de ejecuciones concurrentes, cada una con su propia conexión. Si un cliente cambia el estado de la sesión, el proxy la **"pinea"** a una conexión y el pool pierde eficiencia ¹.
+Abrir una conexión a una base relacional cuesta CPU y memoria, y la base tiene un tope (`max_connections`). Un pool reparte unas pocas conexiones "calientes" entre muchos clientes. En AWS lo da gestionado **RDS Proxy**, clave con **[[Lambda]]**, que puede escalar a miles de ejecuciones concurrentes, cada una con su propia conexión. Si un cliente cambia el estado de la sesión, el proxy la **"pinea"** a una conexión y el pool pierde eficiencia ¹.
 
 ¹ Complemento de la doc oficial.
 

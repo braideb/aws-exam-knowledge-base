@@ -3,8 +3,8 @@ title: Prefix list
 category: glossary
 tags: [vpc, routing, endpoints, security-groups]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.09 VPC Endpoints.md"]
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.09 VPC Endpoints.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.20 Security - OAI y Custom Origins.md"]
+updated: 2026-10-18
 ---
 
 # Prefix list
@@ -19,6 +19,7 @@ En vez de escribir a mano las decenas de rangos públicos que usa un servicio en
 
 - [[vpc-endpoints]] — el gateway endpoint agrega una ruta cuyo **destino es una prefix list**
 - [[VPC]] — route tables
+- [[CloudFront]] — prefix list administrada `com.amazonaws.global.cloudfront.origin-facing` para abrir el SG del origin solo a CloudFront
 - También en: [[gateway-vs-interface-endpoint]] · [[privatelink]] · [[security-groups-vs-nacls]]
 
 ## Dato de examen

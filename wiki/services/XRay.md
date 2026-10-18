@@ -3,8 +3,8 @@ title: AWS X-Ray
 category: service
 tags: [x-ray, tracing, observabilidad, microservices, troubleshooting]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.07 AWS X-Ray — Service Map.md"]
-updated: 2026-09-28
+sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.07 AWS X-Ray — Service Map.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md"]
+updated: 2026-10-18
 ---
 
 # AWS X-Ray
@@ -67,7 +67,7 @@ En **todos** los casos hacen falta **permisos IAM** para enviar datos: `xray:Put
 ## Integración con otros servicios
 
 - [[CloudWatch]] — las trazas se consultan desde la consola de CloudWatch, junto a métricas y logs.
-- Lambda — el caso más preguntado: con active tracing solo falta el permiso en el execution role. (Sin página de servicio todavía; el ángulo de red está en [[lambda-in-vpc]].)
+- [[Lambda]] — el caso más preguntado: **active tracing** (`--tracing-config Mode=Active`), Lambda corre el daemon por vos; el execution role necesita `AWSXRayDaemonWriteAccess`; variables `_X_AMZN_TRACE_ID`, `AWS_XRAY_DAEMON_ADDRESS`, `AWS_XRAY_CONTEXT_MISSING`. Para la traza punta a punta, activar tracing también en el servicio que invoca (API Gateway) *(módulo 14, [[14.05 Monitoring, Logging y Tracing]])*.
 - [[EC2]] — requiere daemon + IAM role (igual que el CloudWatch Agent).
 - [[dva-troubleshooting]] — la Task 2 del dominio pide explícitamente **annotations para tracing**.
 

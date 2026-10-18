@@ -69,7 +69,7 @@ Existe el **Gateway Load Balancer Endpoint**, que redirige tráfico hacia applia
 - *"Llegar a un servicio de AWS desde on-premises"* o *"sin tocar la app"* → **Interface Endpoint** + private DNS.
 - *"¿Qué tipo soporta DynamoDB?"* → **solo Gateway**. S3 soporta los dos.
 - *"Limitar a qué buckets se puede llegar por el endpoint"* → [[endpoint-policy|endpoint policy]].
-- Una Lambda en VPC que debe hablar con DynamoDB sin salir a internet → Gateway Endpoint ([[lambda-in-vpc]]).
+- Una [[Lambda]] en VPC que debe hablar con DynamoDB sin salir a internet → Gateway Endpoint ([[lambda-in-vpc]]).
 - *"La rotación de Secrets Manager falla con timeout y la base está en subnets privadas"* → la Lambda de rotación corre en la VPC y no llega a la API: falta un **Interface Endpoint** de Secrets Manager (o un NAT) ([[SecretsManager]]).
 
 ## Ver también

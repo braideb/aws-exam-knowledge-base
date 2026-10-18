@@ -13,7 +13,7 @@ updated: 2026-09-28
 
 ## Definición
 
-El examen usa la distinción como pista: **real time** = cada evento se procesa apenas llega (Lambda, Kinesis Data Streams); **near real time** = se junta un buffer y se entrega en lote (el ejemplo canónico es **Firehose**, que en el curso bufferiza 60 s). Por debajo de ambos quedan los procesos que tardan minutos u horas y **no** son real time en ningún sentido.
+El examen usa la distinción como pista: **real time** = cada evento se procesa apenas llega ([[Lambda]], Kinesis Data Streams); **near real time** = se junta un buffer y se entrega en lote (el ejemplo canónico es **Firehose**, que en el curso bufferiza 60 s). Por debajo de ambos quedan los procesos que tardan minutos u horas y **no** son real time en ningún sentido.
 
 | Latencia | Ejemplos |
 |---|---|

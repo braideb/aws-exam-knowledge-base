@@ -2,9 +2,9 @@
 
 > El LLM mantiene este archivo actualizado en cada ingest. Leer primero al responder queries.
 
-**Total de páginas:** 196 (69 de conocimiento + 124 términos de glosario + 3 de examen)
-**Fuentes ingestadas:** notas del curso **completas (162/162 secciones, módulos 01–12)** + 135 clippings de doc oficial (1 descartado, ver abajo)
-**Última actualización:** 2026-10-10
+**Total de páginas:** 224 (86 de conocimiento + 135 términos de glosario + 3 de examen)
+**Fuentes ingestadas:** notas del curso **completas (205/205 secciones, módulos 01–15)** + 135 clippings de doc oficial (1 descartado, ver abajo)
+**Última actualización:** 2026-10-18
 
 ---
 
@@ -21,7 +21,7 @@
 | [[VPC]] | Virtual Private Cloud | Default vs custom, CIDR/IPv6, subnets, DNS/DHCP, route tables, IGW, SGs y NACLs, NAT Gateway (zonal/regional), NAT64 |
 | [[KMS]] | Key Management Service | KMS keys, DEKs, envelope encryption, key policies, rotación |
 | [[Organizations]] | AWS Organizations | Estructura, consolidated billing, SCPs |
-| [[Route53]] | Route 53 | Hosted zones, tipos de record DNS, TTL, alias |
+| [[Route53]] | Route 53 | Hub DNS: registrar vs hosting, public/private hosted zones, split-view, Resolver endpoints, records, TTL, alias, health checks; delega las routing policies en [[route53-routing-policies]] |
 | [[wiki/services/CloudFormation]] | CloudFormation | Hub IaC: templates y stacks, lifecycle, StackSets, DeletionPolicy, stack roles (PassRole), change sets, custom resources; delega en los 3 conceptos y la comparación de abajo |
 | [[CloudWatch]] | CloudWatch | Arquitectura (endpoint público, agent), namespaces, metrics, dimensions, resolution y retención, statistics, alarms (M of N, high resolution) |
 | [[CloudWatchLogs]] | CloudWatch Logs | Log groups/streams, CloudWatch Agent en EC2, metric filters, retención, export a S3, subscriptions, agregación multi-cuenta |
@@ -34,7 +34,14 @@
 | [[ECS]] | Elastic Container Service | Cluster, task/container definitions, service, los 3 roles, scaling en dos capas, placement, rolling vs blue/green |
 | [[ECR]] | Elastic Container Registry | Registry/repository/tag, tag immutability, repository policy, scanning (Inspector), lifecycle policies, push |
 | [[EKS]] | Elastic Kubernetes Service | Kubernetes 101 (pods, control plane, nodes), nodes self-managed/managed/Fargate, IRSA/Pod Identity, arquitectura de red |
-| [[CloudFront]] | CloudFront | CDN, OAC, signed URLs (inicial) |
+| [[CloudFront]] | CloudFront | Hub CDN: arquitectura (edge, regional edge cache), behaviours, origins y origin groups, OAC/OAI, HTTPS y SNI, geo restriction, field-level encryption; delega caching, contenido privado y lógica en el edge |
+| [[ACM]] | AWS Certificate Manager | Generado vs importado (renovación), DNS validation, regional + us-east-1 para CloudFront, servicios integrados (no EC2) |
+| [[Lambda]] | AWS Lambda | Hub serverless: ciclo de vida y cold starts, handler/event/context, límites, env vars, monitoring/logging/tracing, layers, container images, ALB y Function URLs; delega invocación, concurrencia, versiones, red y permisos |
+| [[SAM]] | Serverless Application Model | Transform de CFN, recursos `AWS::Serverless::*`, comandos `sam`, `AutoPublishAlias` + `DeploymentPreference` |
+| [[CodeCommit]] | AWS CodeCommit | Repos Git administrados, autenticación (Git credentials / SSH / GRC), proteger `main`, notification rules vs triggers |
+| [[CodeBuild]] | AWS CodeBuild | Build as a service, `buildspec.yml` (fases, env, artifacts, reports, cache), VPC, local agent, privileged mode |
+| [[CodeDeploy]] | AWS CodeDeploy | Application/deployment group/config/revision, EC2/on-prem/Lambda/ECS, appspec, hooks, agent, rollback |
+| [[CodePipeline]] | AWS CodePipeline | Orquestador: stages/actions, artifacts en S3, EventBridge, V1 vs V2, manual approval, cross-account |
 | [[EventBridge]] | EventBridge | Hub de eventos, integración S3 (inicial) |
 
 ---
@@ -66,6 +73,12 @@
 | [[cloudformation-template]] | Anatomía de una template portable: parameters, pseudo parameters, Mappings, Conditions, Outputs, DependsOn |
 | [[cloudformation-intrinsic-functions]] | `!Ref` vs `!GetAtt`, `!Join`/`!Split`, `!GetAZs`/`!Select`, `!Sub`/`!Base64`, `!Cidr`, `!FindInMap`, `!ImportValue` |
 | [[cfn-init-and-signals]] | CreationPolicy/WaitCondition/cfn-signal, cfn-init (desired state), cfn-hup; por qué `CREATE_COMPLETE` miente |
+| [[route53-routing-policies]] | Las 8 routing policies (simple, failover, multi-value, weighted, latency, geolocation, geoproximity, IP-based), árbol de decisión y confusiones típicas |
+| [[cloudfront-caching]] | TTL (default/min/max, `max-age` vs `s-maxage`), invalidations y su costo, versioned file names, cache key y las 3 policies |
+| [[lambda-invocation-models]] | Síncrono / asíncrono / event source mappings: reintentos, DLQ vs Destinations, SQS y Kinesis en detalle, idempotencia |
+| [[lambda-concurrency]] | Cold starts, throttling (429), reserved vs provisioned, SnapStart, métricas |
+| [[lambda-versions-and-aliases]] | `$LATEST`, versiones inmutables, qualified vs unqualified ARN, aliases, weighted routing, traffic shifting con CodeDeploy |
+| [[ci-cd]] | Branches y pipelines, etapas code/build/test/deploy, herramientas Code*, destinos de deploy, la demo CatPipeline |
 
 ---
 
@@ -85,14 +98,17 @@ Un archivo por **término**: definición corta y atómica de la jerga que aparec
 **Identidad y acceso**
 [[principal]] · [[active-directory]] · [[trust-policy]] · [[permissions-boundary]] · [[least-privilege]] · [[federation]] · [[temporary-credentials]] · [[confused-deputy]] · [[instance-profile]] · [[execution-role]] · [[abac]] · [[service-linked-role]] · [[break-glass]] · [[cross-account]] · [[external-id]] · [[sigv4]]
 
-**Cifrado**
-[[envelope-encryption]] · [[data-encryption-key]] · [[encryption-context]] · [[role-separation]] · [[encryption-at-rest]] · [[transparent-data-encryption]]
+**Cifrado y certificados**
+[[envelope-encryption]] · [[data-encryption-key]] · [[encryption-context]] · [[role-separation]] · [[encryption-at-rest]] · [[transparent-data-encryption]] · [[certificate-authority]] · [[sni]]
 
 **Almacenamiento y datos**
 [[object-storage]] · [[durability]] · [[availability]] · [[eventual-consistency]] · [[delete-marker]] · [[multipart-upload]] · [[prefix]] · [[worm]] · [[etag]] · [[presigned-url]] · [[ephemeral-storage]] · [[lazy-restore]] · [[lazy-loading]] · [[nfs]] · [[smb]] · [[posix]]
 
 **Cómputo y virtualización**
 [[nitro]] · [[enhanced-networking]] · [[ebs-optimized]] · [[host-affinity]] · [[golden-ami]] · [[cloud-init]] · [[hpc]]
+
+**Serverless**
+[[cold-start]] · [[hyperplane-eni]] · [[dead-letter-queue]]
 
 **Containers**
 [[task-role]] · [[sidecar]] · [[dynamic-port-mapping]] · [[capacity-provider]] · [[irsa]]
@@ -103,14 +119,14 @@ Un archivo por **término**: definición corta y atómica de la jerga que aparec
 **Arquitectura**
 [[idempotency]] · [[stateless]] · [[vendor-lock-in]] · [[topology-aware]]
 
-**Deployment y scaling**
-[[rolling-deployment]] · [[blue-green-deployment]] · [[target-tracking-scaling]]
+**Deployment, CI/CD y scaling**
+[[rolling-deployment]] · [[blue-green-deployment]] · [[canary-deployment]] · [[artifact]] · [[target-tracking-scaling]]
 
 **IaC / CloudFormation**
 [[desired-state-configuration]] · [[pass-role]]
 
 **Redes y DNS**
-[[cidr]] · [[zone-apex]] · [[ttl]] · [[public-subnet]] · [[longest-prefix-match]] · [[eni]] · [[elastic-ip]] · [[ip-masquerading]] · [[egress-only-internet-gateway]] · [[bastion-host]] · [[dedicated-tenancy]] · [[privatelink]] · [[prefix-list]] · [[endpoint-policy]] · [[transit-gateway]] · [[edge-to-edge-routing]] · [[traffic-mirroring]]
+[[cidr]] · [[zone-apex]] · [[ttl]] · [[split-horizon-dns]] · [[registrar]] · [[registry]] · [[public-subnet]] · [[longest-prefix-match]] · [[eni]] · [[elastic-ip]] · [[ip-masquerading]] · [[egress-only-internet-gateway]] · [[bastion-host]] · [[dedicated-tenancy]] · [[privatelink]] · [[prefix-list]] · [[endpoint-policy]] · [[transit-gateway]] · [[edge-to-edge-routing]] · [[traffic-mirroring]]
 
 **Seguridad de red**
 [[stateful-firewall]] · [[stateless-firewall]] · [[ephemeral-port]] · [[implicit-deny]] · [[ssrf]]
@@ -119,13 +135,15 @@ Un archivo por **término**: definición corta y atómica de la jerga que aparec
 [[dimension]] · [[high-cardinality]] · [[metric-filter]] · [[custom-metric]] · [[high-resolution-metric]] · [[percentile]] · [[subscription-filter]] · [[near-real-time]] · [[distributed-tracing]]
 
 **Límites y performance**
-[[throttling]] · [[iops]] · [[throughput]] · [[burst-credit]]
+[[throttling]] · [[iops]] · [[throughput]] · [[burst-credit]] · [[cache-hit-ratio]]
 
 ### Backlog de términos pendientes
 
 Identificados en las páginas actuales, todavía sin entrada — se van agregando en los próximos ingests:
 
-`strong-consistency` · `soft-limit` · `registrar` · `registry` · `registrant` · `fqdn` · `role-chaining` · `zone-of-trust` · `session-policy` · `hyperplane-eni` · `write-forwarding` · `session-pinning`
+`strong-consistency` · `soft-limit` · `registrant` · `fqdn` · `role-chaining` · `zone-of-trust` · `session-policy` · `write-forwarding` · `session-pinning` · `origin-shield` · `event-source-mapping`
+
+> Cerrados en el ingest del 2026-10-18: `registrar`, `registry` y `hyperplane-eni`, con entrada propia. `registrant` sigue en el backlog: se explica dentro de [[Route53]]. Se suman `origin-shield` y `event-source-mapping`, que hoy se explican dentro de [[CloudFront]] y [[lambda-invocation-models]].
 
 > Cerrados en el ingest del 2026-10-03: `rpo`, `rto` y `sigv4`, con entrada propia. Se suman al backlog `write-forwarding` (Aurora Global Database) y `session-pinning` (RDS Proxy), que hoy se explican dentro de [[Aurora]] y [[connection-pooling]].
 
@@ -141,10 +159,10 @@ Identificados en las páginas actuales, todavía sin entrada — se van agregand
 
 | Página | Dominio | Examen | Peso | Cobertura actual |
 |--------|---------|--------|------|------------------|
-| [[dva-development]] | Development with AWS Services | DVA-C02 | 32% | ⚠️ Parcial — Lambda solo por el lado de red ([[lambda-in-vpc]]); containers con [[ECS]]; data stores relacionales con [[RDS]] y [[Aurora]]; faltan la página de Lambda, API GW, DynamoDB, SQS/SNS |
-| [[dva-security]] | Security | DVA-C02 | 26% | ✅ Fuerte — reforzada con IMDSv2, cifrado de EBS, los roles de ECS/EKS, Parameter Store, [[SecretsManager]] e IAM DB auth; falta Cognito y ACM |
-| [[dva-deployment]] | Deployment | DVA-C02 | 24% | ⚠️ Parcial — **IaC con CloudFormation ahora en profundidad** (templates, intrínsecas, cfn-init, nested/cross-stack, StackSets, change sets), AMI baking + bootstrapping, images en ECR y rolling vs blue/green en ECS; faltan Code* como servicios, SAM, Beanstalk |
-| [[dva-troubleshooting]] | Troubleshooting and Optimization | DVA-C02 | 18% | ✅ Fuerte — reforzada con flow logs, status checks, créditos de EBS, el módulo 07 (X-Ray, subscriptions, resolution) y el troubleshooting de bases (conexiones, DNS tras failover, lag); faltan Logs Insights y EMF |
+| [[dva-development]] | Development with AWS Services | DVA-C02 | 32% | ⚠️ Parcial — **Lambda ahora completa** ([[Lambda]] + invocación, concurrencia, versiones, red, permisos); containers con [[ECS]]; relacionales con [[RDS]] y [[Aurora]]; faltan API GW, DynamoDB, SQS/SNS, Step Functions |
+| [[dva-security]] | Security | DVA-C02 | 26% | ✅ Fuerte — suma [[ACM]], OAC, signed URLs/cookies y execution role vs resource policy de Lambda; falta Cognito |
+| [[dva-deployment]] | Deployment | DVA-C02 | 24% | ✅ Fuerte — **CI/CD completo** ([[ci-cd]], CodeCommit/Build/Deploy/Pipeline, buildspec vs appspec), aliases y traffic shifting de Lambda, [[SAM]], CloudFormation en profundidad; faltan Beanstalk, CDK, AppConfig, stages de API GW |
+| [[dva-troubleshooting]] | Troubleshooting and Optimization | DVA-C02 | 18% | ✅ Fuerte — suma errores y métricas de Lambda (throttles, cold starts, IteratorAge, EMF), caching de CloudFront y deploys fallidos de Code*; faltan Logs Insights y API Gateway |
 
 ### DOP-C02 — AWS Certified DevOps Engineer – Professional
 
@@ -181,6 +199,10 @@ Identificados en las páginas actuales, todavía sin entrada — se van agregand
 | [[rds-automated-backups-vs-snapshots]] | Retención, PITR vs punto fijo, compartir, cross-region, restore = endpoint nuevo |
 | [[efs-vs-fsx]] | EFS vs FSx for Windows vs FSx for Lustre: protocolo, SO, permisos, resiliencia, palabras disparadoras |
 | [[nested-stacks-vs-cross-stack-references]] | Reutilizar la template (nested) vs reutilizar la stack (cross-stack); ciclo de vida; `!ImportValue`; misma región/cuenta |
+| [[signed-urls-vs-signed-cookies]] | CloudFront signed URL vs signed cookie vs S3 presigned URL: alcance, URLs, quién firma, restricciones |
+| [[cloudfront-functions-vs-lambda-edge]] | Triggers, runtime, límites, red/body, costo y casos; despliegue de Lambda@Edge |
+| [[execution-role-vs-resource-policy]] | Qué puede hacer la función vs quién la invoca; servicios, event source mappings, misma cuenta vs cross-account |
+| [[buildspec-vs-appspec]] | CodeBuild vs CodeDeploy: nombre, ubicación, estructura, fases vs hooks, secciones por plataforma |
 
 ---
 
@@ -214,8 +236,11 @@ Estructura: un archivo por sección (`NN.MM Título.md`) con navegación, + índ
 - `10 Databases (SQL)/` (17 secciones, segmentadas el 2026-10-02 e **ingestadas 2026-10-03**) — bases en EC2 (+ demo), RDS architecture y costos (+ demo de migración), Multi-AZ instance y cluster, backups y restore, read replicas (+ demo), seguridad y TDE, IAM DB auth, Aurora (architecture, restore/clone/backtrack, Serverless, Global Database), Secrets Manager
 - `11 Advanced Storage/` (8 secciones, segmentadas e **ingestadas 2026-10-05**) — EFS (arquitectura, performance/throughput/storage classes, + demo), FSx for Windows (+ key features), FSx for Lustre (conceptos; storage, performance y arquitectura), comparativa EFS vs FSx
 - `12 CloudFormation/` (18 secciones, segmentadas e **ingestadas 2026-10-10**) — physical/logical resources y lifecycle, template portable (parameters/pseudo parameters, Mappings, Conditions, Outputs, DependsOn), funciones intrínsecas, CreationPolicy/WaitConditions/cfn-signal, cfn-init, cfn-hup (+ demo con 3 templates), nested stacks, cross-stack references, StackSets, DeletionPolicy, stack roles, change sets, custom resources
+- `13 R53 y CloudFront/` (25 secciones, segmentadas e **ingestadas 2026-10-18**) — hosted zones públicas/privadas, CNAME vs alias, health checks, las routing policies, interoperabilidad, arquitectura de CloudFront, behaviours, TTL e invalidations, SSL/TLS y SNI, origins, ACM, OAI/OAC, signed URLs/cookies, geo restriction, field-level encryption, Lambda@Edge, extra DVA
+- `14 Lambda en profundidad/` (11 secciones, segmentadas e **ingestadas 2026-10-18**) — handler y ciclo de vida (modelos de invocación, concurrencia), versions, aliases, env vars, monitoring/logging/tracing, demo de Lambda en VPC con EFS, layers, container images, ALB, resource policies, extra DVA (SAM)
+- `15 AWS Developer Tools CICD/` (7 secciones, segmentadas e **ingestadas 2026-10-18**) — CI/CD con AWS Code, CodeCommit, CodePipeline, CodeBuild, CodeDeploy, demo CatPipeline (stages 0–5), extra DVA
 
-> ✅ **Las 162 secciones están ingestadas.** El módulo **12** (CloudFormation) se ingestó el **2026-10-10**; el **11**, el **2026-10-05**; el **10**, el **2026-10-03**; el **09**, el **2026-09-30**; el **08**, el **2026-09-28**; el **07**, el **2026-09-24**. El ingest del **2026-09-22** saldó las dos deudas que quedaban: VPC 05.09–05.13 y el módulo 06 completo. Antes: el módulo **05 (05.01–05.08)** se ingestó el 2026-09-19; los módulos **02, 03 y 04** fueron expandidos por el humano el 2026-07-23/24 e ingestados el 2026-07-25; el módulo 01 se ingestó el 2026-07-23. El próximo material tiene que venir de módulos nuevos del curso (13+) o de clippings nuevos. `raw/definiciones/` existe pero está **vacía**.
+> ✅ **Las 205 secciones están ingestadas.** Los módulos **13, 14 y 15** (R53 y CloudFront, Lambda, CI/CD) se ingestaron el **2026-10-18**; el **12** (CloudFormation), el **2026-10-10**; el **11**, el **2026-10-05**; el **10**, el **2026-10-03**; el **09**, el **2026-09-30**; el **08**, el **2026-09-28**; el **07**, el **2026-09-24**. El ingest del **2026-09-22** saldó las dos deudas que quedaban: VPC 05.09–05.13 y el módulo 06 completo. Antes: el módulo **05 (05.01–05.08)** se ingestó el 2026-09-19; los módulos **02, 03 y 04** fueron expandidos por el humano el 2026-07-23/24 e ingestados el 2026-07-25; el módulo 01 se ingestó el 2026-07-23. El próximo material tiene que venir de módulos nuevos del curso (16+) o de clippings nuevos. `raw/definiciones/` existe pero está **vacía**.
 
 Cada página wiki cita en `sources` los **segmentos específicos** que la alimentan.
 
@@ -239,5 +264,7 @@ Complementan las notas con límites numéricos, permisos exactos y features no c
 > ⚠️ **Tampoco hay clippings de X-Ray, ni de las subscriptions/export de CloudWatch Logs.** [[XRay]] sale solo del curso (07.07); los complementos que no vienen de la slide (daemon UDP 2000, sampling, annotations) están marcados como tales.
 
 > ⚠️ **Tampoco hay clippings de CloudFormation.** [[wiki/services/CloudFormation]] y sus conceptos ([[cloudformation-template]], [[cloudformation-intrinsic-functions]], [[cfn-init-and-signals]], [[nested-stacks-vs-cross-stack-references]]) salen **solo del curso** (módulo 12). El dato "**500 recursos por stack**" conviene cruzarlo contra doc oficial cuando entren clippings de CloudFormation.
+
+> ⚠️ **Tampoco hay clippings de Lambda, SAM, ACM ni de las Developer Tools (CodeCommit/Build/Deploy/Pipeline).** Las páginas de los módulos 13–15 salen del curso y de los **agregados DVA** de las notas, que el humano integró como texto normal. Hay datos recientes que conviene cruzar con doc oficial: certificados exportables de ACM (2025), estado de CodeCommit (2024/2025), payload asíncrono de 1 MB (2025) y SnapStart para Python/.NET (2024). De CloudFront y Route 53 sí hay clippings (OAC, alias, record types), ya citados.
 
 Los task statements oficiales citados en las 4 páginas de `wiki/domains/` vienen del [AWS Certified Developer - Associate (DVA-C02) — Exam Guide oficial](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html).

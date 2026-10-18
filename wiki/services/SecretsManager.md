@@ -3,8 +3,8 @@ title: AWS Secrets Manager
 category: service
 tags: [secrets-manager, secretos, rotacion, lambda, kms, rds, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/10 Databases (SQL)/10.16 AWS Secrets Manager.md", "raw/doc oficial/Managed rotation for AWS Secrets Manager secrets - AWS Secrets Manager.md", "raw/doc oficial/Set up single user rotation for AWS Secrets Manager - AWS Secrets Manager.md", "raw/doc oficial/Set up alternating users rotation for AWS Secrets Manager - AWS Secrets Manager.md", "raw/doc oficial/Multi-user secrets rotation for Amazon RDS.md", "raw/doc oficial/Password management with Amazon RDS and AWS Secrets Manager - Amazon Relational Database Service.md", "raw/doc oficial/WKLD.03 Use ephemeral secrets or a secrets-management service - AWS Prescriptive Guidance.md", "raw/doc oficial/AWS Systems Manager Parameter Store - AWS Systems Manager.md"]
-updated: 2026-10-03
+sources: ["raw/notas curso mejorado/10 Databases (SQL)/10.16 AWS Secrets Manager.md", "raw/doc oficial/Managed rotation for AWS Secrets Manager secrets - AWS Secrets Manager.md", "raw/doc oficial/Set up single user rotation for AWS Secrets Manager - AWS Secrets Manager.md", "raw/doc oficial/Set up alternating users rotation for AWS Secrets Manager - AWS Secrets Manager.md", "raw/doc oficial/Multi-user secrets rotation for Amazon RDS.md", "raw/doc oficial/Password management with Amazon RDS and AWS Secrets Manager - Amazon Relational Database Service.md", "raw/doc oficial/WKLD.03 Use ephemeral secrets or a secrets-management service - AWS Prescriptive Guidance.md", "raw/doc oficial/AWS Systems Manager Parameter Store - AWS Systems Manager.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.04 Environment Variables.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.21 Private Behaviours - Signed URLs y Cookies.md"]
+updated: 2026-10-18
 ---
 
 # AWS Secrets Manager
@@ -75,6 +75,9 @@ De pago: **por secreto por mes** y **por cada 10.000 llamadas** a la API. Parame
 - [[ECS]]: el *task execution role* inyecta secretos en la task definition.
 - [[SSMParameterStore]]: referencia `/aws/reference/secretsmanager/`.
 - [[vpc-endpoints]]: acceso privado desde la VPC (rotación, apps sin internet).
+- [[Lambda]] — la respuesta de examen para secretos de una función (no las env vars); la **AWS Parameters and Secrets Lambda Extension** los cachea localmente.
+- [[CloudFront]] — guardar la private key con la que la app firma signed URLs/cookies.
+- [[CodeBuild]] — `env.secrets-manager` en el buildspec.
 
 ## Gotchas y trampas del examen
 

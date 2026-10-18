@@ -64,7 +64,7 @@ La segunda versión otorga acceso a **buckets que todavía no existen**. Regla p
 No son solo cosa de policies:
 
 - El campo `Resource` de identity y resource policies.
-- **Referencias entre servicios**: el ARN del rol que ejecuta una Lambda, el del topic SNS al que notifica una alarma de [[CloudWatch]].
+- **Referencias entre servicios**: el ARN del rol que ejecuta una [[Lambda]], el del topic SNS al que notifica una alarma de [[CloudWatch]].
 - Salidas de [[wiki/services/CloudFormation]] (`!GetAtt MiRecurso.Arn`).
 - Comandos de la CLI que identifican un recurso de otra cuenta.
 

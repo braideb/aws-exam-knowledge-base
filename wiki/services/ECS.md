@@ -3,8 +3,8 @@ title: Amazon ECS (Elastic Container Service)
 category: service
 tags: [ecs, containers, fargate, compute, orquestacion, deployment]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.05 ECS — Cluster Types (EC2 y Fargate).md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.06 EC2 vs ECS (EC2) vs Fargate.md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.07 Demostración - Container of cats en Fargate.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.05 ECS — Cluster Types (EC2 y Fargate).md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.06 EC2 vs ECS (EC2) vs Fargate.md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.07 Demostración - Container of cats en Fargate.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md"]
+updated: 2026-10-18
 ---
 
 # Amazon ECS (Elastic Container Service)
@@ -46,7 +46,7 @@ El **orquestador de [[containers]] propio de AWS**: recibe container images y la
 | **Task execution role** | El ECS agent / Fargate | **Pull** de la image desde [[ECR]], **logs** a [[CloudWatchLogs]], leer **secrets** ([[SecretsManager\|Secrets Manager]] / Parameter Store) referenciados en la task definition |
 | **Container instance role** | El ECS agent (**solo EC2 mode**) | Es el [[instance-profile]] de las instancias; las registra en el cluster |
 
-El task role es la best practice para darle permisos a un container, igual que el [[execution-role|execution role]] en Lambda. Según el instructor, aparece en al menos una pregunta del examen.
+El task role es la best practice para darle permisos a un container, igual que el [[execution-role|execution role]] en [[Lambda]]. Según el instructor, aparece en al menos una pregunta del examen.
 
 ### Cluster types
 
@@ -93,7 +93,8 @@ Se registra una **nueva revisión de la task definition** y se actualiza el serv
 - [[VPC]] — Fargate (y `awsvpc` en general) le da una ENI por task; los SGs se aplican a la task.
 - [[EC2]] — container instances en EC2 mode; se pueden usar Reserved Instances y Spot ([[ec2-purchase-options]]).
 - ALB — delante de un service; target type `ip` con `awsvpc`, [[dynamic-port-mapping]] con `bridge`.
-- CodeDeploy — deploys blue/green; CodeBuild para construir y subir la image (ver [[ECR]]).
+- CodeDeploy — deploys blue/green; [[CodeBuild]] para construir y subir la image (ver [[ECR]]).
+- [[CodePipeline]] / [[CodeDeploy]] — la action **Amazon ECS** hace rolling update leyendo `imagedefinitions.json`; **Amazon ECS (Blue/Green)** usa CodeDeploy con `appspec.yaml`, `taskdef.json` e `imageDetail.json`. En blue/green, el hook **AfterAllowTestTraffic** prueba green por el test listener (demo CatPipeline, [[ci-cd]]).
 
 ## Gotchas y trampas del examen
 

@@ -4,7 +4,7 @@ category: domain
 tags: [dva-c02, deployment, cicd, iac, cloudformation]
 exam: [DVA-C02]
 sources: ["https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"]
-updated: 2026-10-03
+updated: 2026-10-18
 ---
 
 # DVA-C02 · Dominio 3 — Deployment
@@ -45,19 +45,37 @@ Preparar artefactos y desplegarlos: entornos de dev/test, despliegues automatiza
 | Modelo de costos de los entornos (dev/test vs prod) | [[ec2-purchase-options]] | ✅ |
 | **Imágenes de contenedor como artefacto** (Task 1): Dockerfile, layers, tags, registry | [[containers]], [[ECR]] | ✅ solo curso |
 | Build + push de la image en CI/CD (CodeBuild con privileged mode), tag immutability | [[ECR]] | ✅ solo curso |
-| **Estrategias de deployment** (Task 4): [[rolling-deployment\|rolling]] (`minimumHealthyPercent` / `maximumPercent`) y [[blue-green-deployment\|blue/green]] con CodeDeploy (canary / linear) | [[ECS]] | ✅ para ECS; falta Lambda/Beanstalk |
+| **Estrategias de deployment** (Task 4): [[rolling-deployment\|rolling]] (`minimumHealthyPercent` / `maximumPercent`) y [[blue-green-deployment\|blue/green]] con CodeDeploy (canary / linear) | [[ECS]], [[CodeDeploy]] | ✅ para ECS, EC2 y Lambda; falta Beanstalk |
 | Dónde corre el artefacto: EC2 mode vs Fargate | [[ecs-ec2-vs-fargate]] | ✅ |
 | Entornos de test con datos reales sin copiar todo (Aurora **fast clone**) y bases de dev/test que se pausan solas (Serverless v2) | [[Aurora]] | ✅ |
 | Migrar la base de un entorno (EC2 → RDS: dump/restore y cambio de endpoint) | [[databases-on-ec2]], [[RDS]] | ✅ solo curso |
+| **CI/CD de punta a punta** (Task 4): etapas code/build/test/deploy, un pipeline por branch, destinos de deploy | [[ci-cd]], [[CodePipeline]] | ✅ solo curso (módulo 15) |
+| Repos de código y protección de `main` (Deny + `codecommit:References`), git-remote-codecommit | [[CodeCommit]] | ✅ solo curso |
+| **Build y test**: `buildspec.yml` (fases, env con secretos, artifacts, reports, cache), privileged mode, CodeBuild local agent | [[CodeBuild]], [[buildspec-vs-appspec]] | ✅ solo curso |
+| **CodeDeploy**: appspec, hooks (orden Stop→…→Validate), agent, deployment configurations, **rollback por alarma** | [[CodeDeploy]] | ✅ solo curso |
+| Manual approval, pipelines V2 (filtros por branch/tag, QUEUED/PARALLEL), cross-account con KMS CMK | [[CodePipeline]] | ✅ agregado DVA |
+| **Entornos con versiones aprobadas** (Task 3): Lambda versions inmutables + **aliases**, weighted alias, traffic shifting canary/linear | [[lambda-versions-and-aliases]], [[canary-deployment]] | ✅ curso |
+| **Opciones de packaging de Lambda** (Task 4): .zip + layers vs **container image** (ECR, RIE para test local) | [[Lambda]] | ✅ curso |
+| **IaC serverless**: SAM (`Transform`, `AutoPublishAlias`, `DeploymentPreference`, `sam local`) | [[SAM]] | ✅ agregado DVA |
+| Deploy de front estático: assets versionados + invalidation de `index.html` | [[cloudfront-caching]] | ✅ curso |
 
 ## Servicios más importantes para este dominio
 
-Presente en la wiki: [[wiki/services/CloudFormation]] (ahora en profundidad — ver [[cloudformation-template]], [[cloudformation-intrinsic-functions]], [[cfn-init-and-signals]], [[nested-stacks-vs-cross-stack-references]]), [[EC2]] y [[EBS]] como destino de despliegue, [[ECS]] y [[ECR]] para containers.
+Presente en la wiki: [[CodePipeline]], [[CodeBuild]], [[CodeDeploy]], [[CodeCommit]] y [[SAM]] (módulo 15 y extra DVA del 14), [[Lambda]] con [[lambda-versions-and-aliases]], [[wiki/services/CloudFormation]] (ahora en profundidad — ver [[cloudformation-template]], [[cloudformation-intrinsic-functions]], [[cfn-init-and-signals]], [[nested-stacks-vs-cross-stack-references]]), [[EC2]] y [[EBS]] como destino de despliegue, [[ECS]] y [[ECR]] para containers.
 
-> **Lo que aporta el módulo 08 (containers):** el primer contacto real con las estrategias de deployment del Task 4. En [[ECS]] un deploy es **registrar una nueva revisión de la task definition y actualizar el service**. El tipo por defecto es [[rolling-deployment|rolling]], controlado por `minimumHealthyPercent` y `maximumPercent`. La alternativa es [[blue-green-deployment|blue/green]] con **CodeDeploy**, que mueve el tráfico del ALB todo de una vez, en **canary** o en **linear**. El artefacto es una image versionada por **tag** en [[ECR]].
+> **Lo que aporta el módulo 08 (containers):** el primer contacto real con las estrategias de deployment del Task 4. En [[ECS]] un deploy es **registrar una nueva revisión de la task definition y actualizar el service**. El tipo por defecto es [[rolling-deployment|rolling]], controlado por `minimumHealthyPercent` y `maximumPercent`. La alternativa es [[blue-green-deployment|blue/green]] con **CodeDeploy**, que mueve el tráfico del ALB de golpe (**AllAtOnce**), en **canary** o en **linear** (ver [[canary-deployment]] y [[CodeDeploy]]). El artefacto es una image versionada por **tag** en [[ECR]].
 
 > **El patrón que sí cubre la wiki hoy:** despliegue **inmutable** vía [[golden-ami|AMI baking]] — lanzar, configurar, hornear la AMI y relanzar desde ella. Su contraste de examen es configurar en boot con **user data** ([[ec2-bootstrapping]]): baking da arranque rápido y determinista (clave para autoscaling) pero exige rehornear ante cualquier cambio; user data es más flexible y más lento. Una AMI **no se edita** y es **regional**. Lo óptimo es **combinar**: hornear lo lento y dejar el user data para la configuración final, que reduce el **boot time to service time** sin perder flexibilidad.
 
 > **Lo que aporta el módulo 12 (CloudFormation):** el dominio gana su pata de **IaC** completa. CFN deja de ser una página inicial y pasa a cubrir templates portables, funciones intrínsecas, la configuración de EC2 con cfn-init (desired state) vs user data (procedural), señales honestas del bootstrapping (cfn-signal/CreationPolicy), arquitecturas multi-stack (nested vs cross-stack), StackSets, DeletionPolicy, stack roles y **change sets** (preview de un update antes de aplicarlo, clave para evitar replacements destructivos).
 
-> ⚠️ **Sigue siendo el dominio con huecos**, pero menos: resuelto CloudFormation, el curso **todavía no llegó** a **CodePipeline, CodeBuild, CodeDeploy** como servicios (hoy solo aparecen por su rol en ECS/ECR), **AWS SAM** (extensión de CFN para serverless), **Elastic Beanstalk**, **CDK**, estrategias de deployment fuera de ECS (all-at-once, immutable, traffic shifting de Lambda), versionado/aliases de Lambda. Prioridad alta cuando el curso avance — 24% del examen depende de esto.
+> ⚠️ **Huecos que quedan** (actualizado 2026-10-18): CodePipeline, CodeBuild, CodeDeploy, SAM y versiones/aliases de Lambda **salieron de esta lista** con los módulos 14 y 15. Siguen pendientes **Elastic Beanstalk** (deployment policies all-at-once / rolling / immutable / traffic splitting), **CDK**, **AWS AppConfig**, **stages y custom domains de API Gateway**, y **Amplify**. Ninguna página de Code* tiene contraste con doc oficial todavía.
+
+> **Lo que aporta el módulo 15 (CI/CD):** el dominio gana su pata de **pipelines**. Lo que más se pregunta:
+> - qué archivo controla qué: `buildspec.yml` → CodeBuild; `appspec` → CodeDeploy;
+> - las **fases** del buildspec frente a los **hooks** del appspec, y el orden *Stop, Download, Before, Install, After, Start, Validate*;
+> - que CodeDeploy necesita el **agent** en EC2/on-premises;
+> - que un rollback es un **deployment nuevo**;
+> - y el traffic shifting de Lambda (`LambdaCanary10Percent5Minutes`) sobre un **alias**.
+>
+> Ver [[ci-cd]] y [[buildspec-vs-appspec]].

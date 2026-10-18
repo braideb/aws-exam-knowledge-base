@@ -3,8 +3,8 @@ title: Evaluación de IAM Policies
 category: concept
 tags: [iam, policies, seguridad, deny, allow, permissions-boundary, scp]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.01 IAM Identity Policies.md", "raw/doc oficial/Policies and permissions in AWS Identity and Access Management - AWS Identity and Access Management.md", "raw/doc oficial/Policy evaluation logic - AWS Identity and Access Management.md", "raw/doc oficial/Permissions boundaries for IAM entities - AWS Identity and Access Management.md"]
-updated: 2026-09-19
+sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.01 IAM Identity Policies.md", "raw/doc oficial/Policies and permissions in AWS Identity and Access Management - AWS Identity and Access Management.md", "raw/doc oficial/Policy evaluation logic - AWS Identity and Access Management.md", "raw/doc oficial/Permissions boundaries for IAM entities - AWS Identity and Access Management.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.10 Lambda Resource Policies.md"]
+updated: 2026-10-18
 ---
 
 # Evaluación de IAM Policies
@@ -169,6 +169,7 @@ Ventaja secundaria de las **inline**: **viven y mueren con la identidad**. Si bo
 - "Restringir a ciertas regiones" → condition `aws:RequestedRegion` (y exceptuar servicios globales).
 - "¿Qué policy está bloqueando esta acción?" → **IAM Policy Simulator**.
 - Cuidado con los operadores **sin** `IfExists` en Denies por red: si la clave no viene en la request, la condition no matchea y el Deny no aplica (o al revés, bloquea servicios de AWS).
+- *"Una identidad de otra cuenta tiene que invocar una [[Lambda]]"* → identity policy en su cuenta **y** resource policy en la función; en la misma cuenta alcanza con una ([[execution-role-vs-resource-policy]]).
 
 ## Demos del curso
 

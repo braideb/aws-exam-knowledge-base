@@ -24,7 +24,7 @@ Repaso rápido de lo que más se pregunta de redes. Cada punto linkea a la pági
 - **NACL:** en la **subnet**, [[stateless-firewall|stateless]] (regla para request **y** para response con [[ephemeral-port|ephemeral ports]]), **ALLOW y DENY**, se evalúa por número de regla. Ideal para **bloquear IPs**. → [[security-groups-vs-nacls]]
 - **VPC Endpoints:** acceso privado a servicios AWS. **Gateway** (S3/DynamoDB, gratis, es una ruta) vs **Interface** ([[privatelink|PrivateLink]], ENI + SG, con costo, sirve desde on-premises). → [[gateway-vs-interface-endpoint]]
 - **Flow Logs:** **metadatos** (ACCEPT/REJECT) a CloudWatch Logs / S3 / Firehose. **No ven el payload**. → [[vpc-flow-logs]]
-- **Lambda en VPC:** ENIs en subnets privadas + SG; **pierde internet directo** (NAT para salir); endpoints para servicios AWS. → [[lambda-in-vpc]]
+- **[[Lambda]] en VPC:** ENIs en subnets privadas + SG; **pierde internet directo** (NAT para salir); endpoints para servicios AWS. → [[lambda-in-vpc]]
 - **Peering:** **2** VPCs, **no transitivo**, sin CIDRs solapados. Muchas VPCs → [[transit-gateway|Transit Gateway]]. → [[vpc-peering]]
 - **DNS de la VPC:** IP base **+2** (y `169.254.169.253`); `enableDnsSupport` y `enableDnsHostnames` en `true` para nombres públicos y private hosted zones. → [[VPC]]
 

@@ -13,7 +13,7 @@ updated: 2026-10-10
 
 ## Definición
 
-`iam:PassRole` es un permiso de control: autoriza a *pasar* un role a un servicio de AWS (CloudFormation, EC2, Lambda…) al crear o configurar un recurso. El servicio **asume** el role y de ahí saca sus permisos. La identidad que lo pasa **no** obtiene esos permisos para sí: solo puede entregárselos al servicio.
+`iam:PassRole` es un permiso de control: autoriza a *pasar* un role a un servicio de AWS (CloudFormation, EC2, [[Lambda]]…) al crear o configurar un recurso. El servicio **asume** el role y de ahí saca sus permisos. La identidad que lo pasa **no** obtiene esos permisos para sí: solo puede entregárselos al servicio.
 
 Es la pieza que habilita la **separación de responsabilidades**: quien opera un recurso necesita permisos limitados + `PassRole`, en vez de todos los permisos de los recursos que el servicio va a crear.
 

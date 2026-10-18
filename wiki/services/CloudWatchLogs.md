@@ -3,8 +3,8 @@ title: CloudWatch Logs
 category: service
 tags: [cloudwatch-logs, logging, log-groups, metric-filters, subscriptions, monitoring]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.12 CloudWatch Logs.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md", "raw/notas curso mejorado/07 Monitoring and logging/07.05 CloudWatch Logs — Architecture.md", "raw/notas curso mejorado/07 Monitoring and logging/07.06 CloudWatch Logs — Subscriptions y Aggregation.md", "raw/doc oficial/Working with log groups and log streams - Amazon CloudWatch Logs.md", "raw/doc oficial/Creating metrics from log events using filters - Amazon CloudWatch Logs.md", "raw/notas curso mejorado/09 Advanced EC2/09.06 Logging en EC2 con CloudWatch Agent.md", "raw/notas curso mejorado/09 Advanced EC2/09.07 Demostración - Logging y métricas con CloudWatch Agent.md"]
-updated: 2026-09-30
+sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.12 CloudWatch Logs.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md", "raw/notas curso mejorado/07 Monitoring and logging/07.05 CloudWatch Logs — Architecture.md", "raw/notas curso mejorado/07 Monitoring and logging/07.06 CloudWatch Logs — Subscriptions y Aggregation.md", "raw/doc oficial/Working with log groups and log streams - Amazon CloudWatch Logs.md", "raw/doc oficial/Creating metrics from log events using filters - Amazon CloudWatch Logs.md", "raw/notas curso mejorado/09 Advanced EC2/09.06 Logging en EC2 con CloudWatch Agent.md", "raw/notas curso mejorado/09 Advanced EC2/09.07 Demostración - Logging y métricas con CloudWatch Agent.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md"]
+updated: 2026-10-18
 ---
 
 # CloudWatch Logs
@@ -125,6 +125,8 @@ Borrar logs viejos ataca solo el almacenamiento, no la ingesta. Detalle completo
 - [[S3]] — destino de exportación/archivado; también S3 Access Logs pueden entregarse acá (opción moderna).
 - [[KMS]] — cifrado del log group con una key propia.
 - [[EC2]] — el CloudWatch Agent manda los logs del SO y de las apps; su configuración puede vivir en [[SSMParameterStore]].
+- [[Lambda]] — log group `/aws/lambda/<función>`, streams `YYYY/MM/DD/[$LATEST|versión]…`, línea REPORT (con Init Duration en cold starts), permisos vía `AWSLambdaBasicExecutionRole`; los logs de Lambda@Edge caen en la región más cercana a la edge location.
+- [[CodeBuild]] — logs de cada build (group/stream configurables en el proyecto).
 
 ## Gotchas y trampas del examen
 

@@ -3,8 +3,8 @@ title: SigV4 (Signature Version 4)
 category: glossary
 tags: [iam, seguridad, api, s3, rds]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/IAM database authentication for MariaDB, MySQL, and PostgreSQL - Amazon Relational Database Service.md", "raw/notas curso mejorado/04 S3/04.11 S3 Presigned URLs.md"]
-updated: 2026-10-03
+sources: ["raw/doc oficial/IAM database authentication for MariaDB, MySQL, and PostgreSQL - Amazon Relational Database Service.md", "raw/notas curso mejorado/04 S3/04.11 S3 Presigned URLs.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.09 Lambda y ALB Integration.md"]
+updated: 2026-10-18
 ---
 
 # SigV4 (Signature Version 4)
@@ -20,6 +20,7 @@ El cliente (CLI, SDK) calcula localmente una firma criptográfica de la request 
 - [[IAM]] — la secret key nunca viaja en la request
 - [[S3]] — presigned URLs
 - [[RDS]] — `generate-db-auth-token`
+- [[Lambda]] — Function URLs con auth type `AWS_IAM` exigen requests firmados con SigV4
 - También en: [[presigned-url]]
 
 ## Dato de examen

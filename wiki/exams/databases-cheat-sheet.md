@@ -25,7 +25,7 @@ Destilado del módulo 10 (Databases SQL), con los números ya corregidos contra 
 - **Cifrado RDS:** KMS + EBS, **solo al crear**, no se quita, la key no cambia. Réplica = mismo estado de cifrado. Sin cifrar → **snapshot → copia cifrada → restore**. → [[RDS]]
 - **TDE:** cifrado **dentro del motor**, Oracle y SQL Server. Oracle + **CloudHSM** = AWS no ve las claves. → [[transparent-data-encryption]]
 - **IAM DB auth:** token de **15 min** con `generate-db-auth-token`, permiso `rds-db:connect`. **Autenticación, no autorización.** MySQL/MariaDB/PostgreSQL. → [[RDS]]
-- **RDS Proxy:** pool de conexiones para **Lambda**/mucha concurrencia; **failover más rápido sin esperar al DNS**; credenciales en Secrets Manager. → [[RDS]]
+- **RDS Proxy:** pool de conexiones para **[[Lambda]]**/mucha concurrencia; **failover más rápido sin esperar al DNS**; credenciales en Secrets Manager. → [[RDS]]
 - **Aurora:** cluster con **storage compartido** (6 copias, 3 AZs), hasta **15 replicas legibles** que son target de failover (~30 s). → [[Aurora]]
 - **Endpoints de Aurora:** cluster (escribe) · reader (balancea lecturas) · custom (subconjunto) · instance (diagnóstico). → [[Aurora]]
 - **Backtrack:** rebobina el **mismo cluster in-place**, solo **Aurora MySQL**, ventana máx. **72 h**. **Fast clone:** [[copy-on-write]]. → [[Aurora]]

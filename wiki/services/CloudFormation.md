@@ -4,7 +4,7 @@ category: service
 tags: [cloudformation, iac, templates, stacks, yaml, deployment]
 exam: [DVA-C02, SAA-C03, DOP-C02]
 sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.10 CloudFormation — Basics.md", "raw/notas curso mejorado/12 CloudFormation/12.01 Physical and Logical Resources.md", "raw/notas curso mejorado/12 CloudFormation/12.14 StackSets.md", "raw/notas curso mejorado/12 CloudFormation/12.15 DeletionPolicy.md", "raw/notas curso mejorado/12 CloudFormation/12.16 Stack Roles.md", "raw/notas curso mejorado/12 CloudFormation/12.17 Change Sets.md", "raw/notas curso mejorado/12 CloudFormation/12.18 Custom Resources.md"]
-updated: 2026-10-10
+updated: 2026-10-18
 ---
 
 # CloudFormation
@@ -49,7 +49,7 @@ updated: 2026-10-10
 | **CloudFormation** | Solo AWS, declarativo, gratis (pagás recursos) | YAML/JSON | Lo maneja AWS |
 | **Terraform** | Multi-cloud | HCL | **Vos** manejás el state file |
 | **CDK** | Genera CloudFormation por debajo | TypeScript/Python/… | Vía CFN |
-| **SAM** | Extensión de CFN para **[[serverless\|serverless]]** (Lambda/API GW/DynamoDB) | YAML | Vía CFN |
+| **SAM** | Extensión de CFN para **[[serverless\|serverless]]** ([[Lambda]]/API GW/DynamoDB) | YAML | Vía CFN |
 
 - "Solo AWS, declarativo, sin manejar state" → **CloudFormation**.
 - "Misma herramienta para AWS y Azure/GCP" → **Terraform**.
@@ -101,6 +101,8 @@ Lógica propia para lo que CFN no soporta de fábrica o vive fuera de AWS. Arqui
 - [[SSMParameterStore]] — un parámetro **público** de SSM da la última AMI por región como `Default`.
 - [[EC2]] / [[ec2-bootstrapping]] — user data vs [[cfn-init-and-signals|cfn-init]].
 - Pilar de [[dva-deployment|Deployment]] (24% del DVA-C02).
+- [[SAM]] — transform de CFN para serverless (`AWS::Serverless-2016-10-31`).
+- [[CodePipeline]] — destino de deploy: crear/actualizar stacks o change sets desde el pipeline ([[ci-cd]]).
 
 ## Gotchas y trampas del examen
 

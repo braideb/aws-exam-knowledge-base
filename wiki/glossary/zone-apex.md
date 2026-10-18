@@ -3,8 +3,8 @@ title: Zone Apex
 category: glossary
 tags: [dns, route53, records, alias]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Choosing between alias and non-alias records - Amazon Route 53.md", "raw/doc oficial/Supported DNS record types - Amazon Route 53.md"]
-updated: 2026-09-24
+sources: ["raw/doc oficial/Choosing between alias and non-alias records - Amazon Route 53.md", "raw/doc oficial/Supported DNS record types - Amazon Route 53.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.04 R53 CNAME vs ALIAS.md"]
+updated: 2026-10-18
 ---
 
 # Zone Apex
@@ -21,6 +21,8 @@ Ese conflicto es exactamente lo que resuelven los **ALIAS records** de [[Route53
 
 - [[Route53]] — tipos de record y ALIAS records
 - [[alias-vs-cname]] — la comparación completa
+- [[route53-routing-policies]] — los alias del apex pueden usar cualquier routing policy
+- [[CloudFront]] — apex → distribution con alias tipo A
 - También en: [[ttl]]
 
 ## Dato de examen

@@ -56,7 +56,7 @@ Cobertura **parcial**: una reserva de `T3.large` aplicada a una `T3.xlarge` cubr
 
 Igual que una reserva, pero el compromiso es de **gasto por hora**, no de tipo de instancia. Mucho más flexible.
 
-- **Compute Savings Plan** — hasta **66%**, aplica a **EC2, Fargate y Lambda** (Fargate: ver [[ecs-ec2-vs-fargate]], que además tiene Fargate Spot).
+- **Compute Savings Plan** — hasta **66%**, aplica a **EC2, Fargate y [[Lambda]]** (Fargate: ver [[ecs-ec2-vs-fargate]], que además tiene Fargate Spot).
 - **EC2 Savings Plan** — hasta **72%**, solo EC2, con flexibilidad de size y OS.
 
 Se cobra la tarifa reducida hasta agotar el monto comprometido por hora; lo que exceda va a precio On-Demand.

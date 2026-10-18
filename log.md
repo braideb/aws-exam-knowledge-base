@@ -574,3 +574,135 @@ Con el script node de siempre (recreado en el scratchpad): links/embeds rotos, h
 - **Nuevo** por este lint: tras escapar los pipes de `10.04`, su mtime quedó hoy, así que [[rds-vs-aurora]], [[rds-ha-options]] y [[RDS]] figuran como "modificadas" — es solo el arreglo de formato, sin contenido nuevo. No se tocan sus `updated:`.
 
 **Pendiente (igual que el lint anterior, decide el humano):** temas sin página (Lambda, DynamoDB, API Gateway…); [[confused-deputy]] con `sources: []`; sin clippings de CloudFormation/EC2/ECS/EFS/X-Ray; `AWS Prescriptive Guidance.md` sin contenido útil. Las ediciones sin commitear ajenas a este ingest se **reportan, no se tocan**.
+
+## [2026-10-18] segmentación | Módulos 13, 14 y 15 — R53 y CloudFront, Lambda en profundidad, Developer Tools CI/CD
+
+- Pedido explícito del humano: versión mejorada de tres archivos de `raw/notas curso/`, con el formato de los módulos 11 y 12. Se crearon tres carpetas en `raw/notas curso mejorado/`, cada una con su índice:
+  - `13 R53 y CloudFront/`: **25 secciones** (13.01–13.25). Hosted zones, CNAME vs alias, health checks, las 7 routing policies, interoperabilidad, arquitectura de CloudFront, behaviours, TTL e invalidations, SSL/TLS y SNI, origins, ACM, OAI/OAC, signed URLs y cookies, geo restriction, field-level encryption, Lambda@Edge y extra DVA.
+  - `14 Lambda en profundidad/`: **11 secciones** (14.01–14.11). Handler y ciclo de vida (con modelos de invocación y concurrencia), versions, aliases, environment variables, monitoring/logging/tracing, demo de Lambda en VPC con EFS, layers, container images, integración con ALB, resource policies y extra DVA (SAM).
+  - `15 AWS Developer Tools CICD/`: **7 secciones** (15.01–15.07). CI/CD con AWS Code, CodeCommit, CodePipeline, CodeBuild, CodeDeploy, la demo avanzada CatPipeline (en un solo archivo, por decisión del humano) y extra DVA.
+- **Decisión del humano sobre los agregados.** Estas notas traían mucho contenido que no viene de la clase: líneas y tablas enteras en negrita, "(Explicación agregada…)", "(Analogía agregada)" y "Extra para el DVA". Se **integró como texto normal, sin marcar su origen**: se sacó la negrita de línea completa y se conservó la negrita interna en términos clave.
+- **Meta-notas eliminadas** (texto dirigido al humano): "Corregí tu nota…", "como pediste", "(Relleno a partir de la captura/diapositiva):", "La saqué para no duplicar…". Cuando la nota tenía contenido real, por ejemplo la descripción de una captura, se conservó el contenido sin la etiqueta.
+- **Correcciones sobre el original:**
+  - Comillas sin cerrar en `aws lambda publish-version --description`.
+  - `**` sueltos en dos bullets (Kinesis en 14.01 y multi-value headers en 14.09).
+  - Indentación con tabs en el JSON de la policy de ECR (15.06).
+  - Lenguaje agregado a los bloques de código.
+- **Verificación (script en el scratchpad):**
+  - 0 links o embeds rotos.
+  - Embeds 32/32, 22/22 y 14/14: el mismo conjunto de imágenes que el original.
+  - Todos los links de demos `learn.cantrill.io` presentes.
+  - Cadena anterior/siguiente completa en los tres módulos.
+  - 0 meta-notas residuales.
+  - Bytes comparables al original o mayores, por la navegación y las tablas: no se resumió.
+- **Links a la wiki pendientes de ingest:** `[[Lambda]]`, `[[ACM]]`, `[[SAM]]`, `[[CodeCommit]]`, `[[CodeBuild]]`, `[[CodeDeploy]]` y `[[CodePipeline]]` todavía no existen. Ya se hizo así con el módulo 11; las va a crear el ingest. `[[Route53]]`, `[[CloudFront]]`, `[[XRay]]`, `[[lambda-in-vpc]]`, `[[EFS]]`, `[[ECR]]` y `[[ECS]]` ya existen.
+- [[00 Índice general]] suma los módulos 13, 14 y 15.
+- **No se tocó** `wiki/`, [[index]], [[guia-estudio]] ni [[demos]]: el ingest de estos tres módulos queda pendiente.
+
+## [2026-10-18] ingest | Módulos 13, 14 y 15 — R53 y CloudFront, Lambda en profundidad, Developer Tools CI/CD
+
+**Fuentes:**
+- Las 43 secciones de `raw/notas curso mejorado/` segmentadas hoy (ver la entrada anterior): `13 R53 y CloudFront/` (13.01–13.25), `14 Lambda en profundidad/` (14.01–14.11) y `15 AWS Developer Tools CICD/` (15.01–15.07).
+- Clippings ya presentes que se vuelven a citar: alias vs non-alias, supported record types y *Restrict access to an Amazon S3 origin* (OAC).
+- **No hay clippings de Lambda, SAM, ACM ni Code\***: esas páginas llevan ⚠️ de "sin contraste con doc oficial".
+- **Chequeo de modificados** (regla mtime vs `updated:`): fuera de los módulos 13–15, solo `02.01` tiene mtime posterior al último ingest, pero no tiene diff contra git. Es el mismo falso positivo de CRLF ya documentado. **Nada extra que ingestar.**
+- Los agregados DVA de las notas están integrados como texto normal, por decisión del humano en la segmentación. Por eso las páginas marcan como "agregado DVA" lo que no viene de la clase, igual que en ingests anteriores.
+
+**Decisión de estructura:** patrón **hub + conceptos + comparaciones** (como [[EC2]] y [[wiki/services/CloudFormation]]). [[Route53]], [[CloudFront]] y el nuevo [[Lambda]] quedan como hubs que delegan los clusters densos.
+
+**Páginas nuevas (28):**
+- **Servicios (7):**
+  - [[Lambda]]: ciclo de vida, handler, límites, env vars, monitoring/logging/tracing, layers, container images, ALB y Function URLs.
+  - [[ACM]]: generado vs importado, DNS validation, regional + us-east-1, no EC2.
+  - [[SAM]].
+  - [[CodeCommit]], [[CodeBuild]], [[CodeDeploy]] y [[CodePipeline]].
+- **Conceptos (6):**
+  - [[route53-routing-policies]]: las 8 policies y su árbol de decisión.
+  - [[cloudfront-caching]]: TTL, invalidations, cache key y policies.
+  - [[lambda-invocation-models]]: sync/async/ESM, DLQ vs Destinations.
+  - [[lambda-concurrency]]: cold starts, reserved vs provisioned, throttling, SnapStart.
+  - [[lambda-versions-and-aliases]].
+  - [[ci-cd]]: etapas, branches, destinos de deploy, CatPipeline.
+- **Comparaciones (4):** [[signed-urls-vs-signed-cookies]] (incluye S3 presigned), [[cloudfront-functions-vs-lambda-edge]], [[execution-role-vs-resource-policy]] y [[buildspec-vs-appspec]].
+- **Glosario (11):** [[split-horizon-dns]], [[registrar]], [[registry]], [[sni]], [[certificate-authority]], [[cache-hit-ratio]], [[cold-start]], [[hyperplane-eni]], [[dead-letter-queue]], [[canary-deployment]] y [[artifact]]. Del backlog se cierran `registrar`, `registry` y `hyperplane-eni`. Se suman al backlog `origin-shield` y `event-source-mapping`.
+
+**Páginas ampliadas:**
+- [[Route53]] pasa a hub, con:
+  - registrar vs hosting (los 3 escenarios) y propagación de NS;
+  - public vs private hosted zones, split-view y Resolver endpoints;
+  - health checks: formas, tipos, 18%, calculated, CloudWatch Alarm para recursos privados.
+- [[CloudFront]] reescrita como hub, sin perder lo de OAC/OAI que ya tenía. Saca el `⚠️ página inicial`. Suma:
+  - términos y arquitectura;
+  - behaviours, origins y origin groups, Origin Shield;
+  - custom origins (headers e IP), HTTPS y SNI;
+  - geo restriction, field-level encryption y Lambda@Edge.
+- [[alias-vs-cname]]: no se puede apuntar a EC2, Evaluate Target Health, el tipo del alias coincide con el destino, solo si R53 hospeda la zona.
+- [[lambda-in-vpc]]:
+  - la demo TheCatAPI (EFS access point, `/mnt/efs`, schedule de EventBridge), "se conecta, no corre adentro" y el cleanup de ENIs;
+  - Hyperplane linkeado;
+  - la nota "página de Lambda pendiente" se reemplaza por el link al hub.
+- [[XRay]]: la pata Lambda con active tracing, `AWSXRayDaemonWriteAccess` y variables (reemplaza el "sin página de servicio todavía").
+- Integraciones agregadas en [[ECS]], [[ECR]], [[CloudWatchLogs]], [[EventBridge]], [[S3]], [[wiki/services/CloudFormation]], [[EFS]], [[SecretsManager]], [[IAM]], [[global-infrastructure]] e [[iam-policy-evaluation]].
+- **22 términos de glosario** con backlinks nuevos en "Dónde aparece":
+  - [[confused-deputy]] **deja de tener `sources: []`**: cita 14.10 (`SourceArn`/`SourceAccount` en `add-permission`). Era un pendiente de los lints anteriores.
+  - Los demás son [[idempotency]], [[execution-role]], [[edge-location]], [[ttl]], [[blue-green-deployment]], [[rolling-deployment]], [[throttling]], [[zone-apex]], [[presigned-url]], [[ephemeral-storage]], [[serverless]], [[failover]], [[eni]], [[sigv4]], [[posix]], [[prefix-list]], [[implicit-deny]], [[custom-metric]], [[temporary-credentials]] y [[cross-account]], además de [[globally-resilient]] (solo `sources`).
+
+**Dominios:**
+- [[dva-development]]: el Task 2 (Lambda) queda cubierto. Lambda sale de los huecos; quedan API Gateway, DynamoDB, SQS/SNS y Step Functions.
+- [[dva-deployment]] pasa a ✅: CI/CD completo, aliases y traffic shifting, SAM. Quedan Beanstalk, CDK, AppConfig y stages de API GW.
+- [[dva-security]]: ACM sale de los huecos (queda Cognito).
+- [[dva-troubleshooting]]: errores y métricas de Lambda, caching de CloudFront, deploys de Code*.
+
+**[[guia-estudio]]:**
+- **Bloques nuevos:** **9 — Serverless (Lambda)**, **10 — Entrega global: DNS avanzado y CDN** y **12 — CI/CD**. IaC pasa a ser el 11 y suma [[SAM]].
+- **Movimientos:** [[lambda-in-vpc]] pasa del bloque 3 al 9, y [[CloudFront]] del 5 al 10.
+
+**[[demos]]:** +25 demos (9 + 7 + 9), con un total de **88**.
+
+**[[index]]:**
+- **224 páginas:** 86 de conocimiento (31 services + 29 concepts + 22 comparisons + 4 domains) + 135 de glosario + 3 de examen.
+- 205/205 secciones ingestadas.
+- Nueva nota ⚠️ de "sin clippings" para Lambda, SAM, ACM y Code*.
+
+**Verificación:**
+- 0 links o embeds rotos en `wiki/`, `raw/notas curso mejorado/`, [[index]], [[guia-estudio]], [[demos]] y este log.
+- Los únicos "rotos" del vault son los autores en el frontmatter de 14 clippings de `raw/doc oficial/` (preexistentes, fuera de alcance).
+- 0 huérfanas, 0 pipes de alias sin escapar en tablas.
+- Todas las páginas de `wiki/` figuran en [[index]], y las que no son glosario ni examen figuran en [[guia-estudio]].
+- Frontmatter completo; 0 `sources` inexistentes.
+
+**Pendiente (decide el humano):**
+- Traer clippings de **Lambda** (límites, invocación asíncrona, SnapStart), **CodeDeploy/CodeBuild** (appspec, buildspec), **ACM** y **CloudFront caching**, para cruzar los datos que vienen de los agregados DVA.
+- Temas sin página que siguen siendo prioridad DVA: **API Gateway**, **DynamoDB**, **SQS/SNS**, **Step Functions**, **Cognito**, **Elastic Beanstalk**.
+- ¿Cheat sheet de repaso para Lambda + CI/CD, como los de VPC/EC2/bases? Los "Extra para el DVA" de las notas ya son tablas de escenario → respuesta y están volcados en los Gotchas de cada página.
+
+## [2026-10-18] lint | Imágenes sin usar de los módulos nuevos + revisión post-ingest
+
+**Pedido del humano:** revisar las imágenes que agregó y al final no usó, y después hacer un lint.
+
+**Imágenes.** Mismo método que el lint del 2026-09-28: buscar cada imagen de `raw/assets/` por nombre (tal cual, URL-encoded y sin extensión) en todos los `.md`, `.canvas` y `.json` de `Knowledge Bases/`, sin contar `workspace.json`, `graph.json` ni este log. Resultado: de 351 imágenes, **11 sin ninguna referencia**, todas agregadas al stage de git pero sin commitear. Se revisaron una por una:
+- **1 útil, embebida:** `Pasted image 20261018024758.png`, el diagrama de la arquitectura completa de CatPipeline (commit → CodeBuild → ECR → deploy → ECS Fargate). El Stage 4 de la demo no tenía imagen. Se agregó en [[15.06 Demostración - CatPipeline]] (Stage 4, con una línea que describe el flujo numerado) y en [[ci-cd]].
+- **10 redundantes, eliminadas con `git rm -f`** por decisión del humano. Las 2 del 02/10 (`…003838`, `…014949`) estaban commiteadas y se recuperan con `git checkout HEAD -- "raw/assets/<nombre>"`. Las 8 del 18/10 nunca se commitearon y no se pueden recuperar desde git:
+  - **Duplicados exactos** de una imagen embebida: `20261002003838` (= `…003804`, read replicas en 10.09) y `20261018163702` (= `…162803`, diagrama de la demo VPC Lambda + EFS en 14.06).
+  - **Versiones previas** de una imagen embebida: `20261002014949` (Aurora key differences con 4 bullets; la embebida `…015013` tiene 5), `20261018185347` (resource policy sin la anotación *Default – Trusts AWS Account*), `20261018153010` (código de env vars con el error, antes del fix de `…153047`) y `20261018152842` (env vars vacías, previa a `…152921`).
+  - **Slides ya transcritas como texto:** `20261018011459` (destinos de deploy, 15.01), `20261018134304` (ciclo de vida de Lambda, 14.01), `20261018154224` (Lambda logging, 14.05) y `20261018185950` (resumen de resource policies, 14.10).
+- Quedan **341 imágenes, todas en uso**. El módulo 15 pasa de 14 a **15 embeds**: la verificación de la segmentación decía 14/14 y ahora es una más, por la imagen agregada.
+
+**Lint estructural (OK):**
+- 0 links o embeds rotos en `wiki/`, `raw/notas curso mejorado/`, [[index]], [[guia-estudio]], [[demos]] y este log. Los 14 "rotos" del vault son nombres de autores en el frontmatter de clippings de `raw/doc oficial/`: preexistentes, y el LLM no edita `raw/doc oficial/`.
+- 0 huérfanas, 0 pipes de alias sin escapar en tablas, frontmatter completo y 0 `sources` inexistentes.
+- Las 224 páginas están en [[index]], y todas las que no son glosario ni examen están en [[guia-estudio]].
+
+**Corregido:**
+- **Links a servicios con página nueva:** 45 páginas nombraban Lambda, ACM, SAM, CodeBuild, CodePipeline o CodeCommit sin linkearlos, porque fueron escritas antes de que existieran esas páginas. Se linkeó la **primera mención** fuera de código, headings y links existentes. Son 37 de [[Lambda]], 2 de [[ACM]], 2 de [[CodeBuild]], 1 de [[SAM]], 1 de [[CodePipeline]] y 1 de [[CodeCommit]]. No se tocaron sus `updated:`, porque es solo formato.
+- **Frase ambigua** en [[dva-deployment]] (módulo 08): "mueve el tráfico todo de una vez, en canary o en linear" → "de golpe (AllAtOnce), en canary o en linear", con links a [[canary-deployment]] y [[CodeDeploy]].
+
+**Contradicciones (revisado sin cambios):**
+- Edge locations: **400+** en [[global-infrastructure]], [[edge-location]] y [[CloudFront]]. El "más de 200" de la nota 13.14 es el dato de cuando se grabó el curso.
+- Coinciden entre páginas los límites de Lambda (timeout 15 min, 6 MB / 256 KB, 10.240 MB), el umbral del 18% y los 256 calculated checks de Route 53, el sampling de X-Ray y el default TTL de 24 h.
+
+**Detector de modificados:** 11 páginas con fuentes de mtime posterior a su `updated:`. Son todas **falsos positivos ya documentados**: 02.01 y clippings con CRLF, 04.06, 09.12 (diferencia de zona horaria) y 10.04 (el arreglo de pipes del lint del 10-10). Ninguna tiene diff contra git.
+
+**Temas sin página, por cantidad de páginas que los mencionan:** DynamoDB (30), ELB/ALB (28), SNS (24), SQS (21), API Gateway (19), Kinesis (12), Auto Scaling (11), Beanstalk (7), Cognito (5), ElastiCache (5) y Step Functions (4). Lambda salió de la lista con el ingest de hoy. Para DVA-C02 la prioridad es **DynamoDB, API Gateway y SQS/SNS**.
+
+**Pendiente (decide el humano):** clippings de Lambda, Code*, ACM y caching de CloudFront para cruzar los agregados DVA; `AWS Prescriptive Guidance.md` sigue sin contenido útil.

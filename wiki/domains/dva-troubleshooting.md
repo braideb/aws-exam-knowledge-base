@@ -4,7 +4,7 @@ category: domain
 tags: [dva-c02, troubleshooting, optimization, monitoring, logging]
 exam: [DVA-C02]
 sources: ["https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"]
-updated: 2026-10-05
+updated: 2026-10-18
 ---
 
 # DVA-C02 · Dominio 4 — Troubleshooting and Optimization
@@ -63,13 +63,20 @@ Diagnosticar y resolver problemas de aplicaciones: observabilidad (métricas, lo
 | **Base de datos**: `too many connections` desde Lambda (RDS Proxy), app que no vuelve tras un [[failover]] (cache de DNS), lecturas desactualizadas en una réplica ([[replication-lag]]), failover lento (lag o Aurora sin replicas) | [[RDS]], [[Aurora]], [[rds-ha-options]] | ✅ curso + doc oficial |
 | Rotación de Secrets Manager que falla (la Lambda en la VPC sin endpoint ni NAT) | [[SecretsManager]], [[vpc-endpoints]] | ✅ |
 | Optimización de costo de bases: Aurora Serverless v2 / auto-pause, I/O-Optimized vs Standard | [[Aurora]] | ✅ |
+| **Lambda que falla o tarda**: Throttles (no cuentan como Errors), 429, cold starts (Init Duration en la línea REPORT), timeout de 3 s por defecto, logs que no aparecen (AWSLambdaBasicExecutionRole) | [[Lambda]], [[lambda-concurrency]] | ✅ curso + agregado DVA |
+| **Instrumentar Lambda** (Task 2): métricas por dimensión (Executed Version), Lambda Insights, **EMF**, active tracing + annotations | [[Lambda]], [[XRay]] | ✅ curso |
+| Event-driven que se traba: IteratorAge creciente, lote que bloquea un shard, mensajes SQS duplicados (visibility timeout) | [[lambda-invocation-models]] | ✅ agregado DVA |
+| **Optimizar** (Task 3): memoria = CPU, concurrency, inicialización fuera del handler | [[Lambda]], [[lambda-concurrency]] | ✅ curso |
+| **CloudFront**: cache hit ratio bajo (cache key, TTL, Origin Shield), usuarios con la versión vieja, 502 por certificado del origin, 403 de S3/OAC/geo restriction | [[cloudfront-caching]], [[CloudFront]] | ✅ curso |
+| **DNS**: health checks de recursos privados (CloudWatch Alarm), private hosted zone que no resuelve, NS que no propagan | [[Route53]] | ✅ curso |
+| **Deploys que fallan**: *buildspec.yml does not exist*, agent de CodeDeploy caído, instance profile sin S3, timeout de hooks, pipeline que no arranca (regla de EventBridge), action fallida (service role) | [[CodeBuild]], [[CodeDeploy]], [[CodePipeline]] | ✅ solo curso |
 
 ## Servicios más importantes para este dominio
 
-[[CloudWatch]], [[CloudWatchLogs]], [[XRay]], [[CloudTrail]], [[EventBridge]] — todos con página. Se suman [[EC2]] y [[EBS]] como objeto de diagnóstico, y [[ECS]] para containers.
+[[CloudWatch]], [[CloudWatchLogs]], [[XRay]], [[CloudTrail]], [[EventBridge]], [[Lambda]] — todos con página. Se suman [[EC2]] y [[EBS]] como objeto de diagnóstico, y [[ECS]] para containers.
 
 > **Las tres patas de la observabilidad:** métricas ([[CloudWatch]]: *cuánto*), logs ([[CloudWatchLogs]]: *qué pasó*) y trazas ([[XRay]]: *por dónde pasó la request y cuánto tardó cada tramo* — [[distributed-tracing]]). "Quién hizo qué" no es ninguna de las tres: es auditoría, [[CloudTrail]].
 
 > **El razonamiento de troubleshooting que más rinde:** los [[vpc-flow-logs|flow logs]] dicen *que* se bloqueó, no *quién*. Si se ve el **request ACCEPT y la respuesta REJECT**, corta la **NACL** (le falta la regla outbound de ephemeral ports); si se ve **solo el request REJECT**, puede ser el SG o la NACL de entrada. Y para ver el **contenido** de los paquetes no sirven los flow logs: hace falta [[traffic-mirroring|Traffic Mirroring]].
 
-> ⚠️ **Huecos pendientes de ingest**: clippings de doc oficial de **X-Ray** (la página sale solo del curso), CloudWatch **Logs Insights**, **Embedded Metric Format**, ServiceLens, análisis de errores de Lambda/API Gateway ([[throttling]], cold starts, códigos 4xx/5xx).
+> ⚠️ **Huecos pendientes de ingest** (actualizado 2026-10-18): clippings de doc oficial de **X-Ray** y de **Lambda**, CloudWatch **Logs Insights**, ServiceLens, errores de **API Gateway**. *Errores de Lambda ([[throttling]], cold starts, logs faltantes, IteratorAge) y EMF quedaron cubiertos con el módulo 14.*

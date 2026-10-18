@@ -70,7 +70,7 @@ El flujo real:
 5. STS devuelve [[temporary-credentials|credenciales temporales]] nuevas, con los permisos del rol, típicamente por 1 h.
 6. Opera en Prod **sin haber tenido nunca un usuario propio ahí**.
 
-Es el mismo mecanismo que usa Lambda con su [[execution-role|execution role]] ([[IAM]]); la única diferencia es que ahí el `Principal` de la trust policy era un servicio y acá es otra cuenta.
+Es el mismo mecanismo que usa [[Lambda]] con su [[execution-role|execution role]] ([[IAM]]); la única diferencia es que ahí el `Principal` de la trust policy era un servicio y acá es otra cuenta.
 
 ![[Pasted image 20260707010344.png]]
 

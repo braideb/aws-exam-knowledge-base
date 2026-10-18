@@ -64,7 +64,7 @@ Destilado de los módulos 06 (EC2) y 09 (Advanced EC2). A diferencia del de VPC,
 | Cluster PG — single-stream | **10 Gbps** (5 Gbps fuera) |
 | ENA / Intel 82599 VF | **100** / 10 Gbps |
 | EFS — puerto NFS | **2049** |
-| Lambda — `/tmp` | **512 MB a 10 GB** (más → EFS) |
+| [[Lambda]] — `/tmp` | **512 MB a 10 GB** (más → EFS) |
 | FSx for Lustre — OST / mínimo / incremento | **1,17 TiB** / **1,2 TiB** / **2,4 TiB** |
 | FSx for Lustre — burst | **1.300 MB/s por TiB** |
 | FSx for Lustre — retención de backups | **0 a 35 días** |

@@ -16,7 +16,7 @@ Los tres son **file storage** compartido y gestionado ([[storage-types]]): un fi
 | | [[EFS]] | [[FSx]] for Windows File Server | [[FSx]] for Lustre |
 |---|---|---|---|
 | Protocolo | [[nfs\|NFS]] v4 | [[smb\|SMB]] | Cliente Lustre |
-| Clientes | Linux (EC2, Lambda, ECS/EKS) y macOS | Windows | Linux |
+| Clientes | Linux (EC2, [[Lambda]], ECS/EKS) y macOS | Windows | Linux |
 | Permisos | [[posix\|POSIX]] | Modelo de Windows + [[active-directory\|Active Directory]] | [[posix\|POSIX]] |
 | Caso típico | File share Linux compartido | File shares corporativos de Windows | [[hpc\|HPC]] / ML sobre datos de S3 |
 | Resiliencia | Regional ([[multi-az\|multi-AZ]]) u One Zone | Single-AZ o Multi-AZ | **Siempre una AZ**: Scratch sin replicación, Persistent replicado en la AZ |

@@ -3,8 +3,8 @@ title: Throttling
 category: glossary
 tags: [kms, limites, performance, s3]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Understanding Amazon DNS - Amazon Virtual Private Cloud.md", "raw/notas curso mejorado/04 S3/04.06 S3 Object Encryption.md", "raw/notas curso mejorado/04 S3/04.07 S3 Bucket Keys.md"]
-updated: 2026-10-03
+sources: ["raw/doc oficial/Understanding Amazon DNS - Amazon Virtual Private Cloud.md", "raw/notas curso mejorado/04 S3/04.06 S3 Object Encryption.md", "raw/notas curso mejorado/04 S3/04.07 S3 Bucket Keys.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md"]
+updated: 2026-10-18
 ---
 
 # Throttling
@@ -18,7 +18,8 @@ Respuesta de un servicio AWS cuando el volumen de llamadas supera su límite de 
 ## Dónde aparece
 
 - [[data-encryption-key]], [[s3-encryption]] — SSE-KMS llama a KMS **por cada objeto** (5.500–50.000 req/s según region); **S3 Bucket Keys** reduce hasta 99% esas llamadas
-- [[dva-troubleshooting]] — throttling de Lambda/API Gateway como causa de errores 4xx/5xx
+- [[dva-troubleshooting]] — throttling de [[Lambda]]/API Gateway como causa de errores 4xx/5xx
+- [[lambda-concurrency]] — superar la concurrencia: 429 en síncrono, reintentos hasta 6 h en asíncrono; la métrica Throttles no cuenta como Errors
 - También en: [[VPC]] · [[XRay]] · [[SSMParameterStore]]
 
 ## Dato de examen

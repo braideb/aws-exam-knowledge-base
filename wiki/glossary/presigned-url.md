@@ -3,8 +3,8 @@ title: Presigned URL
 category: glossary
 tags: [s3, iam, temporary-credentials, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Download and upload objects with presigned URLs - Amazon Simple Storage Service.md", "raw/notas curso mejorado/04 S3/04.11 S3 Presigned URLs.md", "raw/notas curso mejorado/04 S3/04.10 S3 Replication.md"]
-updated: 2026-10-03
+sources: ["raw/doc oficial/Download and upload objects with presigned URLs - Amazon Simple Storage Service.md", "raw/notas curso mejorado/04 S3/04.11 S3 Presigned URLs.md", "raw/notas curso mejorado/04 S3/04.10 S3 Replication.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.21 Private Behaviours - Signed URLs y Cookies.md"]
+updated: 2026-10-18
 ---
 
 # Presigned URL
@@ -22,10 +22,11 @@ Es la URL normal de un objeto S3 más query params con las credenciales del gene
 - [[IAM]], [[temporary-credentials]] — por qué no conviene generarlas con credenciales de un rol
 - [[wiki/services/CloudFormation]], [[cfn-init-and-signals]] — la **ResponseURL** de un custom resource y el **WaitHandle** son URLs prefirmadas
 - [[dva-development]] — dominio 1 del examen DVA-C02
+- [[signed-urls-vs-signed-cookies]] — contraste con las signed URLs/cookies de CloudFront
 
 ## Dato de examen
 
-- La vida real de una presigned URL generada desde un rol (Lambda, EC2 instance role) es **el menor** entre su propia expiración y la de las credenciales que la firmaron — con roles de ~1h, "se vencen antes de tiempo" aunque se pidió más tiempo.
+- La vida real de una presigned URL generada desde un rol ([[Lambda]], EC2 instance role) es **el menor** entre su propia expiración y la de las credenciales que la firmaron — con roles de ~1h, "se vencen antes de tiempo" aunque se pidió más tiempo.
 - Expiración máxima según quién la genera: consola 1 min–12h; CLI/SDK hasta 7 días; con credenciales de instance role ~6h; con AssumeRole ~1h.
 
 ## Ver también

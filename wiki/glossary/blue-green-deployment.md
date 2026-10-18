@@ -3,8 +3,8 @@ title: Blue/green deployment
 category: glossary
 tags: [deployment, ecs, codedeploy, cicd, estrategias-de-deploy]
 exam: [DVA-C02, DOP-C02, SAA-C03]
-sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md"]
-updated: 2026-09-28
+sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md"]
+updated: 2026-10-18
 ---
 
 # Blue/green deployment
@@ -25,6 +25,8 @@ En [[ECS]] lo hace **CodeDeploy**: crea un segundo grupo de tasks con la versió
 
 - [[ECS]] — deployments de un service
 - [[dva-deployment]] — estrategias de deployment del Task 4
+- [[CodeDeploy]] — blue/green en EC2 (instancias nuevas) y ECS (dos target groups)
+- [[lambda-versions-and-aliases]] — aliases como mecanismo blue/green en [[Lambda]]
 
 ## Dato de examen
 

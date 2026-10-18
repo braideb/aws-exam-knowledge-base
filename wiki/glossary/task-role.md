@@ -13,7 +13,7 @@ updated: 2026-10-03
 
 ## Definición
 
-Se declara en la task definition. Cuando la task arranca, lo asume y entrega [[temporary-credentials|credenciales temporales]] a los containers. Es la best practice para darle permisos a una app en containers, y el equivalente del [[execution-role]] de Lambda y del [[instance-profile]] de EC2.
+Se declara en la task definition. Cuando la task arranca, lo asume y entrega [[temporary-credentials|credenciales temporales]] a los containers. Es la best practice para darle permisos a una app en containers, y el equivalente del [[execution-role]] de [[Lambda]] y del [[instance-profile]] de EC2.
 
 Hay tres roles que se confunden seguido en ECS:
 

@@ -18,7 +18,7 @@ Servicio de **máquinas virtuales (instancias)** — el [[iaas|IaaS]] clásico d
 ## Casos de uso
 
 - **SO tradicional**: la app necesita cierto sistema operativo, runtime y configuración.
-- **Cómputo de larga duración**: Lambda corta a los 15 minutos; EC2 corre meses o años.
+- **Cómputo de larga duración**: [[Lambda]] corta a los 15 minutos; EC2 corre meses o años.
 - **Apps tipo servidor**, a la espera de conexiones entrantes.
 - **Cargas con ráfagas o steady-state**: hay instance types para cada perfil.
 - **Monolitos** con varios componentes en la misma pila.

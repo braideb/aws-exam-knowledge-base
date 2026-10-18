@@ -106,7 +106,7 @@ Detalles cross-region de la doc ¹: si se borra la instancia de origen, la répl
 - Permiso: **`rds-db:connect`** sobre `arn:aws:rds-db:<region>:<account>:dbuser:<resource-id>/<usuario>`. En PostgreSQL además `GRANT rds_iam TO <usuario>` ¹.
 - **Es autenticación, no autorización**: los permisos dentro de la base siguen siendo del usuario local.
 - Solo **MariaDB, MySQL y PostgreSQL** ¹ (más Aurora MySQL/PostgreSQL). Exige SSL/TLS. Deshabilitado por defecto.
-- Ideal con [[temporary-credentials|credenciales temporales]] de un instance role o una Lambda. Contra: límite de conexiones nuevas por segundo y consumo de memoria extra ¹ → para mucha concurrencia, **RDS Proxy**.
+- Ideal con [[temporary-credentials|credenciales temporales]] de un instance role o una [[Lambda]]. Contra: límite de conexiones nuevas por segundo y consumo de memoria extra ¹ → para mucha concurrencia, **RDS Proxy**.
 
 ### RDS Proxy
 

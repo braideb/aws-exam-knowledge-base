@@ -3,8 +3,8 @@ title: Ephemeral storage
 category: glossary
 tags: [storage, ec2, instance-store]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/06 Elastic Compute Cloud (EC2)/06.04 Storage Refresh.md", "raw/notas curso mejorado/06 Elastic Compute Cloud (EC2)/06.09 Instance Store Volumes.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/06 Elastic Compute Cloud (EC2)/06.04 Storage Refresh.md", "raw/notas curso mejorado/06 Elastic Compute Cloud (EC2)/06.09 Instance Store Volumes.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md"]
+updated: 2026-10-18
 ---
 
 # Ephemeral storage
@@ -21,6 +21,7 @@ Describe la **durabilidad**, no la forma de conectarse. En EC2 el caso es el **i
 - [[instance-store-vs-ebs]] — el eje de la decisión
 - [[EC2]] — ciclo de vida de la instancia
 - [[EFS]] — la alternativa persistente y compartida para containers y Lambda (más allá de `/tmp`)
+- [[Lambda]] — `/tmp` de 512 MB a 10 GB, sobrevive entre warm starts (caché, no persistencia)
 - También en: [[ec2-cheat-sheet]] · [[global-infrastructure]] · [[EKS]]
 
 ## Dato de examen

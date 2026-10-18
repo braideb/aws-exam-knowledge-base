@@ -3,8 +3,8 @@ title: Amazon ECR (Elastic Container Registry)
 category: service
 tags: [ecr, containers, registry, docker, seguridad, cicd]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.08 Elastic Container Registry (ECR).md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.02 Docker Images, Containers y Registries.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.08 Elastic Container Registry (ECR).md", "raw/notas curso mejorado/08 Containers, ECS y ECR/08.02 Docker Images, Containers y Registries.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.08 Lambda Container Images.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md"]
+updated: 2026-10-18
 ---
 
 # Amazon ECR (Elastic Container Registry)
@@ -73,6 +73,8 @@ docker push <account-id>.dkr.ecr.<region>.amazonaws.com/app:latest
 - CodeBuild — build + tag + push en el pipeline; necesita **privileged mode** para construir images de Docker.
 - Amazon Inspector — enhanced scanning.
 - [[CloudTrail]], [[CloudWatch]], [[EventBridge]] — auditoría, métricas y eventos.
+- [[Lambda]] — las **container images** de Lambda (hasta 10 GB) tienen que estar en ECR, con el runtime interface client incluido.
+- [[CodeBuild]] — en CatPipeline el build hace login con `aws ecr get-login-password`, pushea `:latest` y `:<commit hash>`; el service role necesita permisos de ECR (inline policy) y el proyecto, **privileged mode**.
 
 ## Gotchas y trampas del examen
 

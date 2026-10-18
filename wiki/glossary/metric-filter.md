@@ -27,7 +27,7 @@ Regla configurada sobre un log group que busca un patrón (por ejemplo, la palab
 ## Dato de examen
 
 - "Alertar cuando aparece X en los logs" → **metric filter + alarm + SNS**.
-- No confundir con el [[subscription-filter|subscription filter]]: el metric filter convierte logs en **métricas**; el subscription filter **reenvía los logs** a Lambda/Kinesis/Firehose.
+- No confundir con el [[subscription-filter|subscription filter]]: el metric filter convierte logs en **métricas**; el subscription filter **reenvía los logs** a [[Lambda]]/Kinesis/Firehose.
 - Cada combinación única de dimension generada por un metric filter se factura aparte — cuidado con la [[high-cardinality|alta cardinalidad]].
 
 ## Ver también

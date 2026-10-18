@@ -13,7 +13,7 @@ updated: 2026-09-24
 
 ## Definición
 
-Lo que ocurre *dentro* del recurso: `GetObject`/`PutObject` en [[S3]], `Invoke` de Lambda, operaciones item-level de DynamoDB, `Publish` de SNS, mensajes de SQS. Suelen ser órdenes de magnitud más frecuentes que las de [[control-plane]].
+Lo que ocurre *dentro* del recurso: `GetObject`/`PutObject` en [[S3]], `Invoke` de [[Lambda]], operaciones item-level de DynamoDB, `Publish` de SNS, mensajes de SQS. Suelen ser órdenes de magnitud más frecuentes que las de [[control-plane]].
 
 ## Dónde aparece
 

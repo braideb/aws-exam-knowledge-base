@@ -3,8 +3,8 @@ title: AWS Global Infrastructure
 category: concept
 tags: [fundamentos, regions, availability-zones, edge-locations, resiliencia, networking]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.01 Servicios públicos vs. privados.md", "raw/notas curso mejorado/01 Fundamentos de AWS/01.02 AWS Global Infrastructure.md", "raw/notas curso mejorado/01 Fundamentos de AWS/01.03 Availability Zones (AZ).md"]
-updated: 2026-10-03
+sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.01 Servicios públicos vs. privados.md", "raw/notas curso mejorado/01 Fundamentos de AWS/01.02 AWS Global Infrastructure.md", "raw/notas curso mejorado/01 Fundamentos de AWS/01.03 Availability Zones (AZ).md", "raw/notas curso mejorado/13 R53 y CloudFront/13.14 CloudFront Architecture.md"]
+updated: 2026-10-18
 ---
 
 # AWS Global Infrastructure
@@ -38,7 +38,7 @@ Las tres zonas de red:
 
 > **`us-east-1` (N. Virginia) es especial — cae en el examen:**
 > - Los **eventos de servicios globales** (IAM, STS, CloudFront, Route 53) se registran acá en [[CloudTrail]].
-> - Operaciones globales van contra `us-east-1`: crear buckets sin region, algunas APIs de billing y —el clásico— los **certificados de ACM para CloudFront deben emitirse en `us-east-1`** aunque tu infra esté en otra region.
+> - Operaciones globales van contra `us-east-1`: crear buckets sin region, algunas APIs de billing y —el clásico— los **certificados de [[ACM]] para CloudFront deben emitirse en `us-east-1`** aunque tu infra esté en otra region.
 > - Suele ser la **más barata**, donde los servicios nuevos **aparecen primero**, y la de **más historial de outages** (por ser la más usada).
 
 ![[Pasted image 20260614005731.png]]
@@ -79,3 +79,4 @@ Puntos de presencia pequeños (**400+ PoPs**, muchos más que regiones) cerca de
 - "¿Sobrevive a la caída de una region?" → replicación cross-region (CRR de S3, backups en otra region).
 - Los servicios AZ-resilient (EC2, EBS) son siempre el punto débil a redundar ([[single-point-of-failure]]).
 - No confundir "servicio público" (red) con "datos públicos" (permisos).
+- *"¿Qué hay entre las edge locations y el origin de CloudFront?"* → las **regional edge caches**: menos y más grandes, compartidas por varias edge locations de una zona ([[CloudFront]], [[cloudfront-caching]]).

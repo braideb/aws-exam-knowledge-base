@@ -3,8 +3,8 @@ title: Idempotency (idempotencia)
 category: glossary
 tags: [arquitectura, event-driven, serverless, sqs, lambda]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Amazon S3 Event Notifications - Amazon Simple Storage Service.md", "raw/doc oficial/Amazon RDS and Aurora High Availability Guide - Multi-AZ, Read Replicas, RDS Proxy, and Global Database Failover.md"]
-updated: 2026-10-05
+sources: ["raw/doc oficial/Amazon S3 Event Notifications - Amazon Simple Storage Service.md", "raw/doc oficial/Amazon RDS and Aurora High Availability Guide - Multi-AZ, Read Replicas, RDS Proxy, and Global Database Failover.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md"]
+updated: 2026-10-18
 ---
 
 # Idempotency (idempotencia)
@@ -23,6 +23,7 @@ Cómo se logra: deduplicar por un ID único del evento, usar escrituras condicio
 - [[EventBridge]] — reintentos y DLQ
 - [[dva-development]] — arquitecturas event-driven, pilar del DVA-C02
 - [[cfn-init-and-signals]], [[desired-state-configuration]] — `cfn-init` es idempotente: si ya está en el estado deseado, no hace nada
+- [[lambda-invocation-models]] — async y polling entregan **más de una vez**: deduplicar por el ID del evento
 - También en: [[horizontal-vs-vertical-scaling]] · [[eventual-consistency]] · [[serverless]] · [[stateless]] · [[RDS]]
 
 ## Dato de examen

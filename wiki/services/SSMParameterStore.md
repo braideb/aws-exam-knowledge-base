@@ -63,7 +63,7 @@ Un parámetro Standard se puede **pasar a Advanced, pero no volver** ¹. Por def
 
 - **Parámetros públicos**: los crea AWS. El clásico es el ID de la AMI más reciente de un SO en una región.
 - **Referencia a [[SecretsManager|Secrets Manager]]**: con el prefijo `/aws/reference/secretsmanager/<secreto>` se lee un secreto de Secrets Manager a través de la API de Parameter Store.
-- Lo usan de forma nativa CloudFormation, EC2 (la CLI desde la instancia), Lambda, [[ECS]] (secrets en la task definition) y el CloudWatch Agent.
+- Lo usan de forma nativa CloudFormation, EC2 (la CLI desde la instancia), [[Lambda]], [[ECS]] (secrets en la task definition) y el CloudWatch Agent.
 
 ## Integración con otros servicios
 

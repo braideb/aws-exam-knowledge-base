@@ -3,8 +3,8 @@ title: EventBridge
 category: service
 tags: [eventbridge, eventos, event-driven, automatizacion, cloudwatch-events]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.11 CloudWatch — Basics.md", "raw/doc oficial/Using EventBridge - Amazon Simple Storage Service.md"]
-updated: 2026-09-19
+sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.11 CloudWatch — Basics.md", "raw/doc oficial/Using EventBridge - Amazon Simple Storage Service.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.06 Demostración - Lambda en VPC con EFS (TheCatAPI).md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.03 AWS CodePipeline.md"]
+updated: 2026-10-18
 ---
 
 # EventBridge
@@ -42,6 +42,9 @@ El **hub de eventos** de AWS — la evolución de CloudWatch Events (mismo backe
 - [[S3]] — fuente de eventos de objetos (alternativa moderna a Event Notifications).
 - [[CloudWatch]] — hermano de monitoreo; EventBridge se encarga de *reaccionar*.
 - [[CloudTrail]] — para eventos de API que no emiten evento nativo, EventBridge puede matchear sobre lo que CloudTrail captura.
+- [[Lambda]] — reglas de **schedule** (la demo de Lambda en VPC invoca `catdownloader` cada 2 minutos); invocación asíncrona; también como destino de Lambda Destinations.
+- [[CodePipeline]] / [[CodeCommit]] / [[CodeBuild]] — los cambios de estado de pipelines, repos y builds llegan al event bus; la source stage detecta commits por eventos.
+- [[ACM]] — eventos de vencimiento de certificados importados.
 
 ## Gotchas y trampas del examen
 

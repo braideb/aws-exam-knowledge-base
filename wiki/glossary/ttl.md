@@ -3,8 +3,8 @@ title: TTL (Time To Live)
 category: glossary
 tags: [dns, route53, cache, records]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.15 DNS Record Types.md", "raw/doc oficial/Choosing between alias and non-alias records - Amazon Route 53.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.15 DNS Record Types.md", "raw/doc oficial/Choosing between alias and non-alias records - Amazon Route 53.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.16 TTL and Invalidations.md"]
+updated: 2026-10-18
 ---
 
 # TTL — Time To Live
@@ -21,6 +21,7 @@ Trade-off: TTL **alto** = menos consultas y más barato, pero los cambios tardan
 
 - [[Route53]] — sección TTL y caching
 - [[alias-vs-cname]] — los ALIAS **no permiten TTL configurable** (lo maneja AWS)
+- [[cloudfront-caching]] — default/min/max TTL y headers `Cache-Control`/`Expires` en CloudFront
 - También en: [[failover]] · [[zone-apex]] · [[databases-cheat-sheet]] · [[ec2-cheat-sheet]] · [[RDS]]
 
 ## Dato de examen

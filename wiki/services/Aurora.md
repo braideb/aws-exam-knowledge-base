@@ -109,7 +109,7 @@ Motor relacional **creado por AWS**, compatible con **MySQL y PostgreSQL**. Ofic
 
 ### Otros
 
-- **RDS Data API**: consultas SQL por **HTTPS/SDK**, sin conexión persistente y sin tener la Lambda en la VPC. Las credenciales salen de [[SecretsManager]]. La doc actual la habilita para clusters **provisioned y Serverless v2** (el curso la asocia solo a Serverless) ¹.
+- **RDS Data API**: consultas SQL por **HTTPS/SDK**, sin conexión persistente y sin tener la [[Lambda]] en la VPC. Las credenciales salen de [[SecretsManager]]. La doc actual la habilita para clusters **provisioned y Serverless v2** (el curso la asocia solo a Serverless) ¹.
 - **Aurora replica auto scaling**: agrega o quita replicas según la carga.
 - **RDS Proxy con Aurora** ([[connection-pooling]]) ¹: el endpoint por defecto va al writer, pero se pueden crear **endpoints read-only** del proxy que van a las replicas.
 - Promover a un cluster independiente una **read replica de Aurora MySQL cross-region** (binlog) es manual y reinicia las instancias ¹.

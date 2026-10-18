@@ -3,8 +3,8 @@ title: Confused Deputy
 category: glossary
 tags: [iam, seguridad, cross-account, roles, ataques]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: []
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.10 Lambda Resource Policies.md"]
+updated: 2026-10-18
 ---
 
 # Confused Deputy
@@ -22,6 +22,7 @@ Un [[saas|SaaS]] (el "deputy") tiene permiso para asumir roles en las cuentas de
 - [[IAM]] — gotchas: "un rol de terceros (SaaS) debe exigir External ID"
 - [[CloudFront]] — variante del mismo patrón: la bucket policy de OAC exige `AWS:SourceArn` = ARN de la distribución
 - [[KMS]] — `SourceArn` como grant constraint obligatorio cuando el grantee es un service principal
+- [[execution-role-vs-resource-policy]] — `add-permission` sin `SourceArn`/`SourceAccount` deja que cualquier bucket de cualquier cuenta invoque la función
 - También en: [[cross-account]] · [[external-id]] · [[trust-policy]]
 
 ## Dato de examen

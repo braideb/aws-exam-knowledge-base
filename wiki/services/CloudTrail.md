@@ -45,7 +45,7 @@ Cuando la acción la hizo alguien asumiendo un rol, `userIdentity` muestra `assu
 | Tipo | Qué registra | ¿Default? |
 |---|---|---|
 | **Management** | Operaciones de **[[control-plane\|control plane]]** (crear EC2, VPC…) y eventos no-API como `ConsoleLogin` | ✅ |
-| **Data** | Operaciones de **[[data-plane\|data plane]]** dentro de un recurso (GetObject en S3, `Invoke` de Lambda, item-level de DynamoDB, `Publish` de SNS, mensajes SQS) | ❌ opt-in, **costo extra**, volumen enorme |
+| **Data** | Operaciones de **[[data-plane\|data plane]]** dentro de un recurso (GetObject en S3, `Invoke` de [[Lambda]], item-level de DynamoDB, `Publish` de SNS, mensajes SQS) | ❌ opt-in, **costo extra**, volumen enorme |
 | **Network activity** | Llamadas de API que atraviesan un **VPC endpoint** — las ve el dueño del endpoint (`eventType: AwsVpceEvent`; error `VpceAccessDenied` = bloqueado por la [[endpoint-policy\|endpoint policy]]) | ❌ opt-in, costo extra |
 | **Insights** | Patrones **inusuales** de actividad: picos de call rate o de error rate vs. el baseline histórico de la cuenta. Emite un evento al **empezar** y otro al **terminar** la anomalía | ❌ opt-in, costo extra |
 

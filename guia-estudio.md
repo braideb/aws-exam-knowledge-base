@@ -2,8 +2,16 @@
 
 > El LLM mantiene este archivo actualizado en cada ingest (ver `CLAUDE.md` → sección `guia-estudio.md`). Propone el **orden de aprendizaje** del material ya ingestado en `wiki/` — no está organizado por examen ni por peso de dominio (eso vive en `index.md`), sino por prerequisitos conceptuales: qué conviene entender antes de qué.
 
-**Última actualización:** 2026-10-10 *(ingest del módulo 12 — CloudFormation: **no hay bloque nuevo**, pero el **Bloque 9 (IaC)** deja de ser un stub y se vuelve un bloque completo de 5 páginas. El orden interno sigue los prerequisitos: el hub [[wiki/services/CloudFormation]] fija el vocabulario → [[cloudformation-template]] (el "para qué" de la portabilidad) → [[cloudformation-intrinsic-functions]] (el "cómo") → [[cfn-init-and-signals]] (va después de [[ec2-bootstrapping]] del bloque 4, porque lo contrasta) → [[nested-stacks-vs-cross-stack-references]] (cierra; supone Outputs/Export). El bloque **sigue último** porque una template referencia recursos de todos los bloques anteriores. Anterior, 2026-10-05: ingest del módulo 11 — Advanced Storage: **no hay bloque nuevo**. [[EFS]], [[FSx]] y [[efs-vs-fsx]] entran al **Bloque 5**, **entre [[s3-storage-classes]] y [[KMS]]**. No van al bloque 4 aunque sean almacenamiento porque se apoyan en S3: las storage classes y lifecycle de EFS calcan las de S3, y FSx for Lustre usa un bucket como repositorio. Además necesitan VPC y security groups (bloque 3) y [[storage-types]] y los créditos de gp2 (bloque 4). Van antes de KMS para no cortar la secuencia KMS → s3-encryption → Parameter Store, que se encadena por el cifrado. Anterior, 2026-10-03: ingest del módulo 10 — Databases (SQL): **bloque nuevo, el 6 — Bases de datos relacionales**, ubicado **inmediatamente después de "Almacenamiento y cifrado"**. Necesita [[EC2]] y [[EBS]] (bloque 4: RDS es un servidor con su EBS), [[VPC]] y security groups (bloque 3), [[KMS]] (bloque 5: el cifrado de RDS) y [[SSMParameterStore]] (bloque 5: Secrets Manager se entiende por contraste). Nada de observabilidad ni de containers lo necesita, así que no hace falta llevarlo más atrás. **Cambio de orden:** [[parameter-store-vs-secrets-manager]] **se mueve del Bloque 5 al 6**, justo después de [[SecretsManager]], porque la comparación recién se entiende entera con las dos páginas leídas. Observabilidad, Containers e IaC pasan a ser los bloques **7, 8 y 9**. En el historial de abajo los números de bloque son los de **cada fecha**. Anterior, 2026-09-30: ingest del módulo 09 — Advanced EC2: **no hay bloque nuevo**, porque el módulo se reparte según sus prerequisitos. En el **Bloque 4** entran [[placement-groups]] (después de [[ec2-instance-types]], porque necesita enhanced networking y la noción de AZ) y [[ec2-bootstrapping]] (después de [[ec2-instance-metadata]], porque el user data sale del mismo endpoint y el baking supone AMI). En el **Bloque 5** entran [[SSMParameterStore]] y [[parameter-store-vs-secrets-manager]], **después de [[KMS]]**, porque SecureString se apoya en KMS. Los instance roles se leen en el Bloque 2 ([[IAM]]) y el CloudWatch Agent en el Bloque 6 ([[CloudWatchLogs]]). Anterior, 2026-09-28: ingest del módulo 08 — Containers, ECS y ECR: **bloque nuevo, el 7 — Containers**, que se ubica **después de observabilidad y antes de IaC**. Va después del 6 y no pegado a cómputo (bloque 4) porque ECS reusa casi todo lo anterior: [[virtualization]] y [[EC2]] (bloque 4), ENIs y security groups (bloque 3), roles (bloque 2), y [[CloudWatchLogs]] + el daemon de [[XRay]] como [[sidecar]] (bloque 6). IaC pasa a ser el bloque 8. Anterior, 2026-09-24: ingest del módulo 07 — Monitoring and logging: [[XRay]] entra al Bloque 6 **entre Logs y CloudTrail**, cerrando las tres patas de la observabilidad —métricas, logs, trazas— antes de pasar a auditoría; [[vpc-flow-logs]] no se mueve del Bloque 3, porque se entiende por los firewalls, pero su lectura profunda suma 07.08. Anterior, 2026-09-22: ingest de VPC 05.09–05.13 y del módulo 06 — EC2. Dos cambios de orden, no solo agregados: **[[storage-types]] se adelanta al Bloque 4**, porque es prerequisito tanto de EBS como de S3 y hasta ahora el bloque de S3 lo daba por sabido; y el **Bloque 4 deja de ser una sola página** para convertirse en el más largo de la guía, con cómputo y almacenamiento en bloque juntos. El Bloque 3 suma las cuatro páginas nuevas de VPC)*
-**Páginas cubiertas:** 69 (65 de estudio + 4 mapas de dominio DVA-C02) + 124 términos de glosario (transversales) + 3 cheat sheets de repaso
+**Última actualización:** 2026-10-18 *(ingest de los módulos 13, 14 y 15 — R53 y CloudFront, Lambda en profundidad, Developer Tools CI/CD. **Tres bloques nuevos y dos movimientos.**
+
+- **Bloque 9 — Serverless (Lambda)**, después de Containers. Lo necesita todo: IAM roles (2), VPC (3), EFS (5), CloudWatch/X-Ray (7) y ECR para las container images (8).
+- **Bloque 10 — Entrega global: DNS avanzado y CDN**, después de Lambda. Las routing policies se apoyan en health checks con alarmas de CloudWatch (7) y en el ALB, y la comparación CloudFront Functions vs Lambda@Edge necesita Lambda.
+- **Bloque 12 — CI/CD**, al final. CodePipeline despliega a CloudFormation, ECS y Lambda, y CodeDeploy mueve aliases de Lambda.
+- **Movimientos de orden:** [[lambda-in-vpc]] sale del Bloque 3 y pasa al 9, justo después del hub [[Lambda]], porque ahora que existe la página del servicio se lee mejor como su pata de red. [[CloudFront]] sale del Bloque 5 y pasa al 10, porque dejó de ser una página inicial y su versión completa necesita Lambda, ACM y la noción de caching.
+- IaC pasa a ser el **Bloque 11** y suma [[SAM]] al final.
+
+Anterior, 2026-10-10: ingest del módulo 12 — CloudFormation: **no hay bloque nuevo**, pero el **Bloque 9 (IaC)** deja de ser un stub y se vuelve un bloque completo de 5 páginas. El orden interno sigue los prerequisitos: el hub [[wiki/services/CloudFormation]] fija el vocabulario → [[cloudformation-template]] (el "para qué" de la portabilidad) → [[cloudformation-intrinsic-functions]] (el "cómo") → [[cfn-init-and-signals]] (va después de [[ec2-bootstrapping]] del bloque 4, porque lo contrasta) → [[nested-stacks-vs-cross-stack-references]] (cierra; supone Outputs/Export). El bloque **sigue último** porque una template referencia recursos de todos los bloques anteriores. Anterior, 2026-10-05: ingest del módulo 11 — Advanced Storage: **no hay bloque nuevo**. [[EFS]], [[FSx]] y [[efs-vs-fsx]] entran al **Bloque 5**, **entre [[s3-storage-classes]] y [[KMS]]**. No van al bloque 4 aunque sean almacenamiento porque se apoyan en S3: las storage classes y lifecycle de EFS calcan las de S3, y FSx for Lustre usa un bucket como repositorio. Además necesitan VPC y security groups (bloque 3) y [[storage-types]] y los créditos de gp2 (bloque 4). Van antes de KMS para no cortar la secuencia KMS → s3-encryption → Parameter Store, que se encadena por el cifrado. Anterior, 2026-10-03: ingest del módulo 10 — Databases (SQL): **bloque nuevo, el 6 — Bases de datos relacionales**, ubicado **inmediatamente después de "Almacenamiento y cifrado"**. Necesita [[EC2]] y [[EBS]] (bloque 4: RDS es un servidor con su EBS), [[VPC]] y security groups (bloque 3), [[KMS]] (bloque 5: el cifrado de RDS) y [[SSMParameterStore]] (bloque 5: Secrets Manager se entiende por contraste). Nada de observabilidad ni de containers lo necesita, así que no hace falta llevarlo más atrás. **Cambio de orden:** [[parameter-store-vs-secrets-manager]] **se mueve del Bloque 5 al 6**, justo después de [[SecretsManager]], porque la comparación recién se entiende entera con las dos páginas leídas. Observabilidad, Containers e IaC pasan a ser los bloques **7, 8 y 9**. En el historial de abajo los números de bloque son los de **cada fecha**. Anterior, 2026-09-30: ingest del módulo 09 — Advanced EC2: **no hay bloque nuevo**, porque el módulo se reparte según sus prerequisitos. En el **Bloque 4** entran [[placement-groups]] (después de [[ec2-instance-types]], porque necesita enhanced networking y la noción de AZ) y [[ec2-bootstrapping]] (después de [[ec2-instance-metadata]], porque el user data sale del mismo endpoint y el baking supone AMI). En el **Bloque 5** entran [[SSMParameterStore]] y [[parameter-store-vs-secrets-manager]], **después de [[KMS]]**, porque SecureString se apoya en KMS. Los instance roles se leen en el Bloque 2 ([[IAM]]) y el CloudWatch Agent en el Bloque 6 ([[CloudWatchLogs]]). Anterior, 2026-09-28: ingest del módulo 08 — Containers, ECS y ECR: **bloque nuevo, el 7 — Containers**, que se ubica **después de observabilidad y antes de IaC**. Va después del 6 y no pegado a cómputo (bloque 4) porque ECS reusa casi todo lo anterior: [[virtualization]] y [[EC2]] (bloque 4), ENIs y security groups (bloque 3), roles (bloque 2), y [[CloudWatchLogs]] + el daemon de [[XRay]] como [[sidecar]] (bloque 6). IaC pasa a ser el bloque 8. Anterior, 2026-09-24: ingest del módulo 07 — Monitoring and logging: [[XRay]] entra al Bloque 6 **entre Logs y CloudTrail**, cerrando las tres patas de la observabilidad —métricas, logs, trazas— antes de pasar a auditoría; [[vpc-flow-logs]] no se mueve del Bloque 3, porque se entiende por los firewalls, pero su lectura profunda suma 07.08. Anterior, 2026-09-22: ingest de VPC 05.09–05.13 y del módulo 06 — EC2. Dos cambios de orden, no solo agregados: **[[storage-types]] se adelanta al Bloque 4**, porque es prerequisito tanto de EBS como de S3 y hasta ahora el bloque de S3 lo daba por sabido; y el **Bloque 4 deja de ser una sola página** para convertirse en el más largo de la guía, con cómputo y almacenamiento en bloque juntos. El Bloque 3 suma las cuatro páginas nuevas de VPC)*
+**Páginas cubiertas:** 86 (82 de estudio + 4 mapas de dominio DVA-C02) + 135 términos de glosario (transversales) + 3 cheat sheets de repaso
 
 ---
 
@@ -53,11 +61,12 @@
 6. [[vpc-endpoints]] — acceso privado a servicios de AWS sin salir a internet. *Después de NAT, porque el argumento es "esto evita el rodeo por el NAT"; y después de routing, porque el gateway endpoint es una ruta.*
 7. [[gateway-vs-interface-endpoint]] — la comparación de examen. *Inmediatamente después.*
 8. [[vpc-peering]] — unir dos VPCs. *Cierra la parte de conectividad; reusa longest prefix match y el planeamiento de CIDRs de [[vpc-design]].*
-9. [[lambda-in-vpc]] — cómo una función accede (o no) a la red. *Al final del bloque: junta subnets, SGs, NAT y endpoints en un solo escenario. Es además puro DVA.*
-10. [[Route53]] — DNS, hosted zones, tipos de record, TTL. *Se apoya en el DNS de la VPC (Route 53 Resolver, private hosted zones); útil antes de hosting en S3.*
-11. [[alias-vs-cname]] — la comparación que cae en el examen. *Inmediatamente después de Route53.*
+9. [[Route53]] — el hub de DNS: registrar vs hosting, hosted zones públicas/privadas, split-view, records, TTL, alias, health checks. *Se apoya en el DNS de la VPC (Route 53 Resolver, VPC +2); útil antes de hosting en S3. Los health checks basados en alarmas se terminan de entender en el bloque 7; las routing policies van en el bloque 10.*
+10. [[alias-vs-cname]] — la comparación que cae en el examen. *Inmediatamente después de Route53.*
 
-> 📖 Lectura profunda: [[01.04 Default VPC (Virtual Private Cloud) — Basics]] · [[05.00 Virtual private cloud (VPC) Basics — Índice|Módulo 05 completo (05.01–05.13: sizing, custom VPC, subnets, routing e IGW, stateful vs stateless, NACLs, security groups, NAT Gateway, endpoints, flow logs, Lambda en VPC, peering, cheat sheet)]] · [[07.08 VPC Flow Logs]] · [[01.14 Route 53 (R53) — Fundamentos]] · [[01.15 DNS Record Types]]
+> ↪️ [[lambda-in-vpc]] **se movió al Bloque 9**, después del hub [[Lambda]].
+
+> 📖 Lectura profunda: [[01.04 Default VPC (Virtual Private Cloud) — Basics]] · [[05.00 Virtual private cloud (VPC) Basics — Índice|Módulo 05 completo (05.01–05.13: sizing, custom VPC, subnets, routing e IGW, stateful vs stateless, NACLs, security groups, NAT Gateway, endpoints, flow logs, Lambda en VPC, peering, cheat sheet)]] · [[07.08 VPC Flow Logs]] · [[01.14 Route 53 (R53) — Fundamentos]] · [[01.15 DNS Record Types]] · [[13.01 R53 Hosted Zones]] · [[13.02 R53 Public Hosted Zones]] · [[13.03 R53 Private Hosted Zones]] · [[13.04 R53 CNAME vs ALIAS]] · [[13.06 Route 53 Health Checks]] · [[13.13 Interoperability]]
 > 🎯 Repaso: [[vpc-cheat-sheet]] al terminar el bloque.
 
 ## Bloque 4 — Cómputo y almacenamiento en bloque
@@ -92,7 +101,7 @@
 6. [[KMS]] — claves, DEKs, envelope encryption, key policies. *Antes del cifrado de S3, porque SSE-KMS se apoya en esto.*
 7. [[s3-encryption]] — client-side vs SSE-C/S3/KMS + bucket keys. *La síntesis: une S3 con KMS.*
 8. [[SSMParameterStore]] — configuración y secretos: String / StringList / SecureString, jerarquías, tiers. *Después de KMS, porque SecureString es KMS + doble permiso. Abre el hilo de "dónde van los secretos" que empieza en [[ec2-bootstrapping]]; lo cierra [[SecretsManager]] en el bloque 6.*
-9. [[CloudFront]] — CDN, OAC, contenido privado. *Cierra el bloque: la capa de entrega delante de S3.*
+> ↪️ [[CloudFront]] **se movió al Bloque 10** (Entrega global), donde se lee completo con ACM, caching y Lambda@Edge.
 
 > 📖 Lectura profunda: [[01.08 S3 Buckets — Basics]] · [[01.09 S3 — Patterns y Anti-Patterns]] · [[04.00 S3 — Índice|Módulo 04 completo (04.01–04.17: security, versioning, performance, KMS, encryption, storage classes, replication, presigned URLs, CORS, object lock)]] · [[11.00 Advanced Storage — Índice|Módulo 11 completo (11.01–11.08: EFS, demo de EFS, FSx for Windows, FSx for Lustre, comparativa)]] · [[09.04 SSM Parameter Store]] · [[09.05 Demostración - Parameter Store]]
 
@@ -137,7 +146,33 @@
 
 > 📖 Lectura profunda: [[08.00 Containers, ECS y ECR — Índice|Módulo 08 completo (08.01–08.10: containers, images y registry, demo de Docker en EC2, ECS concepts, cluster types, EC2 vs ECS vs Fargate, demo de Fargate, ECR, Kubernetes 101, EKS)]]
 
-## Bloque 9 — Infraestructura como código
+## Bloque 9 — Serverless (Lambda)
+
+*Cómputo sin servidores: el corazón del dominio de Development del DVA. Va después de containers porque reusa casi todo lo anterior: IAM roles (bloque 2), VPC y NAT (bloque 3), EFS (bloque 5), CloudWatch, Logs y X-Ray (bloque 7) y ECR (bloque 8, para las container images).*
+
+1. [[Lambda]] — el hub: ciclo de vida y cold starts, handler, límites, env vars, monitoring, layers, container images, ALB y Function URLs. *Primero: fija el vocabulario (execution environment, `$LATEST`, init vs handler).*
+2. [[lambda-invocation-models]] — síncrono / asíncrono / event source mappings, reintentos, DLQ vs Destinations. *Inmediatamente después: es lo que más se pregunta y ordena los errores y los permisos de todo lo que sigue.*
+3. [[lambda-concurrency]] — cold starts, reserved vs provisioned, throttling, SnapStart. *Supone el ciclo de vida del paso 1 y el throttling asíncrono del paso 2.*
+4. [[lambda-versions-and-aliases]] — versiones inmutables, aliases, weighted routing. *Después de concurrencia porque la provisioned concurrency se configura sobre versión o alias; es la puerta al traffic shifting del bloque 12.*
+5. [[execution-role-vs-resource-policy]] — quién puede qué. *Requiere [[iam-policy-evaluation]] (bloque 2) y los modelos de invocación (paso 2): S3 events → resource policy; SQS → execution role.*
+6. [[lambda-in-vpc]] — red de la función, NAT, endpoints y EFS. *Movida desde el bloque 3: se lee mejor como la pata de red del servicio, con [[EFS]] (bloque 5) ya visto.*
+
+> 📖 Lectura profunda: [[14.00 Lambda en profundidad — Índice|Módulo 14 completo (14.01–14.11: handler, versions, aliases, env vars, monitoring, demo VPC + EFS, layers, container images, ALB, resource policies, extra DVA)]] · [[05.11 Lambda en una VPC]]
+
+## Bloque 10 — Entrega global: DNS avanzado y CDN
+
+*Cómo llega el usuario a la aplicación desde cualquier lugar del mundo: qué responde el DNS y qué se sirve desde el edge. Necesita Route 53 (bloque 3), S3 (bloque 5), alarmas de CloudWatch (bloque 7, para los health checks) y Lambda (bloque 9, para Lambda@Edge).*
+
+1. [[route53-routing-policies]] — las 8 policies y el árbol de decisión. *Primero: retoma el hub de [[Route53]] (bloque 3) con los health checks, que ahora se entienden enteros sabiendo alarmas de CloudWatch.*
+2. [[CloudFront]] — el hub del CDN: edge, behaviours, origins, OAC, HTTPS, geo restriction, field-level encryption. *Movido desde el bloque 5.*
+3. [[ACM]] — certificados: generado vs importado, regional + us-east-1. *Justo después de CloudFront: el porqué de us-east-1 solo tiene sentido con la distribution en mente.*
+4. [[cloudfront-caching]] — TTL, invalidations, cache key y policies. *Supone behaviours (paso 2).*
+5. [[signed-urls-vs-signed-cookies]] — contenido privado, y el contraste con las presigned URLs de [[S3]]. *Después de caching: los behaviours privados son otra configuración del behaviour.*
+6. [[cloudfront-functions-vs-lambda-edge]] — lógica en el edge. *Cierra el bloque: necesita Lambda, sus versiones publicadas (bloque 9) y los cuatro puntos del flujo viewer ↔ origin.*
+
+> 📖 Lectura profunda: [[13.00 R53 y CloudFront — Índice|Módulo 13 completo (13.01–13.25)]] · [[04.02 S3 Static Website Hosting]]
+
+## Bloque 11 — Infraestructura como código
 
 *Declarar infraestructura en vez de clickearla. Va último porque una template puede referenciar recursos de **todos** los bloques anteriores (VPC, EC2, IAM, S3, bases…): recién ahora tiene sentido.*
 
@@ -145,16 +180,30 @@
 2. [[cloudformation-template]] — parameters, pseudo parameters, Mappings, Conditions, Outputs, DependsOn. *La maquinaria para escribir una template **portable**; se lee antes que las funciones porque explica el "para qué".*
 3. [[cloudformation-intrinsic-functions]] — `!Ref`, `!GetAtt`, `!Sub`, `!GetAZs`/`!Select`, `!ImportValue`… *El "cómo" se calculan los valores en despliegue; se apoya en lo anterior.*
 4. [[cfn-init-and-signals]] — cfn-init (desired state), cfn-signal/CreationPolicy, cfn-hup. *Después de EC2: contrasta el user data procedural ([[ec2-bootstrapping]], bloque 4) con la config declarativa de CFN.*
-5. [[nested-stacks-vs-cross-stack-references]] — reutilizar la template vs reutilizar la stack. *Cierra el bloque: la decisión de arquitectura multi-stack, que supone entender Outputs/Export (paso 2).*
+5. [[nested-stacks-vs-cross-stack-references]] — reutilizar la template vs reutilizar la stack. *La decisión de arquitectura multi-stack, que supone entender Outputs/Export (paso 2).*
+6. [[SAM]] — IaC serverless: transform de CFN, `sam local`, `AutoPublishAlias` + `DeploymentPreference`. *Cierra el bloque: es CloudFormation (pasos 1–3) aplicado a Lambda y sus aliases (bloque 9).*
 
-> 📖 Lectura profunda: [[12.00 CloudFormation — Índice|Módulo 12 completo (12.01–12.18)]] · [[01.10 CloudFormation — Basics]]
+> 📖 Lectura profunda: [[12.00 CloudFormation — Índice|Módulo 12 completo (12.01–12.18)]] · [[01.10 CloudFormation — Basics]] · [[14.11 Extra para el DVA]] *(SAM)*
+
+## Bloque 12 — CI/CD
+
+*Del commit al deploy sin manos: el pilar de pipelines del dominio de Deployment. Va último porque despliega todo lo anterior: CloudFormation (bloque 11), containers en ECS y ECR (bloque 8) y aliases de Lambda (bloque 9).*
+
+1. [[ci-cd]] — branches, etapas code/build/test/deploy, qué herramienta cubre qué, destinos de deploy y la demo CatPipeline. *Primero: es el mapa del bloque.*
+2. [[CodeCommit]] — repos Git, autenticación, proteger `main`. *La etapa code; reusa IAM (bloque 2).*
+3. [[CodeBuild]] — build/test con `buildspec.yml`. *La etapa build; reusa ECR (bloque 8) y los secretos de Parameter Store / Secrets Manager.*
+4. [[CodeDeploy]] — appspec, hooks, agent, deployment configurations, rollback. *La etapa deploy; apoya el traffic shifting de [[lambda-versions-and-aliases]] y el blue/green de [[ECS]].*
+5. [[buildspec-vs-appspec]] — la comparación de examen. *Inmediatamente después de leer los dos servicios.*
+6. [[CodePipeline]] — el orquestador: stages, artifacts, aprobaciones, V1 vs V2, cross-account. *Cierra la guía: une los cuatro anteriores.*
+
+> 📖 Lectura profunda: [[15.00 AWS Developer Tools CICD — Índice|Módulo 15 completo (15.01–15.07, con la serie CatPipeline)]]
 
 ---
 
 ## Sugerencia de ruta
 
-- **Si arrancás de cero**: bloques en orden, 1 → 9.
-- **Si ya viste el curso** (este material sale de tus notas): usá los bloques como checklist de repaso y saltá directo a las páginas de comparación ([[s3-storage-classes]], [[s3-encryption]], [[alias-vs-cname]], [[security-groups-vs-nacls]], [[nat-gateway-vs-nat-instance]], [[gateway-vs-interface-endpoint]], [[ebs-volume-types]], [[instance-store-vs-ebs]], [[ec2-purchase-options]], [[horizontal-vs-vertical-scaling]], [[placement-groups]], [[parameter-store-vs-secrets-manager]], [[ecs-ec2-vs-fargate]], [[rds-automated-backups-vs-snapshots]], [[rds-vs-aurora]], [[rds-ha-options]], [[efs-vs-fsx]], [[nested-stacks-vs-cross-stack-references]]) + las secciones "Gotchas" de cada página, que es donde vive el jugo de examen.
+- **Si arrancás de cero**: bloques en orden, 1 → 12.
+- **Si ya viste el curso** (este material sale de tus notas): usá los bloques como checklist de repaso y saltá directo a las páginas de comparación ([[s3-storage-classes]], [[s3-encryption]], [[alias-vs-cname]], [[security-groups-vs-nacls]], [[nat-gateway-vs-nat-instance]], [[gateway-vs-interface-endpoint]], [[ebs-volume-types]], [[instance-store-vs-ebs]], [[ec2-purchase-options]], [[horizontal-vs-vertical-scaling]], [[placement-groups]], [[parameter-store-vs-secrets-manager]], [[ecs-ec2-vs-fargate]], [[rds-automated-backups-vs-snapshots]], [[rds-vs-aurora]], [[rds-ha-options]], [[efs-vs-fsx]], [[nested-stacks-vs-cross-stack-references]], [[signed-urls-vs-signed-cookies]], [[cloudfront-functions-vs-lambda-edge]], [[execution-role-vs-resource-policy]], [[buildspec-vs-appspec]]) + las secciones "Gotchas" de cada página, que es donde vive el jugo de examen.
 - **Última pasada antes del examen**: los tres cheat sheets, [[vpc-cheat-sheet]], [[ec2-cheat-sheet]] y [[databases-cheat-sheet]]. **No están en la secuencia** — no enseñan nada nuevo, condensan lo ya leído en tablas de "escenario → respuesta" y listas de números. Leerlos antes de estudiar el tema no sirve.
 - **Práctica activa**: al terminar un bloque, pedí un **quiz** ("quiz bloque 2") para repasar en activo lo que acabás de leer.
 

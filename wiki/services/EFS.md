@@ -3,8 +3,8 @@ title: EFS (Elastic File System)
 category: service
 tags: [efs, storage, file-storage, nfs, linux, lambda, vpc]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/11 Advanced Storage/11.01 EFS — Architecture.md", "raw/notas curso mejorado/11 Advanced Storage/11.02 EFS — Performance, Throughput y Storage Classes.md", "raw/notas curso mejorado/11 Advanced Storage/11.03 Demostración - Implementación de EFS.md", "raw/notas curso mejorado/11 Advanced Storage/11.08 Comparativa - EFS vs FSx for Windows vs FSx for Lustre.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/11 Advanced Storage/11.01 EFS — Architecture.md", "raw/notas curso mejorado/11 Advanced Storage/11.02 EFS — Performance, Throughput y Storage Classes.md", "raw/notas curso mejorado/11 Advanced Storage/11.03 Demostración - Implementación de EFS.md", "raw/notas curso mejorado/11 Advanced Storage/11.08 Comparativa - EFS vs FSx for Windows vs FSx for Lustre.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.06 Demostración - Lambda en VPC con EFS (TheCatAPI).md"]
+updated: 2026-10-18
 ---
 
 # EFS — Elastic File System
@@ -79,6 +79,7 @@ Un **access point** es una puerta de entrada al file system por aplicación. Imp
 - [[ECS]] / [[EKS]]: volúmenes persistentes compartidos entre tasks o pods. En Fargate es la opción natural.
 - [[VPC]]: mount targets en subnets y security groups. El SG del mount target tiene que aceptar **TCP 2049** desde el SG del cliente.
 - [[KMS]]: cifrado en reposo *(complemento)*.
+- [[Lambda]] — demo del curso: access point con identidad POSIX 1000/1000, local mount path `/mnt/efs`, función conectada a subnets privadas ([[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]).
 
 ## Gotchas y trampas del examen
 
