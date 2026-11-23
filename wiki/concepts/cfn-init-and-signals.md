@@ -3,8 +3,8 @@ title: CloudFormation — cfn-init, cfn-signal y señales
 category: concept
 tags: [cloudformation, iac, cfn-init, cfn-signal, cfn-hup, bootstrapping, ec2]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/12 CloudFormation/12.08 CreationPolicy, WaitConditions y cfn-signal.md", "raw/notas curso mejorado/12 CloudFormation/12.09 cfn-init (CloudFormation Init).md", "raw/notas curso mejorado/12 CloudFormation/12.10 cfn-hup.md", "raw/notas curso mejorado/12 CloudFormation/12.11 Demostración - cfn-signal, cfn-init y cfn-hup.md"]
-updated: 2026-10-10
+sources: ["raw/notas curso mejorado/12 CloudFormation/12.08 CreationPolicy, WaitConditions y cfn-signal.md", "raw/notas curso mejorado/12 CloudFormation/12.09 cfn-init (CloudFormation Init).md", "raw/notas curso mejorado/12 CloudFormation/12.10 cfn-hup.md", "raw/notas curso mejorado/12 CloudFormation/12.11 Demostración - cfn-signal, cfn-init y cfn-hup.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.16 Advanced customisation via .ebextensions.md"]
+updated: 2026-10-26
 ---
 
 # CloudFormation — cfn-init, cfn-signal y señales
@@ -71,4 +71,4 @@ Logs donde mirar cuando un bootstrap falla: `/var/log/cloud-init-output.log` y `
 
 ## Ver también
 
-[[wiki/services/CloudFormation]] · [[ec2-bootstrapping]] · [[desired-state-configuration]] · [[idempotency]] · [[EC2]]
+[[wiki/services/CloudFormation]] · [[ec2-bootstrapping]] · [[desired-state-configuration]] · [[idempotency]] · [[EC2]] · [[elastic-beanstalk-customization]] (las `.ebextensions` admiten las mismas secciones que cfn-init)

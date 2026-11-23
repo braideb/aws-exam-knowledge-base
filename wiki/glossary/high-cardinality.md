@@ -3,8 +3,8 @@ title: High Cardinality (alta cardinalidad)
 category: glossary
 tags: [cloudwatch, metrics, costos, observabilidad]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md"]
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.03 Particiones, hot partitions y write sharding.md"]
+updated: 2026-10-26
 ---
 
 # High Cardinality (alta cardinalidad)
@@ -22,6 +22,7 @@ El problema en [[CloudWatch]]: cada combinación única de métrica + [[dimensio
 - [[observability-costs]] — tercer motor de costo
 - [[CloudWatchLogs]] — las dimensions extraídas por un [[metric-filter]] crean una variación nueva por cada par único
 - [[CloudWatch]] — máx **30 dimensions** por métrica
+- [[dynamodb-capacity-and-partitions]] — en [[DynamoDB]] es una **virtud**: la partition key necesita alta cardinalidad para no crear [[hot-partition|hot partitions]]
 - También en: [[XRay]] · [[custom-metric]] · [[dimension]] · [[distributed-tracing]]
 
 ## Dato de examen

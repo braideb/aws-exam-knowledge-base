@@ -3,8 +3,8 @@ title: Lambda — Versions y Aliases
 category: concept
 tags: [lambda, versions, aliases, deployment, canary, traffic-shifting, codedeploy, arn]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.02 Lambda Versions.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.04 Environment Variables.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.02 Lambda Versions.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.04 Environment Variables.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.07 Stage variables.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.08 Lambda — Versiones.md"]
+updated: 2026-11-16
 ---
 
 # Lambda — Versions y Aliases
@@ -44,7 +44,7 @@ aws lambda publish-version --function-name bestanimal --description "v2: incluye
 
 ### Aliases y alias routing
 
-- Casos: entornos (prod/dev), [[blue-green-deployment|blue/green]], **pruebas A/B**. API Gateway apunta a `PROD` y nunca cambia: el CI/CD mueve el alias (*PROD ⇒ v2*).
+- Casos: entornos (prod/dev), [[blue-green-deployment|blue/green]], **pruebas A/B**. [[APIGateway|API Gateway]] apunta a `PROD` y nunca cambia: el CI/CD mueve el alias (*PROD ⇒ v2*).
 - **Weighted alias**: ej. `ABALIAS` = 90% v1 / 10% v2.
 
 | Regla | Detalle |
@@ -69,7 +69,7 @@ aws lambda update-alias --function-name bestanimal --name PROD \
 En la práctica el movimiento del alias lo hace **[[CodeDeploy]]**:
 
 - Configuraciones **[[canary-deployment|canary]]** (`LambdaCanary10Percent5Minutes`), **linear** (`LambdaLinear10PercentEvery1Minute`) o **AllAtOnce**.
-- Validaciones en los hooks **BeforeAllowTraffic** y **AfterAllowTraffic**.
+- Validaciones en los hooks **BeforeAllowTraffic** y **AfterAllowTraffic** (en SAM se declaran como `PreTraffic` y `PostTraffic`).
 - **Rollback automático** si salta una alarma de CloudWatch.
 - [[SAM]] lo configura con **`AutoPublishAlias`** + **`DeploymentPreference`**.
 
@@ -89,13 +89,15 @@ API Gateway ──► alias PROD ──► v1          (deploy = mover el alias,
 - *"Weighted alias con `$LATEST`"* → no se puede.
 - *"Cambié una variable de entorno y la versión 3 no la ve"* → las variables quedan **congeladas** en la versión publicada.
 - *"Lambda@Edge"* → se asocia a una **versión publicada**, no a `$LATEST` ni a un alias ([[cloudfront-functions-vs-lambda-edge]]).
+- *"dev, test y prod de API Gateway apuntando a distintos aliases con una sola configuración"* → **stage variables** en el ARN de la integración + `add-permission` por alias ([[api-gateway-stages-and-deployments]]).
+- *"Canary de API Gateway vs weighted alias"* → el canary reparte entre dos **versiones de la API**; el weighted alias, entre dos **versiones de la función**.
 
 ## Demos del curso
 
 - [Aliases y versiones en Lambda](https://learn.cantrill.io/courses/1101194/lectures/30200149)
 
-> 📖 Lectura profunda: [[14.02 Lambda Versions]] · [[14.03 Lambda Aliases]]
+> 📖 Lectura profunda: [[14.02 Lambda Versions]] · [[14.03 Lambda Aliases]] · [[19.08 Lambda — Versiones]]
 
 ## Ver también
 
-[[Lambda]] · [[CodeDeploy]] · [[SAM]] · [[canary-deployment]] · [[blue-green-deployment]] · [[arn]]
+[[Lambda]] · [[CodeDeploy]] · [[SAM]] · [[api-gateway-stages-and-deployments]] · [[canary-deployment]] · [[blue-green-deployment]] · [[arn]]

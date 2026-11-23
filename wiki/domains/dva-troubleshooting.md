@@ -4,7 +4,7 @@ category: domain
 tags: [dva-c02, troubleshooting, optimization, monitoring, logging]
 exam: [DVA-C02]
 sources: ["https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"]
-updated: 2026-10-18
+updated: 2026-11-16
 ---
 
 # DVA-C02 · Dominio 4 — Troubleshooting and Optimization
@@ -36,7 +36,7 @@ Diagnosticar y resolver problemas de aplicaciones: observabilidad (métricas, lo
 | Métricas custom desde el código (`PutMetricData`, agent) | [[CloudWatch]], [[custom-metric]] | ✅ |
 | **Tracing distribuido**: segments, service map, annotations vs metadata, daemon + IAM | [[XRay]] | ⚠️ solo curso, sin doc oficial |
 | Sacar logs en vivo: [[subscription-filter\|subscription filters]], export a S3, agregación multi-cuenta | [[CloudWatchLogs]] | ✅ |
-| Reaccionar a eventos (remediación) | [[EventBridge]] | ⚠️ inicial |
+| Reaccionar a eventos (remediación): reglas, reintentos (185 veces en 24 h) y DLQ por target, archive y replay para reprocesar | [[EventBridge]] | ✅ curso + agregado DVA (módulo 19) |
 | Optimización de performance en S3 (multipart, TA) | [[S3]] | ✅ |
 | Optimización de costos de storage (lifecycle, classes) | [[s3-storage-classes]] | ✅ |
 | Optimización de costos de observabilidad (ingesta de logs, cardinalidad) | [[observability-costs]] | ✅ |
@@ -65,18 +65,32 @@ Diagnosticar y resolver problemas de aplicaciones: observabilidad (métricas, lo
 | Optimización de costo de bases: Aurora Serverless v2 / auto-pause, I/O-Optimized vs Standard | [[Aurora]] | ✅ |
 | **Lambda que falla o tarda**: Throttles (no cuentan como Errors), 429, cold starts (Init Duration en la línea REPORT), timeout de 3 s por defecto, logs que no aparecen (AWSLambdaBasicExecutionRole) | [[Lambda]], [[lambda-concurrency]] | ✅ curso + agregado DVA |
 | **Instrumentar Lambda** (Task 2): métricas por dimensión (Executed Version), Lambda Insights, **EMF**, active tracing + annotations | [[Lambda]], [[XRay]] | ✅ curso |
-| Event-driven que se traba: IteratorAge creciente, lote que bloquea un shard, mensajes SQS duplicados (visibility timeout) | [[lambda-invocation-models]] | ✅ agregado DVA |
+| [[event-driven-architecture\|Event-driven]] que se traba: IteratorAge creciente, lote que bloquea un [[shard]], mensajes SQS duplicados ([[visibility-timeout\|visibility timeout]]) | [[lambda-invocation-models]] | ✅ agregado DVA |
+| **Mensajería que falla** (módulo 19): mensajes SQS duplicados o perdidos (visibility timeout, retención de la DLQ), [[fanout]] que no llega (queue policy), `NumberOfEmptyReceives` ([[long-polling\|long polling]]), `ApproximateAgeOfOldestMessage` | [[SQS]], [[SNS]] | ✅ agregado DVA |
+| **Streams que se atrasan**: `ProvisionedThroughputExceededException` (hot shard, backoff), `IteratorAge`, consumidores que se pisan (EFO), KCL con más workers que shards | [[Kinesis]] | ✅ agregado DVA |
+| **Workflows que fallan**: `Retry`/`Catch`, `States.Timeout` y heartbeats, historial de Express solo en CloudWatch Logs | [[StepFunctions]] | ✅ agregado DVA |
 | **Optimizar** (Task 3): memoria = CPU, concurrency, inicialización fuera del handler | [[Lambda]], [[lambda-concurrency]] | ✅ curso |
 | **CloudFront**: cache hit ratio bajo (cache key, TTL, Origin Shield), usuarios con la versión vieja, 502 por certificado del origin, 403 de S3/OAC/geo restriction | [[cloudfront-caching]], [[CloudFront]] | ✅ curso |
 | **DNS**: health checks de recursos privados (CloudWatch Alarm), private hosted zone que no resuelve, NS que no propagan | [[Route53]] | ✅ curso |
 | **Deploys que fallan**: *buildspec.yml does not exist*, agent de CodeDeploy caído, instance profile sin S3, timeout de hooks, pipeline que no arranca (regla de EventBridge), action fallida (service role) | [[CodeBuild]], [[CodeDeploy]], [[CodePipeline]] | ✅ solo curso |
+| **Errores de [[APIGateway\|API Gateway]]**: 400 (validación), 401/403 (authorizer, API key, "Missing Authentication Token"), 429 (throttling), **502** (respuesta de Lambda proxy mal formada), **504** (timeout de 29 s); `Latency` vs `IntegrationLatency`; execution vs access logs; CORS con Lambda proxy | [[APIGateway]], [[api-gateway-integrations]] | ✅ agregado DVA (módulo 16) |
+| **Optimizar APIs**: caching por stage (cache keys, TTL, invalidación), throttling por stage/method, HTTP API más barata | [[APIGateway]], [[rest-vs-http-vs-websocket-api]] | ✅ |
+| **[[DynamoDB]] que throttlea**: hot partition, burst agotado (`ProvisionedThroughputExceededException` → [[exponential-backoff]]), **GSI sin WCU** (`WriteThrottleEvents`), cálculo de RCU/WCU | [[dynamodb-capacity-and-partitions]], [[lsi-vs-gsi]] | ✅ curso + agregado DVA (módulo 18) |
+| Optimización de lecturas: query en vez de scan, proyecciones, eventual (mitad de RCU), DAX / [[ElastiCache]], TTL para no pagar datos viejos | [[dynamodb-operations]], [[dax-vs-elasticache]], [[caching-strategies]] | ✅ |
+| Streams que se traban (lote que bloquea el shard, IteratorAge) | [[dynamodb-streams]] | ✅ |
+| **[[ElasticBeanstalk\|Beanstalk]]**: worker que procesa dos veces (visibility timeout), "Too many application versions", setting de `.ebextensions` que no se aplica (precedencia), logs que se borran a los 15 min | [[ElasticBeanstalk]], [[elastic-beanstalk-customization]] | ✅ curso + agregado DVA (módulo 17) |
+| Analizar logs archivados en S3 con SQL (CloudTrail, VPC Flow Logs, ALB) | [[Athena]] | ✅ curso |
 
 ## Servicios más importantes para este dominio
 
-[[CloudWatch]], [[CloudWatchLogs]], [[XRay]], [[CloudTrail]], [[EventBridge]], [[Lambda]] — todos con página. Se suman [[EC2]] y [[EBS]] como objeto de diagnóstico, y [[ECS]] para containers.
+[[CloudWatch]], [[CloudWatchLogs]], [[XRay]], [[CloudTrail]], [[EventBridge]], [[Lambda]] — todos con página. Con el módulo 19 se suman [[SQS]], [[Kinesis]] y [[StepFunctions]] como objeto de diagnóstico. Se suman [[EC2]] y [[EBS]] como objeto de diagnóstico, y [[ECS]] para containers.
 
 > **Las tres patas de la observabilidad:** métricas ([[CloudWatch]]: *cuánto*), logs ([[CloudWatchLogs]]: *qué pasó*) y trazas ([[XRay]]: *por dónde pasó la request y cuánto tardó cada tramo* — [[distributed-tracing]]). "Quién hizo qué" no es ninguna de las tres: es auditoría, [[CloudTrail]].
 
 > **El razonamiento de troubleshooting que más rinde:** los [[vpc-flow-logs|flow logs]] dicen *que* se bloqueó, no *quién*. Si se ve el **request ACCEPT y la respuesta REJECT**, corta la **NACL** (le falta la regla outbound de ephemeral ports); si se ve **solo el request REJECT**, puede ser el SG o la NACL de entrada. Y para ver el **contenido** de los paquetes no sirven los flow logs: hace falta [[traffic-mirroring|Traffic Mirroring]].
 
-> ⚠️ **Huecos pendientes de ingest** (actualizado 2026-10-18): clippings de doc oficial de **X-Ray** y de **Lambda**, CloudWatch **Logs Insights**, ServiceLens, errores de **API Gateway**. *Errores de Lambda ([[throttling]], cold starts, logs faltantes, IteratorAge) y EMF quedaron cubiertos con el módulo 14.*
+> ⚠️ **Huecos pendientes de ingest** (actualizado 2026-10-26): clippings de doc oficial de **X-Ray**, **Lambda**, **API Gateway** y **DynamoDB**, CloudWatch **Logs Insights**, ServiceLens. *Los errores de API Gateway quedaron cubiertos con el módulo 16; los de Lambda ([[throttling]], cold starts, logs faltantes, IteratorAge) y EMF, con el 14.*
+
+> **Lo que aporta el ingest de los módulos 16–18:** dos tablas de códigos que conviene saber de memoria. En **API Gateway**: 502 = la respuesta de la Lambda está mal formada, 504 = pasaron los 29 s, 429 = throttling, y el 403 "Missing Authentication Token" suele ser una ruta que no existe. En **DynamoDB**: si hay throttling con capacidad de sobra, es una **hot partition** o un **GSI sin WCU**, no falta de capacidad en la tabla.
+
+> **Lo que aporta el módulo 19:** tres métricas que resuelven la mayoría de los escenarios de mensajería. **`ApproximateAgeOfOldestMessage`** (SQS) sube → los consumidores no dan abasto o están trabados. **`IteratorAge`** (Lambda sobre Kinesis o DynamoDB Streams) sube → la función se atrasa respecto del stream. **`NumberOfEmptyReceives`** alto → falta long polling. Y "procesado dos veces" casi siempre es un **visibility timeout** corto.

@@ -3,8 +3,8 @@ title: Cold start
 category: glossary
 tags: [lambda, serverless, performance, latencia]
 exam: [DVA-C02, SAA-C03]
-sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.09 Lambda — Cold start, warm start y concurrencia.md"]
+updated: 2026-11-16
 ---
 
 # Cold start

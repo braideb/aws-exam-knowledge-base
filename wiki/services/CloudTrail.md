@@ -3,8 +3,8 @@ title: CloudTrail
 category: service
 tags: [cloudtrail, auditoria, api-logging, trails, governance, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.13 CloudTrail.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md", "raw/notas curso mejorado/01 Fundamentos de AWS/01.14 Route 53 (R53) — Fundamentos.md", "raw/doc oficial/Understanding CloudTrail events.md", "raw/doc oficial/Validating CloudTrail log file integrity.md"]
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.13 CloudTrail.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md", "raw/notas curso mejorado/01 Fundamentos de AWS/01.14 Route 53 (R53) — Fundamentos.md", "raw/doc oficial/Understanding CloudTrail events.md", "raw/doc oficial/Validating CloudTrail log file integrity.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.20 Amazon Athena 101.md"]
+updated: 2026-10-26
 ---
 
 # CloudTrail
@@ -45,7 +45,7 @@ Cuando la acción la hizo alguien asumiendo un rol, `userIdentity` muestra `assu
 | Tipo | Qué registra | ¿Default? |
 |---|---|---|
 | **Management** | Operaciones de **[[control-plane\|control plane]]** (crear EC2, VPC…) y eventos no-API como `ConsoleLogin` | ✅ |
-| **Data** | Operaciones de **[[data-plane\|data plane]]** dentro de un recurso (GetObject en S3, `Invoke` de [[Lambda]], item-level de DynamoDB, `Publish` de SNS, mensajes SQS) | ❌ opt-in, **costo extra**, volumen enorme |
+| **Data** | Operaciones de **[[data-plane\|data plane]]** dentro de un recurso (GetObject en S3, `Invoke` de [[Lambda]], item-level de [[DynamoDB]], `Publish` de [[SNS]], mensajes [[SQS]]) | ❌ opt-in, **costo extra**, volumen enorme |
 | **Network activity** | Llamadas de API que atraviesan un **VPC endpoint** — las ve el dueño del endpoint (`eventType: AwsVpceEvent`; error `VpceAccessDenied` = bloqueado por la [[endpoint-policy\|endpoint policy]]) | ❌ opt-in, costo extra |
 | **Insights** | Patrones **inusuales** de actividad: picos de call rate o de error rate vs. el baseline histórico de la cuenta. Emite un evento al **empezar** y otro al **terminar** la anomalía | ❌ opt-in, costo extra |
 
@@ -71,7 +71,7 @@ Para probar en una auditoría forense que **nadie tocó los logs**: al habilitar
 
 ### CloudTrail Lake
 
-Alternativa moderna a trail + S3 + Athena: guarda los eventos en un **event data store gestionado**, con retención de años, y permite consultarlos **con SQL** desde la consola sin montar nada. Más caro por evento, pero elimina la infraestructura de consulta.
+Alternativa moderna a trail + S3 + [[Athena]]: guarda los eventos en un **event data store gestionado**, con retención de años, y permite consultarlos **con SQL** desde la consola sin montar nada. Más caro por evento, pero elimina la infraestructura de consulta.
 
 > Aparece como respuesta cuando el escenario pide *"consultar el historial de actividad sin administrar infraestructura"*.
 
@@ -88,6 +88,7 @@ Alternativa moderna a trail + S3 + Athena: guarda los eventos en un **event data
 - [[Organizations]] — organizational trail.
 - [[KMS]] — cifrado de logs; auditoría de uso de claves.
 - [[observability-costs]] — qué es gratis y qué no en auditoría y monitoreo.
+- [[Athena]] — consultar los logs del trail en S3 con SQL (soporte nativo del formato de CloudTrail).
 
 ## Gotchas y trampas del examen
 

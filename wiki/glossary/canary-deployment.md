@@ -3,8 +3,8 @@ title: Canary deployment
 category: glossary
 tags: [deployment, codedeploy, lambda, ecs, cicd, estrategias-de-deploy]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.06 Stages and Deployments.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.12 Traffic splitting.md"]
+updated: 2026-10-26
 ---
 
 # Canary deployment
@@ -27,6 +27,8 @@ Variante de traffic shifting que hace [[CodeDeploy]] en [[Lambda]] (`LambdaCanar
 - [[lambda-versions-and-aliases]] — traffic shifting de aliases
 - [[SAM]] — `DeploymentPreference: Canary10Percent5Minutes`
 - [[route53-routing-policies]] — el equivalente a nivel DNS es **weighted routing**
+- [[api-gateway-stages-and-deployments]] — canary de un stage de REST API (`percentTraffic` + Promote)
+- [[beanstalk-deployment-policies]] — **traffic splitting** (`NewVersionPercent`, `EvaluationTime`) es canary en [[ElasticBeanstalk|Beanstalk]]
 
 ## Dato de examen
 

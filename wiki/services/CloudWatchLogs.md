@@ -15,7 +15,7 @@ Servicio **público** para **almacenar, supervisar y analizar logs** — desde s
 
 Tiene **dos caras**, y el examen las separa:
 - **Ingestion** — meter los logs en el sistema (log groups, streams, retención, metric filters).
-- **Subscription** — entregarlos a otros productos (Lambda, Kinesis, Firehose, OpenSearch).
+- **Subscription** — entregarlos a otros productos (Lambda, [[Kinesis]], Firehose, OpenSearch).
 
 > **Es regional**: los logs van a la region donde corre el servicio que los genera, y los log groups no se ven desde otra. **Excepción:** servicios globales como [[Route53]] (query logging) envían a **`us-east-1`**. Centralizar logs de varias regiones o cuentas requiere [[subscription-filter|subscription filters]].
 
@@ -119,7 +119,7 @@ Borrar logs viejos ataca solo el almacenamiento, no la ingesta. Detalle completo
 ## Integración con otros servicios
 
 - [[CloudWatch]] — metric filters → métricas → alarms.
-- [[vpc-flow-logs]] — destino habitual de los flow logs cuando hacen falta **alarmas** (metric filters) o búsquedas con Logs Insights. Las alternativas son S3 (archivado barato + Athena) y Firehose (casi tiempo real).
+- [[vpc-flow-logs]] — destino habitual de los flow logs cuando hacen falta **alarmas** (metric filters) o búsquedas con Logs Insights. Las alternativas son S3 (archivado barato + [[Athena]]) y Firehose (casi tiempo real).
 - [[observability-costs]] — qué se cobra y cómo controlarlo.
 - [[CloudTrail]] — puede enviar sus eventos aquí para alarmar sobre actividad de API.
 - [[S3]] — destino de exportación/archivado; también S3 Access Logs pueden entregarse acá (opción moderna).
@@ -133,7 +133,7 @@ Borrar logs viejos ataca solo el almacenamiento, no la ingesta. Detalle completo
 - Retención default = infinita → gotcha de costos; configurarla siempre.
 - "La factura de Logs se disparó" → primero **bajar la verbosidad** del logging, no borrar logs viejos ([[observability-costs]]).
 - "Retener logs 7 años al menor costo" → **archivar en S3/Glacier**, no dejarlos en CloudWatch Logs.
-- "Alertar cuando aparece X en los logs" → **[[metric-filter|metric filter]] + alarm + SNS**.
+- "Alertar cuando aparece X en los logs" → **[[metric-filter|metric filter]] + alarm + [[SNS]]**.
 - Logs de una app custom u on-premises → **CloudWatch Agent** (no hay magia nativa).
 - "La misma config del agente en 100 instancias" → guardarla en **Parameter Store** y cargarla con `amazon-cloudwatch-agent-ctl -a fetch-config -c ssm:<nombre>`.
 - "Enviar logs a S3 **en (casi) tiempo real**" → **subscription + Firehose**, no `CreateExportTask` (hasta 12 h).

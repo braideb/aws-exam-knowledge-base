@@ -3,8 +3,8 @@ title: AWS CodeDeploy
 category: service
 tags: [codedeploy, appspec, deployment, blue-green, canary, rolling, hooks, rollback]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.07 Extra para el DVA.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/15 AWS Developer Tools CICD/15.05 AWS CodeDeploy.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.07 Extra para el DVA.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.07 Deployment Policies — Overview.md"]
+updated: 2026-10-26
 ---
 
 # AWS CodeDeploy
@@ -118,6 +118,7 @@ En CatPipeline el stage se llama "CodeDeploy", pero usa el action provider **Ama
 - [[ECS]] — blue/green con dos target groups.
 - [[EC2]] / Auto Scaling — deployment groups por tags o ASG.
 - [[CloudWatch]] — alarmas que disparan el rollback.
+- [[ElasticBeanstalk]] — no usa CodeDeploy: tiene sus propias deployment policies (rolling, immutable, traffic splitting) → [[beanstalk-deployment-policies]].
 
 ## Gotchas y trampas del examen
 

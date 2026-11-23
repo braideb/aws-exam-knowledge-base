@@ -87,7 +87,7 @@ El `:root` del segundo ejemplo **no es el Account Root User**: significa "la cue
 
 Al asumir un rol, **STS** (`sts:AssumeRole`) entrega **[[temporary-credentials|credenciales temporales]]** (AccessKeyId, SecretAccessKey, **SessionToken**, Expiration) que caducan y se renuevan.
 
-Datos de STS de la doc oficial: es un servicio **global** y **gratis** (endpoint default `sts.amazonaws.com`) pero con **endpoints regionales** opcionales para bajar latencia — las credenciales **funcionan globalmente** sin importar dónde se emitieron. Las temporales no se almacenan con el user: se **generan on-demand**, y expiran solas (no hay que revocarlas una a una). Para apps móviles la recomendación oficial es **Cognito** (soporta los mismos IdPs + acceso guest no autenticado).
+Datos de STS de la doc oficial: es un servicio **global** y **gratis** (endpoint default `sts.amazonaws.com`) pero con **endpoints regionales** opcionales para bajar latencia — las credenciales **funcionan globalmente** sin importar dónde se emitieron. Las temporales no se almacenan con el user: se **generan on-demand**, y expiran solas (no hay que revocarlas una a una). Para apps móviles la recomendación oficial es **[[Cognito]]** (soporta los mismos IdPs + acceso guest no autenticado).
 
 **La familia de operaciones de STS** — cada escenario tiene la suya:
 
@@ -216,7 +216,7 @@ El error más caro y más común es **subirlas a Git**: hay bots escaneando GitH
 - **Access Advisor** (pestaña *Last Accessed* de cada identidad): muestra **qué servicios usó realmente** esa identidad y cuándo → sirve para recortar permisos sobrantes **con evidencia**. No confundir con Access Analyzer.
 - **Password policy** configurable por cuenta (complejidad, permitir que cada user cambie la suya).
 - **IAM Access Analyzer** — cuatro capacidades que caen en el examen:
-	1. **External access**: detecta recursos compartidos **fuera de la zone of trust** (cuenta u organización) analizando resource policies — S3, roles, KMS keys, Lambda, SQS, SNS, secrets, snapshots… Genera *findings* que se resuelven o archivan (uso legítimo). Es **por region** (crear un analyzer en cada una); reanaliza policies nuevas en ~30 min.
+	1. **External access**: detecta recursos compartidos **fuera de la zone of trust** (cuenta u organización) analizando resource policies — S3, roles, KMS keys, Lambda, [[SQS]], [[SNS]], secrets, snapshots… Genera *findings* que se resuelven o archivan (uso legítimo). Es **por region** (crear un analyzer en cada una); reanaliza policies nuevas en ~30 min.
 	2. **Unused access** (pago, por rol/user analizado): roles sin uso, access keys y passwords sin uso, acciones nunca ejecutadas. No depende de la region; excluye service-linked roles.
 	3. **Policy validation** y custom policy checks: valida sintaxis y best practices al escribir policies (los warnings del editor de la consola son esto).
 	4. **Policy generation**: genera una policy de mínimo privilegio a partir de la actividad real en [[CloudTrail]].

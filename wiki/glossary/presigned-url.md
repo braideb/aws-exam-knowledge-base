@@ -4,7 +4,7 @@ category: glossary
 tags: [s3, iam, temporary-credentials, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
 sources: ["raw/doc oficial/Download and upload objects with presigned URLs - Amazon Simple Storage Service.md", "raw/notas curso mejorado/04 S3/04.11 S3 Presigned URLs.md", "raw/notas curso mejorado/04 S3/04.10 S3 Replication.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.21 Private Behaviours - Signed URLs y Cookies.md"]
-updated: 2026-10-18
+updated: 2026-10-26
 ---
 
 # Presigned URL
@@ -23,6 +23,7 @@ Es la URL normal de un objeto S3 más query params con las credenciales del gene
 - [[wiki/services/CloudFormation]], [[cfn-init-and-signals]] — la **ResponseURL** de un custom resource y el **WaitHandle** son URLs prefirmadas
 - [[dva-development]] — dominio 1 del examen DVA-C02
 - [[signed-urls-vs-signed-cookies]] — contraste con las signed URLs/cookies de CloudFront
+- [[APIGateway]] y [[api-gateway-integrations]] — archivos de más de 10 MB: la API devuelve una presigned URL
 
 ## Dato de examen
 

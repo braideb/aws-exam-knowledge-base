@@ -43,7 +43,7 @@ Setup SSH de la demo: `ssh-keygen` → subir la `.pub` en IAM → copiar el **SS
 
 | Mecanismo | Destinos | Para qué |
 |---|---|---|
-| **Notification rules** | SNS o Amazon Q Developer en apps de chat (antes AWS Chatbot) | Avisar a **personas** (comentarios, PRs, aprobaciones) |
+| **Notification rules** | [[SNS]] o Amazon Q Developer en apps de chat (antes AWS Chatbot) | Avisar a **personas** (comentarios, PRs, aprobaciones) |
 | **Triggers** | SNS o **Lambda** | Reaccionar a pushes, creación/borrado de branches |
 | **EventBridge** | Cualquier target | Automatización más flexible |
 

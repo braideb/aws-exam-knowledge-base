@@ -3,8 +3,8 @@ title: Near Real Time
 category: glossary
 tags: [streaming, observabilidad, latencia]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.06 CloudWatch Logs — Subscriptions y Aggregation.md", "raw/notas curso mejorado/07 Monitoring and logging/07.08 VPC Flow Logs.md"]
-updated: 2026-09-28
+sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.06 CloudWatch Logs — Subscriptions y Aggregation.md", "raw/notas curso mejorado/07 Monitoring and logging/07.08 VPC Flow Logs.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.32 Kinesis Data Firehose.md"]
+updated: 2026-11-16
 ---
 
 # Near Real Time
@@ -26,6 +26,8 @@ El examen usa la distinción como pista: **real time** = cada evento se procesa 
 - [[CloudWatchLogs]] — destinos de subscriptions
 - [[vpc-flow-logs]] — destino Firehose
 - [[subscription-filter]]
+- [[Kinesis]] — Firehose entrega con buffer (1 MB o 60 s clásico; 0–900 s hoy)
+- [[kinesis-data-streams-vs-firehose]] — tiempo real vs near real-time
 - También en: [[ECR]]
 
 ## Dato de examen

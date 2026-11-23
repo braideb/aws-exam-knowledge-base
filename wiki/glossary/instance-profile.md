@@ -3,8 +3,8 @@ title: Instance Profile
 category: glossary
 tags: [iam, ec2, roles, credenciales, imds]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.07 Cuándo usar IAM Roles - los cinco escenarios.md", "raw/notas curso mejorado/09 Advanced EC2/09.03 EC2 Instance Roles e Instance Profiles.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.07 Cuándo usar IAM Roles - los cinco escenarios.md", "raw/notas curso mejorado/09 Advanced EC2/09.03 EC2 Instance Roles e Instance Profiles.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.05 Consideraciones extra, roles IAM y secretos.md"]
+updated: 2026-10-26
 ---
 
 # Instance Profile
@@ -25,6 +25,7 @@ La instancia obtiene [[temporary-credentials|credenciales temporales]] a través
 - [[ec2-instance-metadata]] — el mecanismo concreto por el que la instancia recibe las credenciales
 - [[XRay]] — el daemon en EC2 publica traces con los permisos del instance role
 - [[ec2-bootstrapping]] — el script de user data lee los secretos de Parameter Store con el rol
+- [[ElasticBeanstalk]] — `aws-elasticbeanstalk-ec2-role`: permisos de la app (S3, [[DynamoDB]], [[SQS]]); ya no se crea solo
 - También en: [[SSMParameterStore]] · [[parameter-store-vs-secrets-manager]] · [[CloudWatchLogs]] · [[dva-security]] · [[ec2-cheat-sheet]] · [[execution-role]] · [[service-linked-role]] · [[temporary-credentials]] · [[trust-policy]] · [[ECS]] · [[task-role]] · [[dva-troubleshooting]]
 
 ## Dato de examen

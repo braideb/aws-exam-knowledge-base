@@ -3,8 +3,8 @@ title: DBaaS (Database as a Service)
 category: glossary
 tags: [rds, modelos-de-servicio, databases]
 exam: [DVA-C02, SAA-C03]
-sources: ["raw/notas curso mejorado/10 Databases (SQL)/10.03 RDS — Architecture.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/10 Databases (SQL)/10.03 RDS — Architecture.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.01 DynamoDB — Conceptos.md"]
+updated: 2026-10-26
 ---
 
 # DBaaS (Database as a Service)
@@ -19,6 +19,7 @@ Es el modelo [[paas|PaaS]] aplicado a bases de datos. El curso marca un matiz: [
 
 - [[RDS]] — qué te entrega realmente
 - [[databases-on-ec2]] — el extremo opuesto: todo lo gestionás vos
+- [[DynamoDB]] — *database/table-as-a-service*, por contraste con RDS (*database server as a service*)
 
 ## Dato de examen
 

@@ -4,7 +4,7 @@ category: domain
 tags: [dva-c02, deployment, cicd, iac, cloudformation]
 exam: [DVA-C02]
 sources: ["https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"]
-updated: 2026-10-18
+updated: 2026-10-26
 ---
 
 # DVA-C02 · Dominio 3 — Deployment
@@ -21,7 +21,7 @@ Preparar artefactos y desplegarlos: entornos de dev/test, despliegues automatiza
 
 **Task 1 — Preparar artefactos**: dependencias del paquete (env vars, config files, imágenes de contenedor), estructura de directorios, repos de código, requisitos de recursos (memoria, cores), configs por entorno (**AWS AppConfig**).
 
-**Task 2 — Testear en entornos de desarrollo**: probar código desplegado con herramientas AWS, integration tests y mocks de APIs externas, endpoints de desarrollo (**stages de API Gateway**), desplegar actualizaciones de stack (SAM a staging), testear apps event-driven.
+**Task 2 — Testear en entornos de desarrollo**: probar código desplegado con herramientas AWS, integration tests y mocks de APIs externas, endpoints de desarrollo (**stages de [[APIGateway|API Gateway]]**), desplegar actualizaciones de stack (SAM a staging), testear apps [[event-driven-architecture|event-driven]].
 
 **Task 3 — Automatizar el testing de deployment**: test events (payloads JSON para Lambda/API GW/SAM), desplegar APIs a varios entornos, entornos con versiones aprobadas (**Lambda aliases**, tags de imágenes, Amplify branches), implementar y desplegar **IaC** (SAM, CloudFormation), gestión de entornos por servicio, Amazon Q Developer para generar tests.
 
@@ -45,7 +45,7 @@ Preparar artefactos y desplegarlos: entornos de dev/test, despliegues automatiza
 | Modelo de costos de los entornos (dev/test vs prod) | [[ec2-purchase-options]] | ✅ |
 | **Imágenes de contenedor como artefacto** (Task 1): Dockerfile, layers, tags, registry | [[containers]], [[ECR]] | ✅ solo curso |
 | Build + push de la image en CI/CD (CodeBuild con privileged mode), tag immutability | [[ECR]] | ✅ solo curso |
-| **Estrategias de deployment** (Task 4): [[rolling-deployment\|rolling]] (`minimumHealthyPercent` / `maximumPercent`) y [[blue-green-deployment\|blue/green]] con CodeDeploy (canary / linear) | [[ECS]], [[CodeDeploy]] | ✅ para ECS, EC2 y Lambda; falta Beanstalk |
+| **Estrategias de deployment** (Task 4): [[rolling-deployment\|rolling]] (`minimumHealthyPercent` / `maximumPercent`) y [[blue-green-deployment\|blue/green]] con CodeDeploy (canary / linear) | [[ECS]], [[CodeDeploy]], [[beanstalk-deployment-policies]] | ✅ para ECS, EC2, Lambda y [[ElasticBeanstalk\|Beanstalk]] (módulo 17) |
 | Dónde corre el artefacto: EC2 mode vs Fargate | [[ecs-ec2-vs-fargate]] | ✅ |
 | Entornos de test con datos reales sin copiar todo (Aurora **fast clone**) y bases de dev/test que se pausan solas (Serverless v2) | [[Aurora]] | ✅ |
 | Migrar la base de un entorno (EC2 → RDS: dump/restore y cambio de endpoint) | [[databases-on-ec2]], [[RDS]] | ✅ solo curso |
@@ -58,10 +58,15 @@ Preparar artefactos y desplegarlos: entornos de dev/test, despliegues automatiza
 | **Opciones de packaging de Lambda** (Task 4): .zip + layers vs **container image** (ECR, RIE para test local) | [[Lambda]] | ✅ curso |
 | **IaC serverless**: SAM (`Transform`, `AutoPublishAlias`, `DeploymentPreference`, `sam local`) | [[SAM]] | ✅ agregado DVA |
 | Deploy de front estático: assets versionados + invalidation de `index.html` | [[cloudfront-caching]] | ✅ curso |
+| **Elastic Beanstalk** (Tasks 1/4): application / version / environment / tier, worker tier, RDS fuera del environment, cloning, EB CLI, Docker | [[ElasticBeanstalk]] | ✅ curso + agregado DVA (módulo 17) |
+| **Deployment policies de Beanstalk**: All at once, Rolling, Rolling + batch, Immutable, Traffic splitting, Blue/green (CNAME swap); configuration updates y managed platform updates | [[beanstalk-deployment-policies]] | ✅ curso |
+| Configurar el entorno desplegado: `.ebextensions`, `.platform` hooks, Procfile, precedencia de opciones, HTTPS | [[elastic-beanstalk-customization]] | ✅ curso + agregado DVA |
+| **Stages de API Gateway** (Task 3): deployments inmutables, stages por entorno, stage variables + aliases de Lambda, canary del stage, rollback a un deployment anterior | [[api-gateway-stages-and-deployments]] | ✅ curso + agregado DVA (módulo 16) |
+| Importar/exportar APIs como OpenAPI (IaC de la API) | [[APIGateway]] | ✅ curso |
 
 ## Servicios más importantes para este dominio
 
-Presente en la wiki: [[CodePipeline]], [[CodeBuild]], [[CodeDeploy]], [[CodeCommit]] y [[SAM]] (módulo 15 y extra DVA del 14), [[Lambda]] con [[lambda-versions-and-aliases]], [[wiki/services/CloudFormation]] (ahora en profundidad — ver [[cloudformation-template]], [[cloudformation-intrinsic-functions]], [[cfn-init-and-signals]], [[nested-stacks-vs-cross-stack-references]]), [[EC2]] y [[EBS]] como destino de despliegue, [[ECS]] y [[ECR]] para containers.
+Presente en la wiki: [[ElasticBeanstalk]] (módulo 17), [[APIGateway]] con sus stages (módulo 16), [[CodePipeline]], [[CodeBuild]], [[CodeDeploy]], [[CodeCommit]] y [[SAM]] (módulo 15 y extra DVA del 14), [[Lambda]] con [[lambda-versions-and-aliases]], [[wiki/services/CloudFormation]] (ahora en profundidad — ver [[cloudformation-template]], [[cloudformation-intrinsic-functions]], [[cfn-init-and-signals]], [[nested-stacks-vs-cross-stack-references]]), [[EC2]] y [[EBS]] como destino de despliegue, [[ECS]] y [[ECR]] para containers.
 
 > **Lo que aporta el módulo 08 (containers):** el primer contacto real con las estrategias de deployment del Task 4. En [[ECS]] un deploy es **registrar una nueva revisión de la task definition y actualizar el service**. El tipo por defecto es [[rolling-deployment|rolling]], controlado por `minimumHealthyPercent` y `maximumPercent`. La alternativa es [[blue-green-deployment|blue/green]] con **CodeDeploy**, que mueve el tráfico del ALB de golpe (**AllAtOnce**), en **canary** o en **linear** (ver [[canary-deployment]] y [[CodeDeploy]]). El artefacto es una image versionada por **tag** en [[ECR]].
 
@@ -69,7 +74,9 @@ Presente en la wiki: [[CodePipeline]], [[CodeBuild]], [[CodeDeploy]], [[CodeComm
 
 > **Lo que aporta el módulo 12 (CloudFormation):** el dominio gana su pata de **IaC** completa. CFN deja de ser una página inicial y pasa a cubrir templates portables, funciones intrínsecas, la configuración de EC2 con cfn-init (desired state) vs user data (procedural), señales honestas del bootstrapping (cfn-signal/CreationPolicy), arquitecturas multi-stack (nested vs cross-stack), StackSets, DeletionPolicy, stack roles y **change sets** (preview de un update antes de aplicarlo, clave para evitar replacements destructivos).
 
-> ⚠️ **Huecos que quedan** (actualizado 2026-10-18): CodePipeline, CodeBuild, CodeDeploy, SAM y versiones/aliases de Lambda **salieron de esta lista** con los módulos 14 y 15. Siguen pendientes **Elastic Beanstalk** (deployment policies all-at-once / rolling / immutable / traffic splitting), **CDK**, **AWS AppConfig**, **stages y custom domains de API Gateway**, y **Amplify**. Ninguna página de Code* tiene contraste con doc oficial todavía.
+> ⚠️ **Huecos que quedan** (actualizado 2026-10-26): Elastic Beanstalk y los stages / custom domains de API Gateway **salieron de esta lista** con los módulos 16 y 17 (antes, CodePipeline, CodeBuild, CodeDeploy, SAM y aliases de Lambda con el 14 y el 15). Siguen pendientes **CDK**, **AWS AppConfig** y **Amplify**. Ni Code*, ni Beanstalk, ni API Gateway tienen contraste con doc oficial todavía.
+
+> **Lo que aporta el módulo 17 (Elastic Beanstalk):** la pregunta típica es **qué deployment policy** cumple una combinación de costo, capacidad y rollback ([[beanstalk-deployment-policies]]): Rolling = barato con menos capacidad; Rolling + batch = capacidad completa con costo mínimo; **Immutable** = rollback más seguro; **Traffic splitting** = canary con rollback automático (ALB); **Blue/green** = otro environment + CNAME swap, obligatorio para cambiar de platform branch. Dos trampas: las policies **no** aplican a cambios de configuración (eso es `RollingUpdateType`), y la base **va fuera** del environment.
 
 > **Lo que aporta el módulo 15 (CI/CD):** el dominio gana su pata de **pipelines**. Lo que más se pregunta:
 > - qué archivo controla qué: `buildspec.yml` → CodeBuild; `appspec` → CodeDeploy;

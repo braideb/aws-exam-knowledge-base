@@ -62,7 +62,7 @@ Hoy el caching se gobierna con policies adjuntas al behaviour: **cache policy**,
 
 | | **S3 origin** | **Custom origin** |
 |---|---|---|
-| Qué es | REST endpoint del bucket | ALB, EC2, API Gateway, servidor on-premises… **y el S3 website endpoint** |
+| Qué es | REST endpoint del bucket | ALB, EC2, [[APIGateway\|API Gateway]], servidor on-premises… **y el S3 website endpoint** |
 | Certificado hacia el origin | S3 lo maneja nativo | Público y válido (ALB: puede ser de ACM; EC2/on-prem: **manual**, no ACM) |
 | Protección del origin | **OAC** (u OAI legacy) + bucket policy | **Custom header** secreto y/o **firewall por IP** de CloudFront |
 | Opciones extra | — | Origin protocol policy (HTTP only / HTTPS only / **match viewer**), puertos, TLS mínimo, timeouts |

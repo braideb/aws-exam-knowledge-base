@@ -46,7 +46,7 @@ Las herramientas de terceros son **autogestionadas** (instalar, integrar, manten
 | Destino | Qué se configura |
 |---|---|
 | **CodeDeploy** | Deployment group (EC2, on-premises, [[Lambda]], ECS) |
-| **Elastic Beanstalk / OpsWorks** | Nombre de entorno / stack + layer |
+| **[[ElasticBeanstalk\|Elastic Beanstalk]] / OpsWorks** | Nombre de entorno / stack + layer |
 | **CloudFormation** | Crear/actualizar stack o change set ([[wiki/services/CloudFormation]]) |
 | **ECS / ECS (Blue/Green)** | Deploy directo (rolling) o blue/green vía CodeDeploy ([[ECS]]) |
 | **Service Catalog / Alexa Skills Kit** | — |

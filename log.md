@@ -706,3 +706,182 @@ Con el script node de siempre (recreado en el scratchpad): links/embeds rotos, h
 **Temas sin página, por cantidad de páginas que los mencionan:** DynamoDB (30), ELB/ALB (28), SNS (24), SQS (21), API Gateway (19), Kinesis (12), Auto Scaling (11), Beanstalk (7), Cognito (5), ElastiCache (5) y Step Functions (4). Lambda salió de la lista con el ingest de hoy. Para DVA-C02 la prioridad es **DynamoDB, API Gateway y SQS/SNS**.
 
 **Pendiente (decide el humano):** clippings de Lambda, Code*, ACM y caching de CloudFront para cruzar los agregados DVA; `AWS Prescriptive Guidance.md` sigue sin contenido útil.
+
+## [2026-10-26] segmentación | Módulos 16, 17 y 18 — APIs y API Gateway, Elastic Beanstalk, NoSQL Databases y DynamoDB
+
+- Pedido explícito del humano: versión mejorada de `APIs & API Gateway.md`, `Elastic Beanstalk EB.md` y `NOSQL Databases & DynamoDB.md` de `raw/notas curso/`, con el formato de los módulos 13 a 15. **Numeración según el orden de estudio** (fechas de las imágenes): API Gateway del 19 al 20 de octubre, EB del 21 al 22, DynamoDB del 23 al 25. Se crearon tres carpetas en `raw/notas curso mejorado/`, cada una con su índice:
+  - `16 APIs y API Gateway/`: **17 secciones** (16.01–16.17). Methods y resources, tipos de API (REST/HTTP/WebSocket), integrations y Lambda proxy, tipos de integración (VPC Link, timeout, integraciones directas), mapping templates, stages y canary, stage variables, OpenAPI, seguridad y autorización, throttling, caching, CORS, monitoreo, custom domains, códigos de error, la demo Mock/Lambda/SNS (un solo archivo) y extra DVA.
+  - `17 Elastic Beanstalk/`: **20 secciones** (17.01–17.20). Arquitectura, plataformas (con la tabla de retiradas), conceptos y worker tier, blue/green con CNAME swap, roles IAM y secretos, presets y EB CLI, overview de deployment policies, **una sección por policy** (como las routing policies del módulo 13), configuration updates, managed updates y enhanced health, RDS y desacople, `.ebextensions` y `.platform`, HTTPS, cloning, Docker y extra DVA.
+  - `18 NoSQL Databases y DynamoDB/`: **21 secciones** (18.01–18.21). Conceptos, tablas, particiones y write sharding, backups, modos de capacidad y burst, query y scan, consistencia, cálculo de WCU y RCU, operaciones de escritura, LSI, GSI, comparativa LSI vs GSI, streams y triggers, demo de triggers con Lambda, DAX, global tables, TTL, ElastiCache (dos secciones), Athena y extra DVA.
+- **Agregados:** mismo criterio que en la segmentación del 2026-10-18. "(agregado)" y la negrita de línea completa se integraron como texto normal; se conservó la negrita interna en términos clave. Los escenarios de "Extra para el DVA" pasan a una tabla con una columna de sección, como en 15.07.
+- **Meta-notas eliminadas:** "(Relleno a partir de la captura/diapositiva):", "(Esta demo la traduje…)", "(En tus notas decía 29…)", "…'VLT'…", "…'bolsas elásticas Beanstalk'…", "(Completo la idea…)", "(Reformulé esta parte…)", "a mi último dato" y la nota sobre la captura del README que faltaba. Las "(Aclaración: …)" quedan como callouts `[!note]`, sin la etiqueta.
+- **Correcciones sobre el original:**
+  - Se cerraron los `**` sueltos en el bloque de conceptos de DynamoDB.
+  - Se borraron las líneas sueltas `json`, `bash`, `text` y `python` antes de los bloques de código.
+  - El link a la referencia de VTL se movió de OpenAPI a Mapping templates, que es donde el texto lo anuncia.
+  - La captura externa "Untitled" de la demo Mock quedó como link al repo del lab.
+- **Verificación (script en el scratchpad):**
+  - Embeds 51/51, 12/12 y 42/42: el mismo conjunto de imágenes que el original.
+  - Todos los links `learn.cantrill.io` y de docs presentes.
+  - Cadena anterior/siguiente completa y cada índice coincide con sus archivos.
+  - 0 meta-notas residuales y 0 `**` desbalanceados.
+  - Bytes mayores que el original en los tres módulos (74 KB / 74 KB / 116 KB contra 62 / 59 / 100): no se resumió.
+- **Imagen faltante (preexistente):** `Pasted image 20261020000508.png`, del test por consola en la demo de API Gateway (16.16), está embebida en la nota original pero no existe en `raw/assets/`. Se dejó el embed tal cual; es el único embed roto.
+- **Links a la wiki pendientes de ingest:** `[[APIGateway]]`, `[[ElasticBeanstalk]]`, `[[DynamoDB]]`, `[[ElastiCache]]` y `[[Athena]]`. El resto (`[[Lambda]]`, `[[RDS]]`, `[[ECS]]`, `[[ACM]]`, glosario, etc.) ya existe.
+- **Fuera de alcance:** `Scaling, Load Balancing & High Availability.md`, que es una transcripción cruda en curso y el humano no la pidió.
+- [[00 Índice general]] suma los módulos 16, 17 y 18.
+- **No se tocó** `wiki/`, [[index]], [[guia-estudio]] ni [[demos]]: el ingest de estos tres módulos queda pendiente.
+
+## [2026-10-26] ingest | Módulos 16, 17 y 18 — APIs y API Gateway, Elastic Beanstalk, NoSQL Databases y DynamoDB
+
+**Fuentes:**
+- Las 58 secciones segmentadas hoy (ver la entrada anterior): `16 APIs y API Gateway/` (16.01–16.17), `17 Elastic Beanstalk/` (17.01–17.20) y `18 NoSQL Databases y DynamoDB/` (18.01–18.21).
+- **No hay clippings** de API Gateway, Elastic Beanstalk, DynamoDB, ElastiCache ni Athena: las 18 páginas nuevas llevan ⚠️ de "sin contraste con doc oficial".
+- **Chequeo de modificados** (regla mtime vs `updated:`): además de los falsos positivos ya conocidos, aparecen 01.03, 01.05, 01.07, 01.11, 01.13 (mtime 2026-10-22) y 11.03. Los 01.xx **no tienen diff de contenido** contra git; 11.03 solo realineó el separador de una tabla. **Nada extra que ingestar.**
+- Los agregados DVA de las notas están integrados como texto normal (decisión del humano en la segmentación); las páginas marcan con ⚠️ lo que no viene de la clase.
+
+**Decisión de estructura:** patrón **hub + conceptos + comparaciones**, como Lambda y CloudFormation. [[APIGateway]], [[ElasticBeanstalk]] y [[DynamoDB]] son hubs que delegan los clusters densos.
+
+**Páginas nuevas (29):**
+- **Servicios (5):** [[APIGateway]], [[ElasticBeanstalk]], [[DynamoDB]], [[ElastiCache]] y [[Athena]]. DAX no tiene página propia: vive en el hub de DynamoDB y en [[dax-vs-elasticache]].
+- **Conceptos (8):**
+  - [[api-gateway-integrations]], [[api-gateway-stages-and-deployments]] y [[api-gateway-security]].
+  - [[elastic-beanstalk-customization]].
+  - [[dynamodb-capacity-and-partitions]], [[dynamodb-operations]] y [[dynamodb-streams]].
+  - [[caching-strategies]].
+- **Comparaciones (5):** [[rest-vs-http-vs-websocket-api]], [[beanstalk-deployment-policies]], [[lsi-vs-gsi]], [[dax-vs-elasticache]] y [[redis-vs-memcached]].
+- **Glosario (11):** [[hot-partition]], [[event-source-mapping]], [[strong-consistency]], [[sparse-index]], [[optimistic-locking]], [[write-through]], [[schema-on-read]], [[exponential-backoff]], [[sticky-sessions]], [[nosql]] y [[soft-limit]]. Del backlog se cierran `strong-consistency`, `soft-limit` y `event-source-mapping`; se suman `write-sharding`, `item-collection` y `cname-swap`.
+
+**Páginas ampliadas:**
+- **Integraciones** en [[Lambda]], [[lambda-invocation-models]], [[execution-role-vs-resource-policy]] (stage variables, streams, role vs resource policy en API Gateway), [[lambda-versions-and-aliases]], [[CodePipeline]], [[CodeDeploy]], [[wiki/services/CloudFormation]], [[cfn-init-and-signals]], [[RDS]], [[ECS]], [[S3]], [[CloudTrail]], [[vpc-flow-logs]], [[vpc-endpoints]], [[XRay]], [[ACM]], [[SAM]], [[horizontal-vs-vertical-scaling]], [[observability-costs]] y [[cloudfront-caching]]. Todas con `sources` y `updated:` al día.
+- **26 términos de glosario** con backlinks nuevos en "Dónde aparece", entre ellos [[paas]], [[blue-green-deployment]], [[rolling-deployment]], [[canary-deployment]], [[throttling]], [[eventual-consistency]], [[stateless]], [[ttl]], [[point-in-time-recovery]] y [[high-cardinality]].
+- **Contenido corregido:**
+  - [[lazy-loading]]: el dato "(A futuro) estrategia de caché" pasa a ser contenido real, con link a [[caching-strategies]].
+  - [[ttl]]: suma que el mismo concepto aplica a cachés y a los items de DynamoDB.
+
+**Dominios:**
+- [[dva-development]] pasa a ✅: API Gateway (Task 1), DynamoDB completo y caching (Task 3). Quedan SQS/SNS, Step Functions, Kinesis y OpenSearch.
+- [[dva-deployment]]: Beanstalk y los stages de API Gateway salen de los huecos. Quedan CDK, AppConfig y Amplify.
+- [[dva-security]]: autorización de APIs, `dynamodb:LeadingKeys` y roles de Beanstalk. Cognito sigue sin página propia.
+- [[dva-troubleshooting]]: códigos de error de API Gateway, throttling de DynamoDB, Beanstalk y Athena.
+
+**[[guia-estudio]]:**
+- **Bloques nuevos:** **11 — APIs (API Gateway)** y **12 — NoSQL, caching y analítica**, después de Entrega global; y **15 — PaaS (Elastic Beanstalk)**, al final.
+- **IaC pasa a ser el 13 y CI/CD el 14**, sin cambios internos.
+
+**[[demos]]:** +11 demos (3 + 5 + 3), con un total de **99**.
+
+**[[index]]:**
+- **253 páginas:** 104 de conocimiento (36 services + 37 concepts + 27 comparisons + 4 domains) + 146 de glosario + 3 de examen.
+- 263/263 secciones ingestadas.
+- Nueva nota ⚠️ de "sin clippings" para los módulos 16–18.
+
+**Verificación:**
+- 0 links o embeds rotos en `wiki/`, [[index]], [[guia-estudio]] y [[demos]]. Fuera de ahí, los únicos "rotos" son la imagen faltante de 16.16 (`Pasted image 20261020000508.png`, ya registrada en la segmentación) y los ejemplos literales de siempre en este log.
+- 0 huérfanas y 0 pipes de alias sin escapar en tablas.
+- Frontmatter completo y 0 `sources` inexistentes.
+- Todas las páginas están en [[index]], y todas las que no son glosario ni examen están en [[guia-estudio]].
+
+**Pendiente (decide el humano):**
+- Traer clippings de **API Gateway** (timeout, VPC Link V2, payload format), **DynamoDB** (límites, precios, MRSC), **Elastic Beanstalk** (plataformas, Cluster Mode) y **Athena** (precio), para cruzar los agregados DVA.
+- ¿Cheat sheet de repaso **serverless** (API Gateway + Lambda + DynamoDB)? Los tres "Extra para el DVA" ya son tablas de escenario → respuesta.
+
+## [2026-10-26] lint | Revisión post-ingest de los módulos 16–18
+
+**Estructural (OK):** mismo script que la verificación del ingest, corrido de nuevo después de las ediciones automáticas de abajo.
+- 0 links rotos nuevos, 0 huérfanas, 0 pipes sin escapar y frontmatter completo.
+- Cobertura de [[index]] y [[guia-estudio]] completa.
+- [[demos]]: 99 filas de demo, igual a la cabecera.
+
+**Corregido:**
+- **Primera mención sin link a las páginas nuevas:** 69 links en 56 páginas escritas antes de que existieran. Son DynamoDB, API Gateway, Elastic Beanstalk, ElastiCache y Athena, más los términos nuevos `strong consistency`, `sticky sessions`, `exponential backoff`, `NoSQL`, `soft limit` y `event source mapping`. Se linkeó la **primera mención** fuera de código, headings y links existentes, con el pipe escapado dentro de tablas.
+- **Primera mención anterior al link:** 34 casos donde el link quedó más abajo (por ejemplo, en "Integración") y la primera mención en texto seguía sin link. Se linkeó la mención más temprana; los links de las listas de integración se mantienen. Entre ellos, [[Lambda]] ("detrás de API Gateway"), [[paas]] ("Ejemplos en AWS: Elastic Beanstalk"), [[stateless]] y [[XRay]] (tabla de integraciones).
+- **Dato desactualizado:** [[dva-deployment]] decía "✅ para ECS, EC2 y Lambda; **falta Beanstalk**" en la fila de estrategias de deployment. Ahora dice "y Beanstalk (módulo 17)", con link a [[beanstalk-deployment-policies]].
+
+**Contradicciones (revisado sin cambios):** coinciden entre páginas el timeout de 29 s de API Gateway (incluida la tabla ALB vs API Gateway de [[Lambda]]), los 10 MB de payload frente a los 6 MB de Lambda síncrona, los 10.000 rps con burst de 5.000, los 400 KB por item, 5 LSI y 20 GSI, y la consistencia eventual por default de DynamoDB en [[eventual-consistency]].
+
+**Temas sin página, por cantidad de páginas que los mencionan:** ELB/ALB (43), SNS (29), SQS (27), Kinesis (17), Auto Scaling (16), Systems Manager fuera de Parameter Store (14), Cognito (9), WAF (7) y Step Functions (6). API Gateway, DynamoDB, Beanstalk y ElastiCache salieron de la lista con este ingest. Para DVA-C02 la prioridad es **SQS/SNS** y **Cognito**. ELB y Auto Scaling llegan con `Scaling, Load Balancing & High Availability.md`, que el humano está tomando.
+
+**Para el humano:** hay un `Sin título.md` **vacío** (0 bytes) en la raíz del vault, probablemente creado por Obsidian. No se tocó.
+
+## [2026-11-16] segmentación | Módulo 19 — Application Services, Event-Driven y Serverless
+
+- Pedido explícito del humano: versión mejorada de `Application Services, Event-Driven y Serverless.md` de `raw/notas curso/`, con el formato de los módulos 13 a 18. **Numeración según el orden de estudio:** las imágenes son del 13 al 15 de noviembre, después de DynamoDB, así que es el módulo **19**. Se creó `raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/` con su índice y **38 secciones** (19.01–19.38):
+  - Arquitectura event-driven (monolito → tiers → colas → microservicios → EDA).
+  - Lambda in-depth: 8 secciones (fundamentos y límites, networking, seguridad, logging y observabilidad, invocación sync/async, event source mappings, versiones, cold start y concurrencia).
+  - CloudWatch Events y EventBridge, con los 2 links de la demo de control de EC2.
+  - SNS en 2 secciones y SQS en 7 (arquitectura, desacoplar y escalar, Standard vs FIFO con polling y seguridad, comparativa Standard vs FIFO, Extended Client Library, delay queues y DLQ).
+  - Step Functions en 4 secciones y API Gateway 101 en 5 (arquitectura, autenticación y endpoints, stages, códigos de error, caching).
+  - Demo Pet-Cuddle-O-Tron.
+  - Kinesis Data Streams, comparativa SQS vs Kinesis, Firehose y Data Analytics.
+  - Cognito en 3 secciones (conceptos y user pools, identity pools, arquitecturas).
+  - Demo Web Identity Federation y extra DVA.
+- **Superposición con los módulos 14 y 16:** las partes "Lambda in-depth" y "API Gateway 101" repiten temas de 14.xx y 16.xx. Se segmentaron completas, porque el contenido tiene que ser idéntico al original, y llevan links 🔗 cruzados a las secciones de esos módulos.
+- **Agregados:** mismo criterio que en las segmentaciones anteriores. "(agregado)" y la negrita de línea completa se integraron como texto normal, con negrita interna en términos clave y backticks en APIs, parámetros y policies. Las "(Aclaración: …)" pasaron a callouts `[!note] Precisión`, salvo el de Kinesis Data Analytics discontinuado, que es `[!warning]`. Los "Para el examen" del instructor pasaron a `[!tip]`/`[!warning]`. Las listas paralelas pasaron a tabla (polling, estados, códigos de error, tipos de endpoint, métodos de autenticación). El "Extra para el DVA" quedó en dos tablas (límites que cambiaron y escenario → respuesta) con columna de sección, como 18.21. **La cursiva `_término_` del original se mantuvo**, como en el módulo 13.
+- **Agregados mínimos de síntesis**, todos derivados del propio texto:
+  - Tabla visibility timeout vs delay queue (19.18).
+  - Tabla de las tres arquitecturas de Cognito (19.36).
+  - Una línea de descripción para `States.HeartbeatTimeout` y `States.Permissions` (19.22).
+- **Meta-notas eliminadas:** "(Nota: no puse la descripción porque creo que la imagen es bastante autoexplicativa.)". La etiqueta "_(Relleno a partir de la diapositiva):_" se sacó, conservando el contenido como "La diapositiva resume: …" o "En el diagrama, …".
+- **Correcciones sobre el original:**
+  - El link `CommonErrors.html` estaba en Caching y pasó a **Códigos de error** (19.27), que es donde el texto lo anuncia.
+  - La descripción de la arquitectura de Step Functions pasó a pasos numerados (19.23).
+  - Los links sueltos de demos y docs quedaron como `<url>`.
+- **Verificación (script en el scratchpad):**
+  - Embeds 48/48: el mismo conjunto de imágenes que el original.
+  - Los 20 links externos presentes (13 `learn.cantrill.io`).
+  - Cadena anterior/siguiente completa (cabecera y pie), y el índice coincide con los archivos.
+  - 0 meta-notas residuales y 0 `**` desbalanceados.
+  - 251 KB contra 209 KB del original: no se resumió.
+- **Links a la wiki pendientes de ingest:** `[[SQS]]`, `[[SNS]]`, `[[StepFunctions]]`, `[[Kinesis]]` (pensado como hub para Streams, Firehose y Analytics) y `[[Cognito]]`. El resto (`[[Lambda]]`, `[[EventBridge]]`, `[[APIGateway]]`, `[[lambda-invocation-models]]`, `[[dead-letter-queue]]`, etc.) ya existe.
+- [[00 Índice general]] suma el módulo 19.
+- **No se tocó** `wiki/`, [[index]], [[guia-estudio]], [[demos]] ni `raw/notas curso/`: el ingest de este módulo queda pendiente.
+
+## [2026-11-16] ingest | Módulo 19 — Application Services, Event-Driven y Serverless
+
+**Fuentes:**
+- Las 38 secciones de `raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/` (segmentadas hoy).
+- **No hay clippings** de SQS, SNS, Step Functions, Kinesis ni Cognito: las páginas nuevas llevan ⚠️ "sin contraste con doc oficial".
+- **Chequeo de modificados** (mtime vs `updated:`): solo aparecen los falsos positivos ya conocidos (01.xx, 02.01, 04.06, 09.12, 10.04, clippings con CRLF). 11.03 solo realineó el separador de una tabla (confirmado con `git diff`). Nada extra que ingestar.
+
+**Páginas nuevas (20):**
+- **Servicios (5):** [[SQS]], [[SNS]], [[StepFunctions]], [[Kinesis]] (hub de Data Streams, Firehose y Analytics) y [[Cognito]].
+- **Concepto (1):** [[event-driven-architecture]].
+- **Comparaciones (4):** [[sqs-standard-vs-fifo]], [[sqs-vs-kinesis]], [[kinesis-data-streams-vs-firehose]] y [[cognito-user-pools-vs-identity-pools]].
+- **Glosario (10):** [[visibility-timeout]], [[long-polling]], [[fanout]], [[pub-sub]], [[loose-coupling]], [[jwt]], [[shard]], [[at-least-once-delivery]], [[poison-pill]] y [[event-bus]].
+
+**Páginas ampliadas:**
+- [[EventBridge]] deja de ser página inicial. Suma buses, `PutEvents`, patterns, input transformer, permisos de targets, reintentos y DLQ, archive/replay, Scheduler, Pipes y la demo de control de EC2. Se conservó todo lo de S3.
+- **Lambda:**
+  - [[Lambda]]: "Docker no es Lambda", recursive loop detection.
+  - [[lambda-invocation-models]]: códigos 200/202/204, Destinations vs DLQ ampliado, SQS y Kinesis en detalle, idempotencia de la clase.
+  - [[lambda-concurrency]]: escalado de 1.000 cada 10 s, 100 sin reservar, restricciones de SnapStart.
+  - [[lambda-in-vpc]]: tabla forma vieja vs Hyperplane, public networking.
+  - [[lambda-versions-and-aliases]] y [[execution-role-vs-resource-policy]]: targets de EventBridge, queue policy del fanout.
+- **API Gateway:**
+  - [[api-gateway-security]]: `COGNITO_USER_POOLS` valida el ID token, o el access token si hay scopes.
+  - [[APIGateway]] y [[api-gateway-stages-and-deployments]]: fuentes 19.24–19.29.
+- 12 términos de glosario con backlinks y fuentes nuevas.
+- **Dominios:** [[dva-development]] (salen SQS/SNS, Step Functions y Kinesis; queda OpenSearch), [[dva-security]] (sale Cognito) y [[dva-troubleshooting]] (mensajería y streams).
+
+**[[guia-estudio]]:**
+- **Bloque 13 nuevo** (eventos, mensajería, orquestación y streaming).
+- [[EventBridge]] se mueve del bloque 7 al 13.
+- El bloque 11 suma Cognito.
+- IaC, CI/CD y PaaS pasan a ser los bloques 14, 15 y 16.
+
+**[[demos]]:** +13 (EC2 control ×2, Pet-Cuddle-O-Tron ×6, Web Identity Federation ×5), total **112**.
+
+**[[index]]:** 273 páginas (114 de conocimiento + 156 de glosario + 3 de examen); 301/301 secciones. Al backlog se suman `task-token` y `enhanced-fan-out`.
+
+## [2026-11-16] lint | Profundo, post-ingest del módulo 19
+
+**Estructural (OK):** 0 links rotos nuevos (los únicos son los ejemplos literales de este log y el embed faltante preexistente de 16.16). 0 huérfanas, 0 pipes sin escapar en tablas, frontmatter completo, 0 `sources` inexistentes o vacíos. Todas las páginas están en [[index]], y las de estudio en [[guia-estudio]].
+
+**Corregido:** **94 links de primera mención** en ~58 páginas escritas antes de que existieran las páginas nuevas. SQS (22), SNS (24), Kinesis (11), Step Functions (3), Cognito (3), y términos: visibility timeout (6), shard (5), fanout (4), event-driven (4), pub/sub (3), JWT (3), at-least-once (3), long polling (2) y event bus (1). Fuera de código, headings y links existentes, con el pipe escapado en tablas. No se tocaron los `updated:`, porque es solo formato.
+
+**Contradicciones (revisado, sin cambios):** coinciden entre páginas el visibility timeout ≥ 6× el de la función, la retención de Kinesis (24 h–365 días), el payload asíncrono de Lambda (256 KB clásico / 1 MB), el límite de 256 KB de un destino SNS y el burst viejo de Lambda (marcado como material viejo).
+
+**Imágenes sin uso (6, todas sin commitear), pendiente de decisión del humano:**
+- 5 son **duplicados exactos (md5)** de imágenes ya embebidas: `20261020000312` (= `…000349`), `20261020000320` (= `…000341`), `20261020001232` (= `…001237`), `20261023234801` (= `…234828`) y `20261023234841` (= `…234900`). Candidatas a borrar; no se recuperan desde git.
+- `20261031005855` ("Architecture Evolution #1") es del módulo de Scaling, todavía sin segmentar: se conserva.

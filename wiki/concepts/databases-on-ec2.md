@@ -57,7 +57,7 @@ mysql -h <IP privada MariaDB | CNAME de RDS> -u a4lwordpress -p a4lwordpress < a
 ## Preguntas de examen frecuentes
 
 - *"La app necesita un motor/versión que RDS no soporta"* o *"requiere acceso al SO"* → **base en EC2**. Hay preguntas donde **esta es la respuesta correcta**.
-- *"Pocos recursos de personal, HA y consultas complejas con joins"* → **RDS Multi-AZ**, no MySQL instalado en EC2 (sin HA de serie) ni DynamoDB (sin joins) ¹.
+- *"Pocos recursos de personal, HA y consultas complejas con joins"* → **RDS Multi-AZ**, no MySQL instalado en EC2 (sin HA de serie) ni [[DynamoDB]] (sin joins) ¹.
 - *"Reducir el overhead de parches y backups de la base"* → migrar a **RDS**.
 - *"La app en EC2 se conecta a la base nueva"* → por el **endpoint DNS** de RDS, nunca por IP.
 - RDS Proxy **no** funciona con bases self-managed en EC2 ¹.

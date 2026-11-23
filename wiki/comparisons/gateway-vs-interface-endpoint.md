@@ -15,7 +15,7 @@ Los dos dan acceso **privado** a servicios de AWS desde una [[VPC]] sin pasar po
 
 | | Gateway Endpoint | Interface Endpoint |
 |---|---|---|
-| Servicios | **Solo S3 y DynamoDB** | Mayoría de servicios (+ S3) |
+| Servicios | **Solo S3 y [[DynamoDB]]** | Mayoría de servicios (+ S3) |
 | Cómo funciona | **Ruta** en la route table, hacia una [[prefix-list\|prefix list]] | [[eni\|ENI]] con IP privada ([[privatelink\|PrivateLink]]) |
 | Dónde vive | En la route table; no ocupa IPs | Dentro de una subnet, una por AZ |
 | Seguridad | [[endpoint-policy\|Endpoint policy]] | **Security group** + endpoint policy |
@@ -32,7 +32,7 @@ Los dos dan acceso **privado** a servicios de AWS desde una [[VPC]] sin pasar po
 - Importa el costo: es gratis, y es la forma de sacarse de encima el tráfico del NAT Gateway, que sí se cobra por GB ([[nat-gateway-vs-nat-instance]]).
 
 **Interface Endpoint** cuando:
-- El servicio **no es** S3 ni DynamoDB (SQS, SNS, Kinesis, Systems Manager, API Gateway…).
+- El servicio **no es** S3 ni DynamoDB ([[SQS]], [[SNS]], [[Kinesis]], Systems Manager, [[APIGateway|API Gateway]]…).
 - Hace falta llegar **desde on-premises** por VPN o Direct Connect.
 - Querés **security groups** como control de acceso, además de la policy.
 - Necesitás que el nombre DNS habitual del servicio resuelva a una IP privada.

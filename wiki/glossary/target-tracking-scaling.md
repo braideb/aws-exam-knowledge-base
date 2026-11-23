@@ -4,7 +4,7 @@ category: glossary
 tags: [scaling, auto-scaling, ecs, cloudwatch]
 exam: [DVA-C02, SAA-C03, DOP-C02]
 sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md"]
-updated: 2026-09-28
+updated: 2026-10-26
 ---
 
 # Target tracking scaling
@@ -19,6 +19,7 @@ Se elige una métrica y un valor (por ejemplo, 60% de CPU promedio) y el servici
 
 - [[ECS]] — service auto scaling
 - [[horizontal-vs-vertical-scaling]] — es scaling horizontal automático
+- [[dynamodb-capacity-and-partitions]] — auto scaling de RCU/WCU con target tracking (70% por default)
 
 ## Dato de examen
 

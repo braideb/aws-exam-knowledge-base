@@ -3,8 +3,8 @@ title: Idempotency (idempotencia)
 category: glossary
 tags: [arquitectura, event-driven, serverless, sqs, lambda]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Amazon S3 Event Notifications - Amazon Simple Storage Service.md", "raw/doc oficial/Amazon RDS and Aurora High Availability Guide - Multi-AZ, Read Replicas, RDS Proxy, and Global Database Failover.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md"]
-updated: 2026-10-18
+sources: ["raw/doc oficial/Amazon S3 Event Notifications - Amazon Simple Storage Service.md", "raw/doc oficial/Amazon RDS and Aurora High Availability Guide - Multi-AZ, Read Replicas, RDS Proxy, and Global Database Failover.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.06 Lambda — Invocación sincrónica y asincrónica.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.16 Comparativa - SQS Standard vs FIFO.md"]
+updated: 2026-11-16
 ---
 
 # Idempotency (idempotencia)
@@ -21,9 +21,13 @@ Cómo se logra: deduplicar por un ID único del evento, usar escrituras condicio
 
 - [[S3]] — Event Notifications: entrega **at least once** → "diseñar consumidores idempotentes"
 - [[EventBridge]] — reintentos y DLQ
-- [[dva-development]] — arquitecturas event-driven, pilar del DVA-C02
+- [[dva-development]] — arquitecturas [[event-driven-architecture|event-driven]], pilar del DVA-C02
 - [[cfn-init-and-signals]], [[desired-state-configuration]] — `cfn-init` es idempotente: si ya está en el estado deseado, no hace nada
 - [[lambda-invocation-models]] — async y polling entregan **más de una vez**: deduplicar por el ID del evento
+- [[dynamodb-operations]] — los atomic counters **no** son idempotentes
+- [[at-least-once-delivery]] — la razón por la que hace falta
+- [[SQS]] — una cola Standard puede entregar duplicados
+- [[StepFunctions]] — Express es at-least-once; los pasos no idempotentes van en Standard
 - También en: [[horizontal-vs-vertical-scaling]] · [[eventual-consistency]] · [[serverless]] · [[stateless]] · [[RDS]]
 
 ## Dato de examen

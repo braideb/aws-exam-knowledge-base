@@ -3,8 +3,8 @@ title: Costos de observabilidad y gobierno
 category: concept
 tags: [costos, optimizacion, cloudwatch, cloudtrail, logs, gobernanza, finops]
 exam: [DVA-C02, DOP-C02, SAA-C03]
-sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md"]
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.14 Precios.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.20 Amazon Athena 101.md"]
+updated: 2026-10-26
 ---
 
 # Costos de observabilidad y gobierno
@@ -77,3 +77,4 @@ El compromiso a largo plazo (Reserved, Savings Plans) y la capacidad sobrante (S
 - [[CloudWatchLogs]] — retención, [[metric-filter|metric filters]] y su cardinalidad
 - [[CloudTrail]] — tipos de evento y cuáles son opt-in
 - [[dva-troubleshooting]] — dominio 4 del DVA-C02 (Troubleshooting **and Optimization**)
+- [[Athena]] — consultar logs archivados en S3 pagando solo por lo escaneado (Parquet + particiones para pagar menos)

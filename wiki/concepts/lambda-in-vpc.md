@@ -3,8 +3,8 @@ title: Lambda en una VPC
 category: concept
 tags: [lambda, vpc, networking, serverless, dva-development]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.11 Lambda en una VPC.md", "raw/doc oficial/Using Amazon RDS Proxy with AWS Lambda.md", "raw/doc oficial/Using the Amazon RDS Data API.md", "raw/notas curso mejorado/11 Advanced Storage/11.02 EFS — Performance, Throughput y Storage Classes.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.06 Demostración - Lambda en VPC con EFS (TheCatAPI).md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.11 Lambda en una VPC.md", "raw/doc oficial/Using Amazon RDS Proxy with AWS Lambda.md", "raw/doc oficial/Using the Amazon RDS Data API.md", "raw/notas curso mejorado/11 Advanced Storage/11.02 EFS — Performance, Throughput y Storage Classes.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.06 Demostración - Lambda en VPC con EFS (TheCatAPI).md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.03 Lambda — Networking (public y VPC).md"]
+updated: 2026-11-16
 ---
 
 # Lambda en una VPC
@@ -12,6 +12,8 @@ updated: 2026-10-18
 > ⚠️ **Fuente pendiente de revisión:** la sección del curso [[05.11 Lambda en una VPC]] está marcada por el humano como *"(Pendiente a revisar)"* (2026-09-23) y esta página todavía **no se contrastó con doc oficial** (no hay clippings del tema en `raw/doc oficial/`). Tratar los datos finos con cautela hasta cerrar esa revisión.
 
 > ✅ **Actualización 2026-10-18:** la demo del módulo 14 ([[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]) confirma lo central de esta página: ENIs en subnets privadas, salida por NAT, `AWSLambdaVPCAccessExecutionRole` y Hyperplane ENIs. La sección 05.11 sigue marcada como pendiente de revisión por el humano.
+
+> ✅ **Actualización 2026-11-16:** la clase de networking del módulo 19 ([[19.03 Lambda — Networking (public y VPC)]]) vuelve a confirmar lo central: public networking por defecto, "una Lambda en VPC obedece todas las reglas de la VPC", NAT + IGW para internet, endpoints para servicios de AWS y la arquitectura Hyperplane (abajo).
 
 > Esta página cubre **el ángulo de red** de Lambda. El resto del servicio (ciclo de vida, concurrencia, layers, destinations, versiones) vive en el hub [[Lambda]].
 
@@ -49,6 +51,16 @@ Las ENIs y, sobre todo, las **IPs libres de las subnets**, son un recurso finito
 
 > Dato fino: desde 2019 Lambda usa **[[hyperplane-eni|Hyperplane ENIs]]** compartidas por combinación de subnet y security group, así que conectar una función a una VPC ya casi no agrega latencia de arranque (antes sí era un problema conocido).
 
+| | **Forma vieja** | **Forma nueva (Hyperplane)** |
+|---|---|---|
+| ENIs | **Una por invocación** de cada función, en la VPC del cliente | **Una por combinación única de subnet + security group**, compartida por todas las funciones de la cuenta en la región |
+| Cuándo se crean | En cada invocación → **demora** el arranque | **Al configurar** la red de la función (~**90 s**, una sola vez) → sin demora en las invocaciones |
+| Escala | Mal: más concurrencia = más ENIs e IPs | Bien: la concurrencia no suma ENIs |
+
+![[Pasted image 20261115045801.png]]
+
+**Public networking (default):** la función corre en la red pública de AWS, con el **mejor rendimiento** (sin red por cliente). Llega a servicios públicos de AWS ([[SQS]], DynamoDB) y a internet, pero **no** a nada privado de la VPC (Aurora, EC2, EFS) salvo que tenga direccionamiento público.
+
 ### "¿Corre dentro de la VPC o se conecta?"
 
 La función **sigue corriendo en la infraestructura de Lambda**: se **conecta** a la VPC mediante ENIs, y su tráfico sale **desde las subnets** configuradas. Por eso, al guardar la config de red, la consola muestra *Updating the function…* mientras asigna las ENIs (*curso, demo 14.06*).
@@ -80,7 +92,7 @@ Lambda en VPC
 
 - *"Mi Lambda tiene que leer una RDS en subnet privada"* → configurarla **en la VPC** (subnets + SG), y el SG de RDS tiene que permitir **al SG de la Lambda** (referencia lógica entre security groups, ver [[security-groups-vs-nacls]]).
 - *"Mi Lambda en VPC ya no puede llamar a una API pública"* → le falta salida: subnets privadas con ruta a un **NAT Gateway**.
-- *"Mi Lambda en VPC tiene que llegar a DynamoDB sin internet"* → **Gateway Endpoint** de DynamoDB.
+- *"Mi Lambda en VPC tiene que llegar a [[DynamoDB]] sin internet"* → **Gateway Endpoint** de DynamoDB.
 - *"La puse en una subnet pública y sigue sin internet"* → esperado: la ENI nunca recibe IP pública.
 - *"Las invocaciones fallan con `ENILimitReached`"* → la subnet se quedó sin IPs libres; subnets más grandes y en más AZs.
 - *"Con mucha concurrencia, la Lambda agota las conexiones de RDS"* → **RDS Proxy** ([[connection-pooling]]): mismo VPC que la base, y la Lambda se conecta al proxy ([[RDS]]).
@@ -91,7 +103,7 @@ Lambda en VPC
 
 - Acceso a recursos privados de una VPC con TheCatAPI (Lambda + EFS + NAT + EventBridge): [parte 1](https://learn.cantrill.io/courses/1101194/lectures/30169430) · [parte 2](https://learn.cantrill.io/courses/1101194/lectures/30169431) — [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)|pasos del lab y código]]
 
-> 📖 Lectura profunda: [[05.11 Lambda en una VPC]] · [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]
+> 📖 Lectura profunda: [[05.11 Lambda en una VPC]] · [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]] · [[19.03 Lambda — Networking (public y VPC)]]
 
 ## Ver también
 

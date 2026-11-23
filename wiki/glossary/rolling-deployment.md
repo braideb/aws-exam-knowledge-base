@@ -3,8 +3,8 @@ title: Rolling deployment
 category: glossary
 tags: [deployment, ecs, cicd, estrategias-de-deploy]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/08 Containers, ECS y ECR/08.04 ECS — Concepts.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.09 Rolling.md"]
+updated: 2026-10-26
 ---
 
 # Rolling deployment
@@ -28,6 +28,7 @@ Durante el deploy conviven las dos versiones, y volver atrás implica otro deplo
 - [[dva-deployment]] — estrategias de deployment del Task 4
 - [[CodeDeploy]] — in-place en EC2 con OneAtATime/HalfAtATime
 - [[ci-cd]] — la action "Amazon ECS" de [[CodePipeline]] hace rolling update con `imagedefinitions.json`
+- [[beanstalk-deployment-policies]] — Rolling y Rolling with additional batch en [[ElasticBeanstalk|Elastic Beanstalk]]
 
 ## Dato de examen
 

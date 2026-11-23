@@ -97,7 +97,7 @@ Una **hosted zone** es la base DNS de un dominio dentro de R53. Se crea sola al 
 ### ALIAS records (exclusivos de R53)
 
 - Funcionan **en el [[zone-apex|apex]]** (donde el CNAME está prohibido).
-- Apuntan directo a recursos AWS: ELB, CloudFront, S3 website, API Gateway, VPC interface endpoints, Elastic Beanstalk, Global Accelerator, AppSync, otro record de la misma hosted zone. **No** al DNS de una instancia EC2.
+- Apuntan directo a recursos AWS: ELB, CloudFront, S3 website, [[APIGateway|API Gateway]], VPC interface endpoints, [[ElasticBeanstalk|Elastic Beanstalk]], Global Accelerator, AppSync, otro record de la misma hosted zone. **No** al DNS de una instancia EC2.
 - **Gratis** hacia recursos AWS (los CNAME se cobran); no permiten TTL custom.
 - **Evaluate Target Health**: el alias hereda la salud del recurso (ej. los targets de un ELB) sin health check aparte.
 - Ver [[alias-vs-cname]].
@@ -121,7 +121,7 @@ Existen **separados** de los records (se crean y configuran aparte) y los record
 | **CloudWatch Alarm** | El estado de una alarma de [[CloudWatch]] → la vía para recursos **privados** |
 | **Calculated** (*check of checks*) | Hasta **256** checks hijos con AND / OR / "al menos X sanos" |
 
-El estado de cada health check se publica como **métrica en CloudWatch** → alarmas y notificaciones SNS.
+El estado de cada health check se publica como **métrica en CloudWatch** → alarmas y notificaciones [[SNS]].
 
 ![[Pasted image 20261012001121.png]]
 

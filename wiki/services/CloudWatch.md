@@ -78,7 +78,7 @@ Asociadas a **una métrica**; estados:
 | Estado | Significado |
 |---|---|
 | **OK** | Dentro del umbral |
-| **ALARM** | Umbral cruzado → acción: SNS, Auto Scaling, EventBridge, EC2 action (stop/terminate/reboot/recover), **Systems Manager** (OpsItem/automation) |
+| **ALARM** | Umbral cruzado → acción: [[SNS]], Auto Scaling, EventBridge, EC2 action (stop/terminate/reboot/recover), **Systems Manager** (OpsItem/automation) |
 | **INSUFFICIENT_DATA** | No hay datos suficientes (recién creada, o la métrica dejó de publicar) |
 
 ![[Pasted image 20260627154310.png]]

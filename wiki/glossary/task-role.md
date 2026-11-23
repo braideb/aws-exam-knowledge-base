@@ -19,7 +19,7 @@ Hay tres roles que se confunden seguido en ECS:
 
 | Rol | Lo usa | Para |
 |---|---|---|
-| **Task role** | Tu código | S3, DynamoDB, SQS… |
+| **Task role** | Tu código | S3, [[DynamoDB]], [[SQS]]… |
 | **Task execution role** | ECS agent / Fargate | Pull de [[ECR]], logs a CloudWatch Logs, secrets |
 | **Container instance role** | ECS agent (solo EC2 mode) | Registrar la instancia en el cluster |
 

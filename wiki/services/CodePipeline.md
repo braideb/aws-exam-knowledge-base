@@ -3,8 +3,8 @@ title: AWS CodePipeline
 category: service
 tags: [codepipeline, cicd, orquestacion, stages, actions, artifacts, eventbridge]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/15 AWS Developer Tools CICD/15.01 CI-CD using AWS Code.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.03 AWS CodePipeline.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.07 Extra para el DVA.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/15 AWS Developer Tools CICD/15.01 CI-CD using AWS Code.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.03 AWS CodePipeline.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.06 Demostración - CatPipeline.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.07 Extra para el DVA.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.20 Extra para el DVA.md"]
+updated: 2026-10-26
 ---
 
 # AWS CodePipeline
@@ -19,14 +19,14 @@ El **orquestador** de *continuous delivery*: controla el flujo del código desde
 
 - Cada commit → build/test → deploy, sin pasos manuales.
 - Un pipeline por branch (dev/prod), con aprobación humana antes de producción.
-- Desplegar a CloudFormation, ECS, Beanstalk, CodeDeploy, S3…
+- Desplegar a CloudFormation, ECS, [[ElasticBeanstalk|Beanstalk]], CodeDeploy, S3…
 
 ## Características clave
 
 ### Artifacts y eventos
 
 - Las actions **consumen** (*input artifacts*) y **generan** (*output artifacts*). Se guardan en un **bucket S3 del pipeline** (cifrado con KMS); el output de una action es el input de la siguiente.
-- Todo cambio de estado de pipeline, stage o action va al **event bus de [[EventBridge]]**: notificaciones, Lambdas. Las llamadas a la API, en [[CloudTrail]].
+- Todo cambio de estado de pipeline, stage o action va al **[[event-bus|event bus]] de [[EventBridge]]**: notificaciones, Lambdas. Las llamadas a la API, en [[CloudTrail]].
 
 ![[Pasted image 20261018014955.png]]
 
@@ -45,11 +45,11 @@ El **orquestador** de *continuous delivery*: controla el flujo del código desde
 
 ### Actions
 
-**Tipos:** Source, Build, Test, Deploy, **Approval** e **Invoke** (Lambda o Step Functions).
+**Tipos:** Source, Build, Test, Deploy, **Approval** e **Invoke** (Lambda o [[StepFunctions|Step Functions]]).
 
 - **Lambda invocada por el pipeline**: tiene que llamar a **`PutJobSuccessResult`** o **`PutJobFailureResult`**; si no, la action espera hasta el timeout.
 - **Manual approval**:
-  - Puede publicar en un topic **SNS**, con URL de revisión y comentarios.
+  - Puede publicar en un topic **[[SNS]]**, con URL de revisión y comentarios.
   - Quien aprueba necesita `codepipeline:PutApprovalResult`.
   - Vence a los **7 días**.
 
@@ -69,7 +69,7 @@ El **orquestador** de *continuous delivery*: controla el flujo del código desde
 
 - [[CodeCommit]] / GitHub (CodeConnections) / S3 / [[ECR]] — sources.
 - [[CodeBuild]] — build y test.
-- [[CodeDeploy]], [[ECS]], [[wiki/services/CloudFormation]], Elastic Beanstalk, S3 — deploy.
+- [[CodeDeploy]], [[ECS]], [[wiki/services/CloudFormation]], [[ElasticBeanstalk]], S3 — deploy. La action **AWS Elastic Beanstalk** crea la application version y despliega con la deployment policy del environment ([[beanstalk-deployment-policies]]).
 - [[Lambda]] / Step Functions — invoke actions.
 - [[EventBridge]] / SNS — eventos, notificaciones, aprobaciones.
 - [[KMS]] — cifrado de artifacts (CMK para cross-account).

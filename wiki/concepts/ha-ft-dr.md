@@ -63,7 +63,7 @@ Qué pasa si el edificio se inunda/incendia. Se mide con:
 ## Cómo aplica en AWS
 
 - HA: [[multi-az|multi-AZ]] ([[global-infrastructure]]), Auto Scaling + ELB, [[RDS]] Multi-AZ ([[failover]] 60–120 s), réplicas de [[Aurora]] (failover ~30 s).
-- FT: redundancia activa-activa en cada componente ([[S3]], DynamoDB). Ojo: Aurora con réplicas **no** es FT en sentido estricto, porque su failover corta ~30 s; es HA muy rápida.
+- FT: redundancia activa-activa en cada componente ([[S3]], [[DynamoDB]]). Ojo: Aurora con réplicas **no** es FT en sentido estricto, porque su failover corta ~30 s; es HA muy rápida.
 - DR: backups/replicación cross-region ([[S3]] CRR); un plan de DR **no probado no es un plan** (game days).
 
 ### Snapshots de EBS como mecanismo de DR

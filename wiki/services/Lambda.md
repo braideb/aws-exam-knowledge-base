@@ -3,8 +3,8 @@ title: AWS Lambda
 category: service
 tags: [lambda, serverless, faas, handler, layers, container-images, alb, monitoring, dva-development]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.04 Environment Variables.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.07 Lambda Layers.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.08 Lambda Container Images.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.09 Lambda y ALB Integration.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.01 Lambda Function Handler.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.04 Environment Variables.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.07 Lambda Layers.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.08 Lambda Container Images.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.09 Lambda y ALB Integration.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.03 Integrations.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.13 DynamoDB Streams y Triggers.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.02 Lambda — Fundamentos y límites.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.05 Lambda — Logging y observabilidad.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.06 Lambda — Invocación sincrónica y asincrónica.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.38 Extra para el DVA.md"]
+updated: 2026-11-16
 ---
 
 # AWS Lambda
@@ -17,17 +17,21 @@ updated: 2026-10-18
 > - [[execution-role-vs-resource-policy]]: quién puede qué.
 > - [[SAM]]: IaC serverless.
 
-> ⚠️ **Sin contraste con doc oficial:** sale del curso (módulo 14) y de sus agregados DVA. Los límites y features recientes (payload async de 1 MB, SnapStart para Python/.NET, advanced logging controls) vienen de las notas y conviene cruzarlos con doc oficial.
+> ⚠️ **Sin contraste con doc oficial:** sale del curso (módulos 14 y 19) y de sus agregados DVA. Los límites y features recientes (payload async de 1 MB, SnapStart para Python/.NET, advanced logging controls) vienen de las notas y conviene cruzarlos con doc oficial. La serie **Lambda in-depth** del módulo 19 (19.02–19.09) repite el núcleo del 14 desde la arquitectura: coincide en todos los números.
 
 ## ¿Qué es?
 
 **Function as a Service**: subís código y Lambda lo ejecuta ante un evento, sin servidores que administrar ([[serverless]]). Cada ejecución corre en un **execution environment** donde viven tu código y el **runtime** (ej. Python 3.12). Pagás por **cantidad de requests y GB-segundo** (memoria × duración, redondeada al ms). **arm64 (Graviton)** es más barato.
 
+Una **función** es el **deployment package más su configuración** (runtime, memoria, timeout, rol, variables). Las funciones son **[[stateless]]**: el diseño tiene que asumir siempre un entorno nuevo y limpio, aunque a veces se reutilice. Runtimes: Python, Node.js, Java, Go, C#, Ruby, y **custom runtimes** (por ejemplo, Rust) vía layers.
+
+> **Para el examen:** si el enunciado dice **"Docker"**, pensá en **ECS/EKS, no en Lambda**. Lambda acepta *container images*, pero eso es empaquetar con tu pipeline de containers una imagen hecha para Lambda (ver *Container images* abajo).
+
 ## Casos de uso
 
-- Backends de APIs (detrás de API Gateway, un **ALB** o una **Function URL**).
+- Backends de APIs (detrás de [[APIGateway|API Gateway]], un **ALB** o una **Function URL**).
 - Procesamiento event-driven: S3 events, SNS, EventBridge (incluidos schedules), CloudWatch Logs.
-- Consumir colas y streams (SQS, Kinesis, DynamoDB Streams) en lotes.
+- Consumir colas y streams (SQS, Kinesis, [[DynamoDB]] Streams) en lotes.
 - Glue de infraestructura: custom resources de CloudFormation, rotación de [[SecretsManager]], acciones de [[CodePipeline]].
 
 ## Características clave
@@ -65,7 +69,7 @@ updated: 2026-10-18
 | **Layers** | **5** por función |
 | **Payload síncrono** | **6 MB** (request y response) |
 | **Payload asíncrono** | **256 KB** (AWS anunció 1 MB en 2025; el clásico de examen es 256 KB) |
-| **Concurrencia por región** | **1.000** (soft limit) |
+| **Concurrencia por región** | **1.000** ([[soft-limit\|soft limit]]) |
 
 > **¿Más CPU? → subir la memoria.** No hay ajuste de CPU separado.
 
@@ -164,8 +168,9 @@ El **ALB invoca la función de forma síncrona**. Traduce el request HTTP a un *
 
 ### Otros puntos
 
-- **Bucles recursivos**: una función que escribe en el **mismo bucket** que la dispara se invoca sin fin. Usá otro bucket o prefijo. Lambda corta algunos bucles automáticamente (SQS, SNS, S3).
-- **Orquestar** varias funciones con pasos, esperas y reintentos → **Step Functions**, no Lambdas que se llaman entre sí.
+- **Bucles recursivos**: una función que escribe en el **mismo bucket** que la dispara se invoca sin fin. Usá otro bucket o prefijo. **Recursive loop detection** corta el bucle después de unas **16 invocaciones** del mismo evento: cubre SQS, SNS, Lambda, S3 (desde oct. 2024) y buses custom de EventBridge, pero **no DynamoDB**. Si el bucle es intencional, se habilita con `PutFunctionRecursionConfig`.
+- **Orquestar** varias funciones con pasos, esperas y reintentos → **[[StepFunctions|Step Functions]]**, no Lambdas que se llaman entre sí (cada una sigue limitada a 15 min y no comparte estado).
+- **Usos comunes** (la lista del curso): backends serverless (**S3 + API Gateway + Lambda**), procesamiento de archivos con S3 events (marca de agua), triggers de base de datos (DynamoDB Streams), **cron serverless** con EventBridge, y streaming en tiempo real con [[Kinesis]].
 
 ## Integración con otros servicios
 
@@ -177,6 +182,13 @@ El **ALB invoca la función de forma síncrona**. Traduce el request HTTP a un *
 - [[ECR]] — container images.
 - [[CodeDeploy]] / [[SAM]] — traffic shifting de aliases.
 - [[wiki/services/CloudFormation]] — custom resources.
+- [[APIGateway]] — el frente HTTP más común (AWS_PROXY, invocación síncrona); formato exacto de respuesta y 502 → [[api-gateway-integrations]]; aliases por stage → [[api-gateway-stages-and-deployments]].
+- [[DynamoDB]] — triggers por **DynamoDB Streams** ([[event-source-mapping]]) → [[dynamodb-streams]].
+- [[Athena]] — los connectors de Federated Query corren en Lambda.
+- [[SQS]] / [[Kinesis]] — consumo en lotes por **event source mapping** ([[lambda-invocation-models]]).
+- [[SNS]] — subscriber (asíncrono, resource policy) y destino/DLQ de invocaciones asíncronas.
+- [[StepFunctions]] — el Task más común de una state machine.
+- [[Cognito]] — los **Lambda triggers** del user pool (sincrónicos, 5 s de timeout).
 
 ## Gotchas y trampas del examen
 
@@ -193,6 +205,9 @@ El **ALB invoca la función de forma síncrona**. Traduce el request HTTP a un *
 | "Secretos para la función" | Secrets Manager / Parameter Store (+ la extension), no env vars en texto plano |
 | "Throttles subiendo pero Errors no" | Throttles **no cuentan como Errors**: mirar la métrica Throttles |
 | "IteratorAge creciendo" | La función no da abasto con el stream: más paralelismo (parallelization factor) o menos duración |
+| "El enunciado dice Docker" | **No es Lambda**: ECS/EKS (salvo que hable de *container images* para Lambda) |
+| "Proceso de más de 15 minutos o con muchos pasos" | **Step Functions** (no encadenar Lambdas) |
+| "Bucle infinito S3 → Lambda → mismo bucket" | Otro bucket o prefijo; la recursive loop detection lo corta a las ~16 vueltas |
 
 ## Demos del curso
 
@@ -202,8 +217,8 @@ El **ALB invoca la función de forma síncrona**. Traduce el request HTTP a un *
 - [Lambda layers](https://learn.cantrill.io/courses/1101194/lectures/28014613)
 - Aliases y versiones, y Lambda en VPC con EFS → ver [[lambda-versions-and-aliases]] y [[lambda-in-vpc]]
 
-> 📖 Lectura profunda: [[14.00 Lambda en profundidad — Índice|Módulo 14 completo (14.01–14.11)]]
+> 📖 Lectura profunda: [[14.00 Lambda en profundidad — Índice|Módulo 14 completo (14.01–14.11)]] · [[19.02 Lambda — Fundamentos y límites]] · [[19.05 Lambda — Logging y observabilidad]] · la serie Lambda in-depth completa en [[19.00 Application Services, Event-Driven y Serverless — Índice|el módulo 19 (19.02–19.09)]]
 
 ## Ver también
 
-[[lambda-invocation-models]] · [[lambda-concurrency]] · [[lambda-versions-and-aliases]] · [[lambda-in-vpc]] · [[execution-role-vs-resource-policy]] · [[SAM]] · [[serverless]] · [[dva-development]]
+[[lambda-invocation-models]] · [[lambda-concurrency]] · [[lambda-versions-and-aliases]] · [[lambda-in-vpc]] · [[execution-role-vs-resource-policy]] · [[SAM]] · [[APIGateway]] · [[dynamodb-streams]] · [[StepFunctions]] · [[event-driven-architecture]] · [[serverless]] · [[dva-development]]

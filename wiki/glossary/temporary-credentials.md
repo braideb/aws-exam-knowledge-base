@@ -3,8 +3,8 @@ title: Temporary Credentials
 category: glossary
 tags: [iam, sts, roles, credenciales, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Temporary security credentials in IAM - AWS Identity and Access Management.md", "raw/doc oficial/IAM roles - AWS Identity and Access Management.md", "raw/notas curso mejorado/02 Fundamentos y cuenta AWS/02.04 IAM Access Keys.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.02 AWS CodeCommit.md"]
-updated: 2026-10-18
+sources: ["raw/doc oficial/Temporary security credentials in IAM - AWS Identity and Access Management.md", "raw/doc oficial/IAM roles - AWS Identity and Access Management.md", "raw/notas curso mejorado/02 Fundamentos y cuenta AWS/02.04 IAM Access Keys.md", "raw/notas curso mejorado/15 AWS Developer Tools CICD/15.02 AWS CodeCommit.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.35 Cognito — Identity pools.md"]
+updated: 2026-11-16
 ---
 
 # Temporary Credentials (credenciales temporales)
@@ -27,6 +27,8 @@ El `SessionToken` es lo que las distingue de unas access keys de largo plazo. **
 - [[ec2-instance-metadata]] — se obtienen del IMDS en `iam/security-credentials/`
 - [[execution-role]] — el equivalente para [[Lambda]]
 - [[CodeCommit]] — git-remote-codecommit funciona con credenciales temporales (las Git credentials y SSH keys son solo para IAM users)
+- [[api-gateway-security]] — Cognito **Identity Pools** entregan credenciales temporales (→ IAM authorization)
+- [[Cognito]] — los identity pools cambian un token externo por credenciales de un IAM role
 - También en: [[RDS]] · [[Organizations]] · [[observability-costs]] · [[break-glass]] · [[federation]] · [[least-privilege]] · [[presigned-url]] · [[trust-policy]] · [[ECS]] · [[EKS]] · [[irsa]] · [[task-role]]
 
 ## Dato de examen

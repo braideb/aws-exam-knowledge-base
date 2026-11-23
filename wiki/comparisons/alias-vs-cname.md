@@ -18,7 +18,7 @@ updated: 2026-10-18
 | ¿A una IP? | ❌ (eso es un A record) | Se comporta como A/AAAA para el cliente |
 | Costo de queries | Se cobra | **Gratis** hacia recursos AWS |
 | [[ttl\|TTL]] | Configurable | **No** configurable (lo define R53 según el destino) |
-| Destinos típicos | Cualquier hostname | ELB, [[CloudFront]], [[S3]] website, API Gateway, Elastic Beanstalk, Global Accelerator, VPC interface endpoints, otro record de la zona |
+| Destinos típicos | Cualquier hostname | ELB, [[CloudFront]], [[S3]] website, [[APIGateway\|API Gateway]], [[ElasticBeanstalk\|Elastic Beanstalk]], Global Accelerator, VPC interface endpoints, otro record de la zona |
 | Qué ve el cliente | Un CNAME → resolución extra | Un A/AAAA con la IP (AWS la actualiza si cambia) |
 | Health checks / routing policies | ✅ Sí | ✅ Sí, y además **Evaluate Target Health** (hereda la salud del destino) |
 | Estándar | DNS estándar | Extensión de R53: **solo si R53 hospeda la zona** |

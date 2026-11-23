@@ -3,8 +3,8 @@ title: CloudFront Caching (TTL, invalidations y cache key)
 category: concept
 tags: [cloudfront, cache, ttl, invalidation, cache-key, cache-policy, performance]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/13 R53 y CloudFront/13.15 CloudFront Behaviours.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.16 TTL and Invalidations.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.18 Origin Types and Architecture.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.25 Extra para el DVA.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/13 R53 y CloudFront/13.15 CloudFront Behaviours.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.16 TTL and Invalidations.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.18 Origin Types and Architecture.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.25 Extra para el DVA.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.11 Caching.md"]
+updated: 2026-10-26
 ---
 
 # CloudFront Caching
@@ -113,4 +113,4 @@ Deploy de un front estático (CI/CD)
 
 ## Ver también
 
-[[CloudFront]] · [[ttl]] · [[cache-hit-ratio]] · [[edge-location]]
+[[CloudFront]] · [[ttl]] · [[cache-hit-ratio]] · [[edge-location]] · [[caching-strategies]] (caché en la aplicación) · [[APIGateway]] (caching por stage)

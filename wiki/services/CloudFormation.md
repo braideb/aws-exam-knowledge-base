@@ -3,8 +3,8 @@ title: CloudFormation
 category: service
 tags: [cloudformation, iac, templates, stacks, yaml, deployment]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.10 CloudFormation — Basics.md", "raw/notas curso mejorado/12 CloudFormation/12.01 Physical and Logical Resources.md", "raw/notas curso mejorado/12 CloudFormation/12.14 StackSets.md", "raw/notas curso mejorado/12 CloudFormation/12.15 DeletionPolicy.md", "raw/notas curso mejorado/12 CloudFormation/12.16 Stack Roles.md", "raw/notas curso mejorado/12 CloudFormation/12.17 Change Sets.md", "raw/notas curso mejorado/12 CloudFormation/12.18 Custom Resources.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/01 Fundamentos de AWS/01.10 CloudFormation — Basics.md", "raw/notas curso mejorado/12 CloudFormation/12.01 Physical and Logical Resources.md", "raw/notas curso mejorado/12 CloudFormation/12.14 StackSets.md", "raw/notas curso mejorado/12 CloudFormation/12.15 DeletionPolicy.md", "raw/notas curso mejorado/12 CloudFormation/12.16 Stack Roles.md", "raw/notas curso mejorado/12 CloudFormation/12.17 Change Sets.md", "raw/notas curso mejorado/12 CloudFormation/12.18 Custom Resources.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.16 Advanced customisation via .ebextensions.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.15 Lifecycle and RDS.md"]
+updated: 2026-10-26
 ---
 
 # CloudFormation
@@ -78,7 +78,7 @@ Atributo **por recurso** que decide qué pasa al eliminarlo:
 |---|---|
 | **Delete** (default) | Lo elimina con el recurso lógico |
 | **Retain** | No lo elimina; sobrevive a la stack |
-| **Snapshot** | Toma un snapshot antes de borrar — solo **EBS, ElastiCache, Neptune, RDS, Redshift** |
+| **Snapshot** | Toma un snapshot antes de borrar — solo **EBS, [[ElastiCache]], Neptune, RDS, Redshift** |
 
 > **Trampa:** la DeletionPolicy **solo aplica a eliminaciones, no a *replacements***. Un cambio que fuerza replacement descarta el recurso viejo y **pierde los datos** igual. *(Detalle: [[12.15 DeletionPolicy]].)*
 
@@ -92,7 +92,7 @@ Previsualizan qué le haría a los recursos una template nueva **antes** de ejec
 
 ### Custom Resources
 
-Lógica propia para lo que CFN no soporta de fábrica o vive fuera de AWS. Arquitectura de **webhook**: CFN manda el `event` (Create/Update/Delete) a una **Lambda** o **SNS topic**, y el código responde por la **ResponseURL** ([[presigned-url|URL prefirmada]]) con `SUCCESS`/`FAILED`. Caso clásico: vaciar un bucket [[S3]] antes de borrarlo (si no, falla con *"bucket not empty"*). *(Detalle: [[12.18 Custom Resources]].)*
+Lógica propia para lo que CFN no soporta de fábrica o vive fuera de AWS. Arquitectura de **webhook**: CFN manda el `event` (Create/Update/Delete) a una **Lambda** o **[[SNS]] topic**, y el código responde por la **ResponseURL** ([[presigned-url|URL prefirmada]]) con `SUCCESS`/`FAILED`. Caso clásico: vaciar un bucket [[S3]] antes de borrarlo (si no, falla con *"bucket not empty"*). *(Detalle: [[12.18 Custom Resources]].)*
 
 ## Integración con otros servicios
 
@@ -103,6 +103,7 @@ Lógica propia para lo que CFN no soporta de fábrica o vive fuera de AWS. Arqui
 - Pilar de [[dva-deployment|Deployment]] (24% del DVA-C02).
 - [[SAM]] — transform de CFN para serverless (`AWS::Serverless-2016-10-31`).
 - [[CodePipeline]] — destino de deploy: crear/actualizar stacks o change sets desde el pipeline ([[ci-cd]]).
+- [[ElasticBeanstalk]] — crea **un stack por environment**; se personaliza con `.ebextensions` (formato CFN, `Resources` y `Fn::GetAtt` sobre los recursos de EB) → [[elastic-beanstalk-customization]]. Desacoplar una RDS deja el stack en `DELETE_FAILED` y se borra reteniendo el recurso.
 
 ## Gotchas y trampas del examen
 

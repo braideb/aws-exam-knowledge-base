@@ -3,8 +3,8 @@ title: VPC Endpoints
 category: concept
 tags: [vpc, networking, endpoints, privatelink, s3, dynamodb]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.09 VPC Endpoints.md", "raw/doc oficial/Set up alternating users rotation for AWS Secrets Manager - AWS Secrets Manager.md"]
-updated: 2026-10-03
+sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.09 VPC Endpoints.md", "raw/doc oficial/Set up alternating users rotation for AWS Secrets Manager - AWS Secrets Manager.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.01 DynamoDB — Conceptos.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.02 Tipos de API - REST, HTTP y WebSocket.md"]
+updated: 2026-10-26
 ---
 
 # VPC Endpoints
@@ -15,7 +15,7 @@ updated: 2026-10-03
 
 Un **VPC endpoint** conecta tu [[VPC]] con servicios de AWS de forma **privada**: sin Internet Gateway, sin NAT, sin VPN ni Direct Connect. El tráfico nunca sale a la internet pública, se queda dentro de la red de AWS.
 
-El problema que resuelve: servicios como [[S3]], DynamoDB o SQS viven en la **AWS Public Zone**, no dentro de tu VPC. Sin endpoints, una instancia en una subnet privada solo llega a ellos saliendo por un NAT Gateway hacia internet — un rodeo que cuesta plata y expone tráfico que no hacía falta exponer.
+El problema que resuelve: servicios como [[S3]], [[DynamoDB]] o [[SQS]] viven en la **AWS Public Zone**, no dentro de tu VPC. Sin endpoints, una instancia en una subnet privada solo llega a ellos saliendo por un NAT Gateway hacia internet — un rodeo que cuesta plata y expone tráfico que no hacía falta exponer.
 
 ## Cómo aplica en AWS
 
@@ -23,7 +23,7 @@ Hay **dos tipos**, y la diferencia está desarrollada en [[gateway-vs-interface-
 
 ### Gateway Endpoints
 
-- Solo para **S3 y DynamoDB**.
+- Solo para **S3 y [[DynamoDB]]** (la respuesta típica a "acceder a DynamoDB desde una subnet privada sin internet").
 - Funcionan agregando una **ruta** en la route table de la subnet: el destino es una [[prefix-list|prefix list]] (`pl-xxxx`) que representa los rangos del servicio, y el target es el propio endpoint (`vpce-xxxx`). **No son un dispositivo dentro de la subnet.**
 - **Sin costo** adicional.
 - Se controlan con una [[endpoint-policy|endpoint policy]].
@@ -31,7 +31,7 @@ Hay **dos tipos**, y la diferencia está desarrollada en [[gateway-vs-interface-
 
 ### Interface Endpoints
 
-- Para **casi todos los demás servicios** (SQS, SNS, Kinesis, API Gateway, CloudWatch, Systems Manager…) y también para S3.
+- Para **casi todos los demás servicios** (SQS, [[SNS]], [[Kinesis]], [[APIGateway|API Gateway]], CloudWatch, Systems Manager…) y también para S3. El de API Gateway (`execute-api`) es el que exige una **private API** ([[APIGateway]]).
 - Basados en [[privatelink|AWS PrivateLink]]: colocan una [[eni|ENI]] con IP privada dentro de una subnet que elegís (una por AZ para alta disponibilidad).
 - Como son una ENI, se protegen con **security groups**.
 - Tienen **costo por hora y por GB** procesado.

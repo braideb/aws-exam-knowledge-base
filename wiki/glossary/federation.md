@@ -3,8 +3,8 @@ title: Federation (federación de identidades)
 category: glossary
 tags: [iam, sts, saml, oidc, cognito, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/doc oficial/Temporary security credentials in IAM - AWS Identity and Access Management.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.07 Cuándo usar IAM Roles - los cinco escenarios.md", "raw/doc oficial/IAM roles - AWS Identity and Access Management.md"]
-updated: 2026-10-05
+sources: ["raw/doc oficial/Temporary security credentials in IAM - AWS Identity and Access Management.md", "raw/notas curso mejorado/03 IAM ACCOUNTS y AWS Organization/03.07 Cuándo usar IAM Roles - los cinco escenarios.md", "raw/doc oficial/IAM roles - AWS Identity and Access Management.md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.36 Cognito — Arquitecturas (user pools, identity pools y ambos).md", "raw/notas curso mejorado/19 Application Services, Event-Driven y Serverless/19.37 Demostración - Web Identity Federation.md"]
+updated: 2026-11-16
 ---
 
 # Federation — federación de identidades
@@ -28,6 +28,8 @@ Para apps móviles/web la recomendación oficial es **Cognito** (mismos IdPs + a
 
 - [[IAM]] — escenarios 3 y 4 de uso de roles; datos de STS
 - [[dva-security]] — dominio de seguridad del DVA-C02
+- [[Cognito]] — **web identity federation**: identity pools que cambian un token de Google o de un user pool por credenciales de AWS
+- [[cognito-user-pools-vs-identity-pools]]
 - También en: [[principal]] · [[temporary-credentials]] · [[irsa]]
 
 ## Dato de examen

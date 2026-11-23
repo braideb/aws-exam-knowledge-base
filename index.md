@@ -2,9 +2,9 @@
 
 > El LLM mantiene este archivo actualizado en cada ingest. Leer primero al responder queries.
 
-**Total de páginas:** 224 (86 de conocimiento + 135 términos de glosario + 3 de examen)
-**Fuentes ingestadas:** notas del curso **completas (205/205 secciones, módulos 01–15)** + 135 clippings de doc oficial (1 descartado, ver abajo)
-**Última actualización:** 2026-10-18
+**Total de páginas:** 273 (114 de conocimiento + 156 términos de glosario + 3 de examen)
+**Fuentes ingestadas:** notas del curso **completas (301/301 secciones, módulos 01–19)** + 135 clippings de doc oficial (1 descartado, ver abajo)
+**Última actualización:** 2026-11-16
 
 ---
 
@@ -42,7 +42,17 @@
 | [[CodeBuild]] | AWS CodeBuild | Build as a service, `buildspec.yml` (fases, env, artifacts, reports, cache), VPC, local agent, privileged mode |
 | [[CodeDeploy]] | AWS CodeDeploy | Application/deployment group/config/revision, EC2/on-prem/Lambda/ECS, appspec, hooks, agent, rollback |
 | [[CodePipeline]] | AWS CodePipeline | Orquestador: stages/actions, artifacts en S3, EventBridge, V1 vs V2, manual approval, cross-account |
-| [[EventBridge]] | EventBridge | Hub de eventos, integración S3 (inicial) |
+| [[EventBridge]] | EventBridge | Event router: buses (default, custom, partner), reglas de patrón y schedule, `PutEvents`, sintaxis de patterns, input transformer, permisos de targets, reintentos y DLQ, archive/replay, schema registry, API destinations, Scheduler, Pipes, integración con S3 |
+| [[APIGateway]] | Amazon API Gateway | Hub de APIs: resources/methods/stages, endpoint types, throttling, caching, CORS, monitoreo (`Latency` vs `IntegrationLatency`), custom domains, OpenAPI, códigos de error; delega tipos de API, integraciones, stages y seguridad |
+| [[ElasticBeanstalk]] | AWS Elastic Beanstalk | Hub PaaS: application/version/environment/tier, worker tier, plataformas (y las retiradas), blue/green con CNAME swap, RDS fuera del environment, roles, secretos, cloning, EB CLI, Docker; delega deployment policies y personalización |
+| [[DynamoDB]] | Amazon DynamoDB | Hub NoSQL: tablas/items/claves, 400 KB, acceso y cifrado, backups y PITR, global tables, TTL; delega capacidad, operaciones, índices, streams y DAX |
+| [[ElastiCache]] | Amazon ElastiCache | Caché en memoria (Redis/Valkey, Memcached): read-heavy, sesiones off-host, requiere cambios de código, Serverless; delega estrategias y motores |
+| [[SQS]] | Simple Queue Service | Hub de colas: visibility timeout, APIs (`ReceiptHandle`), short vs long polling y costo por request, retención, cifrado, queue policy, delay queues, DLQ y redrive, Extended Client Library, métricas; delega Standard vs FIFO |
+| [[SNS]] | Simple Notification Service | Pub/sub: topics, publishers y subscribers, filter policies, fanout SNS → SQS (queue policy, KMS, raw delivery), FIFO topics, reintentos y DLQ por suscripción, tamaño de mensaje |
+| [[StepFunctions]] | AWS Step Functions | State machines: por qué existen (límites de Lambda), Standard vs Express, estados, ASL, Retry/Catch y errores `States.*`, JSONPath, patrones de integración (`.sync`, `.waitForTaskToken`), Distributed Map, la demo Pet-Cuddle-O-Tron |
+| [[Kinesis]] | Amazon Kinesis | Hub de streaming: Data Streams (shards, partition key, `ProvisionedThroughputExceededException`, resharding, KPL/KCL, enhanced fan-out, Lambda como consumidor), Firehose y Data Analytics en resumen; delega las comparaciones |
+| [[Cognito]] | Amazon Cognito | User pools (tokens, app clients, Lambda triggers, planes) e identity pools (roles, trust policy, carpeta por usuario en S3), las tres arquitecturas, la demo de web identity federation |
+| [[Athena]] | Amazon Athena | SQL serverless sobre S3, schema-on-read, Glue Data Catalog, costo por TB escaneado (Parquet/particiones), logs de AWS, Federated Query |
 
 ---
 
@@ -79,6 +89,15 @@
 | [[lambda-concurrency]] | Cold starts, throttling (429), reserved vs provisioned, SnapStart, métricas |
 | [[lambda-versions-and-aliases]] | `$LATEST`, versiones inmutables, qualified vs unqualified ARN, aliases, weighted routing, traffic shifting con CodeDeploy |
 | [[ci-cd]] | Branches y pipelines, etapas code/build/test/deploy, herramientas Code*, destinos de deploy, la demo CatPipeline |
+| [[api-gateway-integrations]] | Method vs integration (4 fases), MOCK/HTTP/HTTP_PROXY/AWS/AWS_PROXY, Lambda proxy y el 502, mapping templates (VTL, SOAP), integraciones directas, VPC Link, timeout de 29 s |
+| [[api-gateway-stages-and-deployments]] | Deployments inmutables, stages, rollback, stage variables + aliases de Lambda (`add-permission` por alias), canary del stage |
+| [[api-gateway-security]] | IAM, resource policies, Lambda authorizers (TOKEN/REQUEST, caché), Cognito/JWT, API keys y usage plans (no son seguridad), mTLS |
+| [[elastic-beanstalk-customization]] | `.ebextensions` (option_settings, Resources, commands vs container_commands), `.platform` hooks, Procfile, precedencia de opciones, HTTPS |
+| [[dynamodb-capacity-and-partitions]] | RCU/WCU y su cálculo, on-demand vs provisioned, burst, particiones, hot partitions, write sharding, adaptive capacity |
+| [[dynamodb-operations]] | Query vs scan, paginación, modelo de consistencia (líder, strong vs eventual), PutItem/UpdateItem, condicionales, optimistic locking, batch, transacciones |
+| [[dynamodb-streams]] | View types, triggers con Lambda (event source mapping), errores por shard, Kinesis Data Streams for DynamoDB, la demo `cat-adoption` |
+| [[caching-strategies]] | Lazy loading vs write-through vs TTL, eviction, sesiones off-host, dónde se cachea en AWS |
+| [[event-driven-architecture]] | Monolito → tiers → colas → microservicios → event-driven (Catube), qué servicio para qué, fanout, coreografía vs orquestación |
 
 ---
 
@@ -96,28 +115,34 @@ Un archivo por **término**: definición corta y atómica de la jerga que aparec
 [[control-plane]] · [[data-plane]]
 
 **Identidad y acceso**
-[[principal]] · [[active-directory]] · [[trust-policy]] · [[permissions-boundary]] · [[least-privilege]] · [[federation]] · [[temporary-credentials]] · [[confused-deputy]] · [[instance-profile]] · [[execution-role]] · [[abac]] · [[service-linked-role]] · [[break-glass]] · [[cross-account]] · [[external-id]] · [[sigv4]]
+[[principal]] · [[active-directory]] · [[trust-policy]] · [[permissions-boundary]] · [[least-privilege]] · [[federation]] · [[temporary-credentials]] · [[confused-deputy]] · [[instance-profile]] · [[execution-role]] · [[abac]] · [[service-linked-role]] · [[break-glass]] · [[cross-account]] · [[external-id]] · [[sigv4]] · [[jwt]]
 
 **Cifrado y certificados**
 [[envelope-encryption]] · [[data-encryption-key]] · [[encryption-context]] · [[role-separation]] · [[encryption-at-rest]] · [[transparent-data-encryption]] · [[certificate-authority]] · [[sni]]
 
 **Almacenamiento y datos**
-[[object-storage]] · [[durability]] · [[availability]] · [[eventual-consistency]] · [[delete-marker]] · [[multipart-upload]] · [[prefix]] · [[worm]] · [[etag]] · [[presigned-url]] · [[ephemeral-storage]] · [[lazy-restore]] · [[lazy-loading]] · [[nfs]] · [[smb]] · [[posix]]
+[[object-storage]] · [[durability]] · [[availability]] · [[eventual-consistency]] · [[strong-consistency]] · [[delete-marker]] · [[multipart-upload]] · [[prefix]] · [[worm]] · [[etag]] · [[presigned-url]] · [[ephemeral-storage]] · [[lazy-restore]] · [[lazy-loading]] · [[nfs]] · [[smb]] · [[posix]]
 
 **Cómputo y virtualización**
 [[nitro]] · [[enhanced-networking]] · [[ebs-optimized]] · [[host-affinity]] · [[golden-ami]] · [[cloud-init]] · [[hpc]]
 
 **Serverless**
-[[cold-start]] · [[hyperplane-eni]] · [[dead-letter-queue]]
+[[cold-start]] · [[hyperplane-eni]] · [[dead-letter-queue]] · [[event-source-mapping]]
+
+**Mensajería, eventos y streaming**
+[[visibility-timeout]] · [[long-polling]] · [[pub-sub]] · [[fanout]] · [[event-bus]] · [[at-least-once-delivery]] · [[poison-pill]] · [[shard]]
 
 **Containers**
 [[task-role]] · [[sidecar]] · [[dynamic-port-mapping]] · [[capacity-provider]] · [[irsa]]
 
 **Bases de datos**
-[[db-subnet-group]] · [[synchronous-replication]] · [[asynchronous-replication]] · [[replication-lag]] · [[point-in-time-recovery]] · [[connection-pooling]] · [[copy-on-write]] · [[high-watermark]] · [[acu]]
+[[db-subnet-group]] · [[synchronous-replication]] · [[asynchronous-replication]] · [[replication-lag]] · [[point-in-time-recovery]] · [[connection-pooling]] · [[copy-on-write]] · [[high-watermark]] · [[acu]] · [[nosql]] · [[hot-partition]] · [[sparse-index]] · [[optimistic-locking]] · [[schema-on-read]]
+
+**Caching**
+[[write-through]] · [[sticky-sessions]]
 
 **Arquitectura**
-[[idempotency]] · [[stateless]] · [[vendor-lock-in]] · [[topology-aware]]
+[[idempotency]] · [[stateless]] · [[loose-coupling]] · [[vendor-lock-in]] · [[topology-aware]]
 
 **Deployment, CI/CD y scaling**
 [[rolling-deployment]] · [[blue-green-deployment]] · [[canary-deployment]] · [[artifact]] · [[target-tracking-scaling]]
@@ -135,13 +160,17 @@ Un archivo por **término**: definición corta y atómica de la jerga que aparec
 [[dimension]] · [[high-cardinality]] · [[metric-filter]] · [[custom-metric]] · [[high-resolution-metric]] · [[percentile]] · [[subscription-filter]] · [[near-real-time]] · [[distributed-tracing]]
 
 **Límites y performance**
-[[throttling]] · [[iops]] · [[throughput]] · [[burst-credit]] · [[cache-hit-ratio]]
+[[throttling]] · [[iops]] · [[throughput]] · [[burst-credit]] · [[cache-hit-ratio]] · [[soft-limit]] · [[exponential-backoff]]
 
 ### Backlog de términos pendientes
 
 Identificados en las páginas actuales, todavía sin entrada — se van agregando en los próximos ingests:
 
-`strong-consistency` · `soft-limit` · `registrant` · `fqdn` · `role-chaining` · `zone-of-trust` · `session-policy` · `write-forwarding` · `session-pinning` · `origin-shield` · `event-source-mapping`
+`registrant` · `fqdn` · `role-chaining` · `zone-of-trust` · `session-policy` · `write-forwarding` · `session-pinning` · `origin-shield` · `write-sharding` · `item-collection` · `cname-swap` · `task-token` · `enhanced-fan-out`
+
+> Ingest del 2026-11-16 (módulo 19): **10 términos nuevos** (`visibility-timeout`, `long-polling`, `pub-sub`, `fanout`, `event-bus`, `at-least-once-delivery`, `poison-pill`, `shard`, `loose-coupling` y `jwt`). Se suman al backlog `task-token` (hoy en [[StepFunctions]]) y `enhanced-fan-out` (en [[Kinesis]]). Ninguno del backlog anterior se cerró.
+
+> Cerrados en el ingest del 2026-10-26: `strong-consistency`, `soft-limit` y `event-source-mapping`, con entrada propia. Se suman al backlog `write-sharding` e `item-collection` (hoy explicados en [[dynamodb-capacity-and-partitions]] y [[lsi-vs-gsi]]) y `cname-swap` (en [[ElasticBeanstalk]]).
 
 > Cerrados en el ingest del 2026-10-18: `registrar`, `registry` y `hyperplane-eni`, con entrada propia. `registrant` sigue en el backlog: se explica dentro de [[Route53]]. Se suman `origin-shield` y `event-source-mapping`, que hoy se explican dentro de [[CloudFront]] y [[lambda-invocation-models]].
 
@@ -159,10 +188,10 @@ Identificados en las páginas actuales, todavía sin entrada — se van agregand
 
 | Página | Dominio | Examen | Peso | Cobertura actual |
 |--------|---------|--------|------|------------------|
-| [[dva-development]] | Development with AWS Services | DVA-C02 | 32% | ⚠️ Parcial — **Lambda ahora completa** ([[Lambda]] + invocación, concurrencia, versiones, red, permisos); containers con [[ECS]]; relacionales con [[RDS]] y [[Aurora]]; faltan API GW, DynamoDB, SQS/SNS, Step Functions |
-| [[dva-security]] | Security | DVA-C02 | 26% | ✅ Fuerte — suma [[ACM]], OAC, signed URLs/cookies y execution role vs resource policy de Lambda; falta Cognito |
-| [[dva-deployment]] | Deployment | DVA-C02 | 24% | ✅ Fuerte — **CI/CD completo** ([[ci-cd]], CodeCommit/Build/Deploy/Pipeline, buildspec vs appspec), aliases y traffic shifting de Lambda, [[SAM]], CloudFormation en profundidad; faltan Beanstalk, CDK, AppConfig, stages de API GW |
-| [[dva-troubleshooting]] | Troubleshooting and Optimization | DVA-C02 | 18% | ✅ Fuerte — suma errores y métricas de Lambda (throttles, cold starts, IteratorAge, EMF), caching de CloudFront y deploys fallidos de Code*; faltan Logs Insights y API Gateway |
+| [[dva-development]] | Development with AWS Services | DVA-C02 | 32% | ✅ Fuerte — Lambda, [[APIGateway]], [[DynamoDB]], caching, relacionales, containers y, con el módulo 19, **mensajería y eventos** ([[SQS]], [[SNS]], [[EventBridge]]), **[[StepFunctions]]** y **[[Kinesis]]**; falta OpenSearch |
+| [[dva-security]] | Security | DVA-C02 | 26% | ✅ Fuerte — autorización de APIs ([[api-gateway-security]]), `dynamodb:LeadingKeys`, roles de Beanstalk y, con el módulo 19, **[[Cognito]]** (user pools vs identity pools) |
+| [[dva-deployment]] | Deployment | DVA-C02 | 24% | ✅ Fuerte — CI/CD completo, **[[ElasticBeanstalk]]** y sus [[beanstalk-deployment-policies\|deployment policies]], **stages de API Gateway**, aliases de Lambda, SAM, CloudFormation; faltan CDK, AppConfig y Amplify |
+| [[dva-troubleshooting]] | Troubleshooting and Optimization | DVA-C02 | 18% | ✅ Fuerte — códigos de API Gateway (502/504/429), throttling de DynamoDB, Beanstalk, Athena y, con el módulo 19, mensajería y streams que fallan (visibility timeout, `IteratorAge`, hot shards); faltan Logs Insights |
 
 ### DOP-C02 — AWS Certified DevOps Engineer – Professional
 
@@ -203,6 +232,15 @@ Identificados en las páginas actuales, todavía sin entrada — se van agregand
 | [[cloudfront-functions-vs-lambda-edge]] | Triggers, runtime, límites, red/body, costo y casos; despliegue de Lambda@Edge |
 | [[execution-role-vs-resource-policy]] | Qué puede hacer la función vs quién la invoca; servicios, event source mappings, misma cuenta vs cross-account |
 | [[buildspec-vs-appspec]] | CodeBuild vs CodeDeploy: nombre, ubicación, estructura, fases vs hooks, secciones por plataforma |
+| [[rest-vs-http-vs-websocket-api]] | Los tres tipos de API Gateway: features, autorización, costo, cuándo cada uno; WebSocket en un vistazo |
+| [[beanstalk-deployment-policies]] | All at once / Rolling / Rolling + batch / Immutable / Traffic splitting / Blue/green: downtime, capacidad, costo, rollback; configuration updates y managed updates |
+| [[lsi-vs-gsi]] | Claves, cuándo se crean, cantidad, capacidad, consistencia, límite de 10 GB; backfilling y GSI que throttlea la tabla |
+| [[dax-vs-elasticache]] | Caché integrada de DynamoDB (item/query cache, write-through, solo eventual) vs caché genérica que se programa |
+| [[redis-vs-memcached]] | Estructuras, Multi-AZ, backups, multi-threading, transacciones; escenarios (rankings, HA) |
+| [[sqs-standard-vs-fifo]] | Entrega, orden, throughput, `.fifo`, `MessageGroupId`, deduplicación de 5 min, message timers, DLQ, Lambda |
+| [[sqs-vs-kinesis]] | Cola vs stream (la lente: ¿ingesta o desacople?), y la tabla SQS / SNS / EventBridge / Kinesis |
+| [[kinesis-data-streams-vs-firehose]] | Data Streams vs Firehose vs Data Analytics: latencia, persistencia, destinos, capacidad, costo |
+| [[cognito-user-pools-vs-identity-pools]] | JWT vs credenciales de AWS, fuentes de identidad, integración con API Gateway, las tres arquitecturas |
 
 ---
 
@@ -239,8 +277,12 @@ Estructura: un archivo por sección (`NN.MM Título.md`) con navegación, + índ
 - `13 R53 y CloudFront/` (25 secciones, segmentadas e **ingestadas 2026-10-18**) — hosted zones públicas/privadas, CNAME vs alias, health checks, las routing policies, interoperabilidad, arquitectura de CloudFront, behaviours, TTL e invalidations, SSL/TLS y SNI, origins, ACM, OAI/OAC, signed URLs/cookies, geo restriction, field-level encryption, Lambda@Edge, extra DVA
 - `14 Lambda en profundidad/` (11 secciones, segmentadas e **ingestadas 2026-10-18**) — handler y ciclo de vida (modelos de invocación, concurrencia), versions, aliases, env vars, monitoring/logging/tracing, demo de Lambda en VPC con EFS, layers, container images, ALB, resource policies, extra DVA (SAM)
 - `15 AWS Developer Tools CICD/` (7 secciones, segmentadas e **ingestadas 2026-10-18**) — CI/CD con AWS Code, CodeCommit, CodePipeline, CodeBuild, CodeDeploy, demo CatPipeline (stages 0–5), extra DVA
+- `16 APIs y API Gateway/` (17 secciones, segmentadas e **ingestadas 2026-10-26**) — methods/resources, tipos de API, integrations y sus tipos, mapping templates, stages y stage variables, OpenAPI, seguridad, throttling, caching, CORS, monitoreo, custom domains, códigos de error, demo Mock/Lambda/SNS, extra DVA
+- `17 Elastic Beanstalk/` (20 secciones, segmentadas e **ingestadas 2026-10-26**) — arquitectura, plataformas, conceptos y worker tier, blue/green, roles y secretos, presets y EB CLI, las 6 deployment policies, configuration updates, RDS, `.ebextensions`, HTTPS, cloning, Docker, extra DVA
+- `18 NoSQL Databases y DynamoDB/` (21 secciones, segmentadas e **ingestadas 2026-10-26**) — DynamoDB (conceptos, tablas, particiones, backups, capacidad, query/scan, consistencia, RCU/WCU, escrituras, LSI, GSI, streams + demo, DAX, global tables, TTL), ElastiCache (×2), Athena, extra DVA
+- `19 Application Services, Event-Driven y Serverless/` (38 secciones, segmentadas e **ingestadas 2026-11-16**) — event-driven architecture, Lambda in-depth (8 secciones), EventBridge, SNS (×2), SQS (×7), Step Functions (×4), API Gateway 101 (×5), demo Pet-Cuddle-O-Tron, Kinesis Data Streams, SQS vs Kinesis, Firehose, Data Analytics, Cognito (×3), demo de web identity federation, extra DVA
 
-> ✅ **Las 205 secciones están ingestadas.** Los módulos **13, 14 y 15** (R53 y CloudFront, Lambda, CI/CD) se ingestaron el **2026-10-18**; el **12** (CloudFormation), el **2026-10-10**; el **11**, el **2026-10-05**; el **10**, el **2026-10-03**; el **09**, el **2026-09-30**; el **08**, el **2026-09-28**; el **07**, el **2026-09-24**. El ingest del **2026-09-22** saldó las dos deudas que quedaban: VPC 05.09–05.13 y el módulo 06 completo. Antes: el módulo **05 (05.01–05.08)** se ingestó el 2026-09-19; los módulos **02, 03 y 04** fueron expandidos por el humano el 2026-07-23/24 e ingestados el 2026-07-25; el módulo 01 se ingestó el 2026-07-23. El próximo material tiene que venir de módulos nuevos del curso (16+) o de clippings nuevos. `raw/definiciones/` existe pero está **vacía**.
+> ✅ **Las 301 secciones están ingestadas.** El módulo **19** (Application Services, Event-Driven y Serverless) se ingestó el **2026-11-16**; los módulos **16, 17 y 18** (API Gateway, Elastic Beanstalk, NoSQL y DynamoDB) se ingestaron el **2026-10-26**; los **13, 14 y 15** (R53 y CloudFront, Lambda, CI/CD) se ingestaron el **2026-10-18**; el **12** (CloudFormation), el **2026-10-10**; el **11**, el **2026-10-05**; el **10**, el **2026-10-03**; el **09**, el **2026-09-30**; el **08**, el **2026-09-28**; el **07**, el **2026-09-24**. El ingest del **2026-09-22** saldó las dos deudas que quedaban: VPC 05.09–05.13 y el módulo 06 completo. Antes: el módulo **05 (05.01–05.08)** se ingestó el 2026-09-19; los módulos **02, 03 y 04** fueron expandidos por el humano el 2026-07-23/24 e ingestados el 2026-07-25; el módulo 01 se ingestó el 2026-07-23. El próximo material tiene que venir de módulos nuevos del curso (20+; `raw/notas curso/Scaling, Load Balancing & High Availability.md` todavía es transcripción cruda sin segmentar) o de clippings nuevos. `raw/definiciones/` existe pero está **vacía**.
 
 Cada página wiki cita en `sources` los **segmentos específicos** que la alimentan.
 
@@ -266,5 +308,9 @@ Complementan las notas con límites numéricos, permisos exactos y features no c
 > ⚠️ **Tampoco hay clippings de CloudFormation.** [[wiki/services/CloudFormation]] y sus conceptos ([[cloudformation-template]], [[cloudformation-intrinsic-functions]], [[cfn-init-and-signals]], [[nested-stacks-vs-cross-stack-references]]) salen **solo del curso** (módulo 12). El dato "**500 recursos por stack**" conviene cruzarlo contra doc oficial cuando entren clippings de CloudFormation.
 
 > ⚠️ **Tampoco hay clippings de Lambda, SAM, ACM ni de las Developer Tools (CodeCommit/Build/Deploy/Pipeline).** Las páginas de los módulos 13–15 salen del curso y de los **agregados DVA** de las notas, que el humano integró como texto normal. Hay datos recientes que conviene cruzar con doc oficial: certificados exportables de ACM (2025), estado de CodeCommit (2024/2025), payload asíncrono de 1 MB (2025) y SnapStart para Python/.NET (2024). De CloudFront y Route 53 sí hay clippings (OAC, alias, record types), ya citados.
+
+> ⚠️ **Tampoco hay clippings de SQS, SNS, Step Functions, Kinesis, Cognito ni de EventBridge** (fuera de su integración con S3). Las 10 páginas nuevas del módulo 19 salen del curso y de los agregados DVA. Datos recientes que conviene cruzar: mensajes de 1 MiB en SQS (2025) y SNS (2026), evento de 1 MB en EventBridge (2026), registros de 10 MiB en Kinesis (2025), discontinuación de Kinesis Data Analytics for SQL (2025–2026), JSONata en Step Functions (2024), managed login y planes de Cognito (2024).
+
+> ⚠️ **Tampoco hay clippings de API Gateway, Elastic Beanstalk, DynamoDB, ElastiCache ni Athena.** Las 18 páginas de los módulos 16–18 salen del curso y de los agregados DVA. Datos recientes que conviene cruzar: VPC Link V2 y aumento del timeout de 29 s en API Gateway, plataformas retiradas y Cluster Mode de Beanstalk, precio de on-demand y PITR configurable en DynamoDB, multi-Region strong consistency, Valkey y el precio de Athena.
 
 Los task statements oficiales citados en las 4 páginas de `wiki/domains/` vienen del [AWS Certified Developer - Associate (DVA-C02) — Exam Guide oficial](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html).

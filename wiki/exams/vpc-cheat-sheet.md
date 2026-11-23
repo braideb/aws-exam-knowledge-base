@@ -64,7 +64,7 @@ Repaso rápido de lo que más se pregunta de redes. Cada punto linkea a la pági
 2. Olvidar que la **NACL es stateless**: siempre hay que pensar la regla de vuelta con [[ephemeral-port|ephemeral ports]].
 3. Creer que el **peering es transitivo**: no lo es. Y tampoco presta la salida a internet del otro lado.
 4. Poner una **Lambda en una subnet pública** esperando que tenga internet: su ENI nunca recibe IP pública.
-5. Ofrecer un **interface endpoint para DynamoDB**: DynamoDB solo soporta **gateway**.
+5. Ofrecer un **interface endpoint para [[DynamoDB]]**: DynamoDB solo soporta **gateway**.
 6. Crear el peering, aceptarlo y olvidarse de las **rutas en las dos route tables**.
 
 ## Ver también

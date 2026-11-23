@@ -3,8 +3,8 @@ title: AWS SAM (Serverless Application Model)
 category: service
 tags: [sam, serverless, iac, cloudformation, lambda, deployment]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.08 Lambda Container Images.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/14 Lambda en profundidad/14.11 Extra para el DVA.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.08 Lambda Container Images.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.03 Lambda Aliases.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.06 Stages and Deployments.md"]
+updated: 2026-10-26
 ---
 
 # AWS SAM (Serverless Application Model)
@@ -17,7 +17,7 @@ Una **extensión de [[wiki/services/CloudFormation|CloudFormation]]** para aplic
 
 ## Casos de uso
 
-- Definir Lambda + API Gateway + DynamoDB en pocas líneas.
+- Definir Lambda + [[APIGateway|API Gateway]] + [[DynamoDB]] en pocas líneas.
 - **Probar localmente** con Docker antes de desplegar.
 - Despliegues **graduales** de Lambda (canary/linear) sin escribir la integración con CodeDeploy a mano.
 
@@ -71,6 +71,8 @@ Resources:
 - [[Lambda]] — el recurso central; `sam local invoke` sirve también para container images.
 - [[CodeDeploy]] — traffic shifting de aliases.
 - [[CodePipeline]] / [[CodeBuild]] — `sam build` / `sam deploy` dentro del pipeline.
+- [[APIGateway]] — `AWS::Serverless::Api` / `HttpApi` y `sam local start-api`; el traffic shifting de SAM es de la **función**, distinto del canary de un stage ([[api-gateway-stages-and-deployments]]).
+- [[DynamoDB]] — `AWS::Serverless::SimpleTable` y eventos de tipo `DynamoDB` (stream → función).
 
 ## Gotchas y trampas del examen
 

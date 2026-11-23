@@ -3,8 +3,8 @@ title: AWS Certificate Manager (ACM)
 category: service
 tags: [acm, certificados, tls, ssl, https, cloudfront, elb]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/13 R53 y CloudFront/13.17 CloudFront and SSL-TLS.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.19 AWS Certificate Manager (ACM).md", "raw/notas curso mejorado/13 R53 y CloudFront/13.25 Extra para el DVA.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/13 R53 y CloudFront/13.17 CloudFront and SSL-TLS.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.19 AWS Certificate Manager (ACM).md", "raw/notas curso mejorado/13 R53 y CloudFront/13.25 Extra para el DVA.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.14 Custom domain names.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.17 HTTPS.md"]
+updated: 2026-10-26
 ---
 
 # AWS Certificate Manager (ACM)
@@ -17,7 +17,7 @@ El servicio que **genera, importa, guarda cifrados y despliega certificados SSL/
 
 ## Casos de uso
 
-- HTTPS con dominio propio en [[CloudFront]], **ELB** (ALB/NLB) y **API Gateway** (custom domain names).
+- HTTPS con dominio propio en [[CloudFront]], **ELB** (ALB/NLB) y **[[APIGateway|API Gateway]]** (custom domain names).
 - Evitar certificados vencidos: los que genera ACM se **renuevan solos**.
 
 ## Características clave
@@ -56,7 +56,8 @@ HTTP no cifra ni autentica al servidor. **TLS** cifra en tránsito y **prueba la
 
 - [[CloudFront]] — alternate domain names (certificado en `us-east-1`), viewer protocol.
 - [[Route53]] — CNAME de DNS validation con un clic.
-- **ELB / API Gateway** — certificados regionales.
+- **ELB / [[APIGateway]]** — certificados regionales. Custom domain de una API **edge-optimized** → certificado en **us-east-1** (igual que CloudFront); regional → en la región de la API.
+- [[ElasticBeanstalk]] — HTTPS terminado en el load balancer del environment ([[elastic-beanstalk-customization]]).
 - [[CloudWatch]] / [[EventBridge]] — vencimiento de certificados importados.
 
 ## Gotchas y trampas del examen

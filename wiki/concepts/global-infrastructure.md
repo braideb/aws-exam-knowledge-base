@@ -68,7 +68,7 @@ Puntos de presencia pequeños (**400+ PoPs**, muchos más que regiones) cerca de
 | Nivel | Significa | Ejemplos |
 |---|---|---|
 | **[[globally-resilient\|Globally Resilient]]** | La caída de una region no lo afecta; datos replicados entre regiones | [[IAM]], [[Route53]], CloudFront |
-| **[[region-resilient\|Region Resilient]]** | Replica entre AZs; cae la region → cae el servicio | [[S3]], DynamoDB, [[VPC]], ELB, [[RDS]] [[multi-az\|Multi-AZ]] |
+| **[[region-resilient\|Region Resilient]]** | Replica entre AZs; cae la region → cae el servicio | [[S3]], [[DynamoDB]], [[VPC]], ELB, [[RDS]] [[multi-az\|Multi-AZ]] |
 | **[[az-resilient\|AZ Resilient]]** | Vive en una sola AZ | instancia [[EC2]], volumen EBS, subnet, RDS single-AZ, NAT Gateway zonal (el modo regional, de nov-2025, no — ver [[nat-gateway-vs-nat-instance]]) |
 
 > **Almacenamiento y AZs:** un volumen [[EBS]] es [[az-resilient|AZ-resilient]] y **no cruza de AZ**; el **instance store** es todavía más acotado, porque vive en el host físico ([[ephemeral-storage|efímero]]). Lo que sube un escalón de resiliencia son los **snapshots**, que se guardan en [[S3]] y por lo tanto son de región.

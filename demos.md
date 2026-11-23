@@ -2,8 +2,8 @@
 
 > Índice de todas las **demos prácticas** del curso (learn.cantrill.io), extraídas de las notas de `raw/notas curso mejorado/`. Cada demo linkea a la página wiki relacionada. El LLM lo actualiza cuando se ingestan notas nuevas con demos.
 
-**Última actualización:** 2026-10-18
-**Total de demos:** 88
+**Última actualización:** 2026-11-16
+**Total de demos:** 112
 
 ---
 
@@ -170,6 +170,50 @@
 | CatPipeline Stage 4 — deploy our container w/ CodeDeploy — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/40856338 | [[CodeDeploy]] |
 | CatPipeline Stage 5 — cleanup | https://learn.cantrill.io/courses/1101194/lectures/40856339 | [[ci-cd]] |
 
+## APIs y API Gateway (módulo 16)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| API Gateway and Lambda | https://learn.cantrill.io/courses/1101194/lectures/30250385 | [[APIGateway]] |
+| OpenAPI & Swagger | https://learn.cantrill.io/courses/1101194/lectures/30237671 | [[APIGateway]] |
+| API Gateway integrations: Mock, Lambda y AWS Service | https://learn.cantrill.io/courses/1101194/lectures/45851105 | [[api-gateway-integrations]] |
+
+## Elastic Beanstalk (módulo 17)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| Elastic Beanstalk application & environment | https://learn.cantrill.io/courses/1101194/lectures/30237855 | [[ElasticBeanstalk]] |
+| Add additional environment and config options | https://learn.cantrill.io/courses/1101194/lectures/30237857 | [[ElasticBeanstalk]] |
+| Deployment | https://learn.cantrill.io/courses/1101194/lectures/30237859 | [[beanstalk-deployment-policies]] |
+| Cloning environment | https://learn.cantrill.io/courses/1101194/lectures/30379868 | [[ElasticBeanstalk]] |
+| Deployment en Docker | https://learn.cantrill.io/courses/1101194/lectures/30380194 | [[ElasticBeanstalk]] |
+
+## NoSQL, DynamoDB y Athena (módulo 18)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| DynamoDB triggers using Lambda | https://learn.cantrill.io/courses/1101194/lectures/45004541 | [[dynamodb-streams]] |
+| Athena and large datasets — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/45240132 | [[Athena]] |
+| Athena and large datasets — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/45240141 | [[Athena]] |
+
+## Application Services, Event-Driven y Serverless (módulo 19)
+
+| Demo | Link | Página wiki |
+|---|---|---|
+| Automated EC2 control using Lambda and events — Part 1 | https://learn.cantrill.io/courses/1101194/lectures/27831572 | [[EventBridge]] |
+| Automated EC2 control using Lambda and events — Part 2 | https://learn.cantrill.io/courses/1101194/lectures/29902954 | [[EventBridge]] |
+| Build a serverless app (Pet-Cuddle-O-Tron) — Part 1 | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/27831629 | [[StepFunctions]] |
+| Build a serverless app (Pet-Cuddle-O-Tron) — Part 2 | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/27831630 | [[StepFunctions]] |
+| Build a serverless app (Pet-Cuddle-O-Tron) — Part 3 | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/27831632 | [[StepFunctions]] |
+| Build a serverless app (Pet-Cuddle-O-Tron) — Part 4 | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/27831633 | [[StepFunctions]] |
+| Build a serverless app (Pet-Cuddle-O-Tron) — Part 5 | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/27831634 | [[StepFunctions]] |
+| Build a serverless app (Pet-Cuddle-O-Tron) — Part 6 | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/27831636 | [[StepFunctions]] |
+| Using Web Identity Federation — Part 1: Provision the environment and review tasks | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/30268150 | [[Cognito]] |
+| Using Web Identity Federation — Part 2: Create Google API Project & Client ID | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/30290120 | [[Cognito]] |
+| Using Web Identity Federation — Part 3: Create Cognito Identity Pool | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/30290121 | [[Cognito]] |
+| Using Web Identity Federation — Part 4: Update App Bucket & Test Application | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/30290123 | [[Cognito]] |
+| Using Web Identity Federation — Part 5: Cleanup the account | https://learn.cantrill.io/courses/aws-certified-developer-associate/lectures/30290125 | [[Cognito]] |
+
 ---
 
 ## Demos pendientes según las notas
@@ -195,3 +239,11 @@ Del módulo 13 (Route 53 y CloudFront), ninguna demo trae pasos transcritos: son
 Del módulo 14 (Lambda), la demo de **Lambda en VPC con EFS (TheCatAPI)** tiene **el lab completo** transcrito: stages 1A–1K, CloudFormation de 1 clic, EFS access point, red de la función, código Python y schedule de EventBridge (ver [[14.06 Demostración - Lambda en VPC con EFS (TheCatAPI)]]). La de **monitoring** trae las capturas descritas; la de **layers** empieza a la mitad de la clase.
 
 Del módulo 15 (CI/CD), la serie **CatPipeline** (stages 0–5) tiene **todos los pasos** transcritos en un solo archivo: SSH key de CodeCommit, ECR, build project, inline policy, los dos buildspecs, el pipeline, ALB, cluster Fargate, task definition, service y deploy stage (ver [[15.06 Demostración - CatPipeline]]). El **Stage 5 (cleanup)** solo tiene el link. La demo de **CodeCommit** se apoya en capturas de la consola (ver [[15.02 AWS CodeCommit]]).
+
+Del módulo 16 (API Gateway), la demo de **integraciones Mock, Lambda y AWS Service** tiene **el lab completo** transcrito: topic SNS, función `api-return-ip`, los tres resources, el IAM role para SNS, el mapeo de query strings y las tres formas de probar (curl, consola, Postman) (ver [[16.16 Demostración - API Gateway integrations (Mock, Lambda y AWS Service)]]). Falta una captura (`Pasted image 20261020000508.png`, el test por consola): está referenciada en la nota pero no existe en `raw/assets/`. Las de **API Gateway and Lambda** y **OpenAPI** traen capturas descritas.
+
+Del módulo 17 (Elastic Beanstalk), ninguna demo trae pasos transcritos: son solo links; la de deployment se apoya en la teoría de cada policy ([[17.07 Deployment Policies — Overview]]).
+
+Del módulo 18 (NoSQL), la demo de **DynamoDB triggers** tiene **el lab completo** transcrito: tabla `cat-adoption` con GSI, carga y query por índice, SNS, la Lambda en Python, el stream `NEW_IMAGE` y el cleanup (ver [[18.14 Demostración - DynamoDB triggers con Lambda]]). La de **Athena** trae los comandos SQL de la demo (ver [[18.20 Amazon Athena 101]]).
+
+Del módulo 19 (Application Services), ninguna demo trae pasos transcritos. **Pet-Cuddle-O-Tron** (6 partes) tiene la arquitectura descrita en dos diagramas, el simplificado y el completo con Wait, Choice y Parallel (ver [[19.23 Step Functions — Ejemplo de arquitectura]] y [[19.29 Demostración - Serverless app (Pet-Cuddle-O-Tron)]]). **Web Identity Federation** (5 partes) trae el flujo de 7 pasos y una captura descrita por stage (ver [[19.37 Demostración - Web Identity Federation]]). La de **control de EC2 con Lambda y EventBridge** solo tiene los dos links. Ojo: Pet-Cuddle-O-Tron y Web Identity Federation usan la URL del curso `aws-certified-developer-associate`, no el `1101194` del resto.

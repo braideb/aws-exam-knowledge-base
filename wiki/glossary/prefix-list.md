@@ -13,7 +13,7 @@ updated: 2026-10-18
 
 ## Definición
 
-En vez de escribir a mano las decenas de rangos públicos que usa un servicio en una región, referenciás una prefix list. Las **managed prefix lists de AWS** representan servicios (S3, DynamoDB) y AWS las mantiene actualizada sola; también podés crear las tuyas (*customer-managed*) para agrupar, por ejemplo, los rangos de tus oficinas.
+En vez de escribir a mano las decenas de rangos públicos que usa un servicio en una región, referenciás una prefix list. Las **managed prefix lists de AWS** representan servicios (S3, [[DynamoDB]]) y AWS las mantiene actualizada sola; también podés crear las tuyas (*customer-managed*) para agrupar, por ejemplo, los rangos de tus oficinas.
 
 ## Dónde aparece
 

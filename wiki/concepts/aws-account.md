@@ -31,7 +31,7 @@ Las identidades que creás **arrancan sin ningún permiso**: todo se concede exp
 1. Activarle **MFA** de inmediato.
 2. **No usarlo** para el día a día → crear un IAM admin y trabajar con ese.
 3. **No crearle access keys.**
-4. Reservarlo solo para tareas que lo exigen: cerrar la cuenta, cambiar **nombre de cuenta / email raíz / password del root**, cambiar método de pago o plan de soporte, activar **MFA Delete** en S3, **restaurar los permisos del único IAM admin bloqueado**, **corregir una bucket policy (o de SQS) que deniega el acceso a todos los principals**, habilitar acceso IAM a Billing, ver ciertas **facturas e información fiscal**, registrarse como seller del RI Marketplace.
+4. Reservarlo solo para tareas que lo exigen: cerrar la cuenta, cambiar **nombre de cuenta / email raíz / password del root**, cambiar método de pago o plan de soporte, activar **MFA Delete** en S3, **restaurar los permisos del único IAM admin bloqueado**, **corregir una bucket policy (o de [[SQS]]) que deniega el acceso a todos los principals**, habilitar acceso IAM a Billing, ver ciertas **facturas e información fiscal**, registrarse como seller del RI Marketplace.
 5. Configurar los **contactos alternativos** de la cuenta (billing, operations, security) — las alertas críticas no deben depender de una sola casilla.
 6. Poner una **alarma de [[CloudTrail]] + [[CloudWatch]] sobre el login del root**: si el root se loguea y no fuiste vos, es un incidente de seguridad.
 

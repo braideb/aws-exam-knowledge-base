@@ -50,7 +50,7 @@ Registry (1 público + 1 privado por cuenta)
 | Image scanning | **Basic** o **Enhanced**. Enhanced usa **Amazon Inspector**: detecta problemas del OS **y** de los paquetes de software, layer por layer |
 | Métricas | [[near-real-time\|Near real-time]] en [[CloudWatch]] (autenticación, push/pull) |
 | Auditoría | Toda la API en [[CloudTrail]] |
-| Eventos | A [[EventBridge]], para workflows event-driven sobre images |
+| Eventos | A [[EventBridge]], para workflows [[event-driven-architecture\|event-driven]] sobre images |
 | Replicación | **Cross-region** y **cross-account** |
 | Lifecycle policies | Borran images automáticamente (sin tag, o las más viejas pasado un número) para no pagar storage de más |
 

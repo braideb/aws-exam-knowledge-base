@@ -31,7 +31,7 @@ La VPC en sí **no tiene costo**; se cobran algunos componentes (NAT gateways, I
 
 | | Default VPC | Custom VPC |
 |---|---|---|
-| Cantidad | **1 por region** máx | **5 por region** (soft limit, ampliable a cientos) |
+| Cantidad | **1 por region** máx | **5 por region** ([[soft-limit\|soft limit]], ampliable a cientos) |
 | CIDR | Siempre `172.31.0.0/16` | Lo elegís |
 | Subnets | Una por AZ, **públicas** | Las creás vos (arrancan privadas) |
 | IGW + route `0.0.0.0/0` | Preconfigurados | Manual |
@@ -163,7 +163,7 @@ En **toda** subnet AWS reserva las **primeras 4 y la última**. En `10.16.16.0/2
 
 - Componente **region resilient**, escalado horizontalmente y redundante: **no es cuello de botella ni punto de falla**. Soporta IPv4 e IPv6. **Gratis** (se paga la transferencia de datos).
 - **1 VPC ↔ 0 o 1 IGW; 1 IGW ↔ 0 o 1 VPC.** Se puede crear sin asociar.
-- Hace de gateway entre la VPC y la **internet / AWS Public Zone** (S3, SQS, SNS… vía endpoints públicos).
+- Hace de gateway entre la VPC y la **internet / AWS Public Zone** (S3, [[SQS]], [[SNS]]… vía endpoints públicos).
 
 **Receta de una public subnet** (6 pasos del curso):
 1. Crear el IGW.
@@ -239,7 +239,7 @@ Recorrido de un paquete desde una private subnet: la instancia envía con su IP 
 
 > ⚠️ Outdated (curso): la **tabla** NAT instance vs NAT Gateway del curso todavía dice "escala hasta 45 Gbps" (el cuerpo de la nota ya se corrigió a 100 Gbps) → la doc actual dice 5 Gbps con escalado automático a 100 Gbps. La versión vieja de la nota decía que era "el único servicio que usa Elastic IPs" → falso, también se asocian a instancias y ENIs (ya corregido en el curso). "El NAT GW es AZ resilient y hay que poner uno por AZ" → sigue valiendo para el **zonal**, pero ahora existe el **regional**.
 
-> Regla de decisión del curso: **salida a internet** desde una private subnet → NAT. Si lo que hay del otro lado son **servicios de AWS** (S3, DynamoDB…) → casi siempre **VPC endpoint**, no NAT.
+> Regla de decisión del curso: **salida a internet** desde una private subnet → NAT. Si lo que hay del otro lado son **servicios de AWS** (S3, [[DynamoDB]]…) → casi siempre **VPC endpoint**, no NAT.
 
 **IPv6 y NAT**
 - Las IPv6 de AWS son públicamente enrutables → **no hace falta NAT** para IPv6.
@@ -271,7 +271,7 @@ Desarrollado en [[vpc-endpoints]] y [[gateway-vs-interface-endpoint]].
 
 ### Ver el tráfico: VPC Flow Logs
 
-Los [[vpc-flow-logs|VPC Flow Logs]] capturan **metadatos** (no el payload) del tráfico IP a nivel VPC, subnet o [[eni|ENI]], con la acción `ACCEPT`/`REJECT`. Destinos: CloudWatch Logs, S3 o Kinesis Data Firehose. Son **la** herramienta para diagnosticar tráfico bloqueado; para ver el contenido de los paquetes hace falta [[traffic-mirroring|Traffic Mirroring]].
+Los [[vpc-flow-logs|VPC Flow Logs]] capturan **metadatos** (no el payload) del tráfico IP a nivel VPC, subnet o [[eni|ENI]], con la acción `ACCEPT`/`REJECT`. Destinos: CloudWatch Logs, S3 o [[Kinesis]] Data Firehose. Son **la** herramienta para diagnosticar tráfico bloqueado; para ver el contenido de los paquetes hace falta [[traffic-mirroring|Traffic Mirroring]].
 
 ### Lambda dentro de la VPC
 

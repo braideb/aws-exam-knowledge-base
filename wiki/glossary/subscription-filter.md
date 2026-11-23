@@ -13,7 +13,7 @@ updated: 2026-09-24
 
 ## Definición
 
-Se define **por log group** con: un **pattern** (qué eventos), el **ARN del destino**, la **distribution** y el **IAM role** que usa CloudWatch Logs para escribir. Destinos: **[[Lambda]]**, **Kinesis Data Streams**, **Firehose** u **OpenSearch**. Máx **2 por log group**. No confundir con el [[metric-filter]]: ese convierte logs en **métricas**; el subscription filter **entrega los logs** a otro lado.
+Se define **por log group** con: un **pattern** (qué eventos), el **ARN del destino**, la **distribution** y el **IAM role** que usa CloudWatch Logs para escribir. Destinos: **[[Lambda]]**, **[[Kinesis]] Data Streams**, **Firehose** u **OpenSearch**. Máx **2 por log group**. No confundir con el [[metric-filter]]: ese convierte logs en **métricas**; el subscription filter **entrega los logs** a otro lado.
 
 ## Dónde aparece
 

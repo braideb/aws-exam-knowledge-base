@@ -30,7 +30,7 @@ Un behaviour de [[CloudFront]] con un **signer** (trusted key group, o el legacy
 - Distribuir contenido privado **a escala, con caché** → CloudFront (URL o cookie). Acceso puntual **directo a S3**, o permitir un **upload** → **S3 presigned URL**.
 - Criterio legacy que ya no aplica: las **RTMP distributions**, discontinuadas en 2020, no admitían cookies. Solo sirve para reconocer preguntas viejas.
 
-Flujo típico del curso: login vía API Gateway + [[Lambda]] → una **Lambda de firma** genera la cookie → la app pide las imágenes con la cookie → CloudFront valida → origin fetch. La private key se guarda en [[SecretsManager]] y se usa el CloudFront signer del SDK.
+Flujo típico del curso: login vía [[APIGateway|API Gateway]] + [[Lambda]] → una **Lambda de firma** genera la cookie → la app pide las imágenes con la cookie → CloudFront valida → origin fetch. La private key se guarda en [[SecretsManager]] y se usa el CloudFront signer del SDK.
 
 > **Ojo:** el behaviour privado protege la **entrega**, pero el **origin también tiene que estar cerrado** (OAC/OAI). Si no, alguien puede ir directo al bucket.
 

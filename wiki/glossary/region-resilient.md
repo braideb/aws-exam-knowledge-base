@@ -15,7 +15,7 @@ updated: 2026-10-05
 
 Servicio que replica automáticamente entre las Availability Zones de su region. Opera mientras quede al menos una AZ sana, pero si cae la region entera, el servicio cae con ella. Su [[blast-radius]] es **la region**.
 
-Ejemplos: [[S3]], DynamoDB, [[VPC]], ELB, [[RDS]] [[multi-az|Multi-AZ]].
+Ejemplos: [[S3]], [[DynamoDB]], [[VPC]], ELB, [[RDS]] [[multi-az|Multi-AZ]].
 
 ## Dónde aparece
 

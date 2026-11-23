@@ -3,8 +3,8 @@ title: Point-in-time recovery (PITR)
 category: glossary
 tags: [backups, rds, aurora, dr]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/10 Databases (SQL)/10.08 RDS Backups y Restore.md", "raw/doc oficial/Restoring a DB instance to a specified time for Amazon RDS - Amazon Relational Database Service.md"]
-updated: 2026-10-05
+sources: ["raw/notas curso mejorado/10 Databases (SQL)/10.08 RDS Backups y Restore.md", "raw/doc oficial/Restoring a DB instance to a specified time for Amazon RDS - Amazon Relational Database Service.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.04 Backups y consideraciones para el examen.md"]
+updated: 2026-10-26
 ---
 
 # Point-in-time recovery (PITR)
@@ -20,6 +20,7 @@ updated: 2026-10-05
 - [[RDS]] — automated backups, retención de 0 a 35 días
 - [[rds-automated-backups-vs-snapshots]]
 - [[Aurora]] — mismo modelo, más el backtrack como alternativa in-place
+- [[DynamoDB]] — PITR por tabla, off por default, 35 días (configurable 1–35), restaura a una tabla nueva
 - También en: [[ha-ft-dr]] · [[rds-ha-options]] · [[databases-on-ec2]] · [[databases-cheat-sheet]]
 
 ## Dato de examen

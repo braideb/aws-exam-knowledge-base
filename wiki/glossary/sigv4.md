@@ -4,7 +4,7 @@ category: glossary
 tags: [iam, seguridad, api, s3, rds]
 exam: [DVA-C02, SAA-C03, DOP-C02]
 sources: ["raw/doc oficial/IAM database authentication for MariaDB, MySQL, and PostgreSQL - Amazon Relational Database Service.md", "raw/notas curso mejorado/04 S3/04.11 S3 Presigned URLs.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.09 Lambda y ALB Integration.md"]
-updated: 2026-10-18
+updated: 2026-10-26
 ---
 
 # SigV4 (Signature Version 4)
@@ -21,6 +21,8 @@ El cliente (CLI, SDK) calcula localmente una firma criptográfica de la request 
 - [[S3]] — presigned URLs
 - [[RDS]] — `generate-db-auth-token`
 - [[Lambda]] — Function URLs con auth type `AWS_IAM` exigen requests firmados con SigV4
+- [[api-gateway-security]] — IAM authorization en [[APIGateway|API Gateway]]
+- [[rest-vs-http-vs-websocket-api]] — el backend firma el POST a `@connections` en WebSocket
 - También en: [[presigned-url]]
 
 ## Dato de examen

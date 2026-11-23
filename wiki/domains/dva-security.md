@@ -4,7 +4,7 @@ category: domain
 tags: [dva-c02, security, iam, cifrado, autenticacion]
 exam: [DVA-C02]
 sources: ["https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"]
-updated: 2026-10-18
+updated: 2026-11-16
 ---
 
 # DVA-C02 · Dominio 2 — Security
@@ -57,6 +57,12 @@ Implementar autenticación/autorización para las apps (IAM, roles, [[federation
 | **Permisos de Lambda**: execution role vs resource policy, cross-account, `SourceArn`/`SourceAccount` contra el [[confused-deputy]] | [[execution-role-vs-resource-policy]] | ✅ curso |
 | Variables de entorno cifradas (KMS, encryption helpers) vs Secrets Manager / Parameter Store | [[Lambda]] | ✅ curso |
 | Secretos en el pipeline (`env.secrets-manager`), protección de branches en CodeCommit, KMS CMK para artifacts cross-account | [[CodeBuild]], [[CodeCommit]], [[CodePipeline]] | ✅ agregado DVA |
+| **Autenticación y autorización de APIs** (Task 1): IAM (SigV4), resource policies, Lambda authorizers (TOKEN vs REQUEST, caché de la policy), Cognito User Pool / JWT authorizers, API keys que **no** son seguridad, mTLS | [[api-gateway-security]] | ✅ agregado DVA (módulo 16) |
+| **Usuarios de la app con Cognito** (Task 1): user pools (registro, login, MFA, [[jwt\|JWT]], Lambda triggers) vs identity pools (credenciales temporales de un IAM role, invitados, `${cognito-identity.amazonaws.com:sub}`), web identity federation | [[Cognito]], [[cognito-user-pools-vs-identity-pools]] | ✅ curso + agregado DVA (módulo 19) |
+| **Permisos entre servicios de mensajería**: queue policy para el [[fanout]] SNS → SQS, claves KMS de colas y streams, resource policy vs IAM role en los targets de EventBridge | [[SNS]], [[SQS]], [[EventBridge]] | ✅ agregado DVA (módulo 19) |
+| Permisos de [[APIGateway\|API Gateway]]: `execute-api:Invoke` del caller vs role que asume API Gateway vs resource policy de Lambda (por alias con stage variables) | [[api-gateway-integrations]], [[api-gateway-stages-and-deployments]] | ✅ |
+| **Acceso fino a datos**: `dynamodb:LeadingKeys` (cada usuario solo sus items), cifrado de [[DynamoDB]] (owned / managed / CMK), gateway endpoint | [[DynamoDB]] | ✅ agregado DVA |
+| Roles de [[ElasticBeanstalk\|Elastic Beanstalk]] (service role vs instance profile) y secretos fuera de `.ebextensions` | [[ElasticBeanstalk]], [[elastic-beanstalk-customization]] | ✅ curso + agregado DVA |
 
 ## Servicios más importantes para este dominio
 
@@ -70,9 +76,16 @@ Implementar autenticación/autorización para las apps (IAM, roles, [[federation
 
 > 🔐 **El gotcha del módulo 10:** IAM DB auth **autentica pero no autoriza**: los permisos dentro de la base siguen siendo del usuario local. El cifrado de RDS se elige **al crear** y no se activa después: snapshot → copia cifrada → restore. Y un snapshot cifrado con la **AWS managed key** no se puede compartir con otra cuenta. Ver [[RDS]] y [[SecretsManager]].
 
-> ⚠️ **Huecos pendientes de ingest**: **Cognito** (User Pools vs Identity Pools — muy preguntado en DVA). *ACM salió de esta lista con el módulo 13 (2026-10-18), y Secrets Manager con el módulo 10.* El dominio con mejor cobertura actual de la wiki.
+> ⚠️ **Huecos pendientes de ingest** (actualizado 2026-11-16): ~~Cognito~~ *(módulo 19: [[Cognito]] y [[cognito-user-pools-vs-identity-pools]])*. No quedan servicios del dominio sin página; lo pendiente es **contraste con doc oficial** de Cognito, Lambda y API Gateway. *ACM salió de esta lista con el módulo 13 (2026-10-18), y Secrets Manager con el módulo 10.* El dominio con mejor cobertura actual de la wiki.
 
 > 🔐 **El gotcha de seguridad de los módulos 13–15:**
 > - En [[Lambda]], el **execution role** dice qué puede hacer la función y la **resource policy** dice quién la invoca. S3 events → resource policy; leer SQS → execution role.
 > - En [[CloudFront]], el certificado de ACM va en **us-east-1**, ningún certificado puede ser **self-signed**, y el bucket se cierra con **OAC**.
 > - En el pipeline, los secretos **nunca** van en texto plano en el buildspec.
+
+> 🔐 **El gotcha de seguridad de los módulos 16–18:**
+> - En [[APIGateway]], las **API keys no autentican**: identifican al cliente para usage plans. Autenticar es IAM, un Lambda authorizer o Cognito. Y con la caché del authorizer activa, la policy tiene que cubrir **todos** los methods o aparecen 403 "al azar".
+> - En [[ElasticBeanstalk]], la app obtiene permisos por el **instance profile**, nunca con access keys; los secretos van en Secrets Manager / Parameter Store, no en `.ebextensions`.
+> - En [[DynamoDB]], el aislamiento por usuario es **IAM + `dynamodb:LeadingKeys`**, sin código.
+
+> **Lo que aporta el módulo 19 (Cognito):** la pregunta más frecuente del Task 1 se resuelve con una frase: **el user pool te loguea y te da un JWT; el identity pool cambia ese token (o uno de Google) por credenciales de AWS**. API Gateway acepta el JWT; S3 y DynamoDB, no. Para "cada usuario solo en su carpeta", identity pool + `${cognito-identity.amazonaws.com:sub}`.

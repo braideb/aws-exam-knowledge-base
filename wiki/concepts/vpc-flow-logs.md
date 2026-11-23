@@ -3,8 +3,8 @@ title: VPC Flow Logs
 category: concept
 tags: [vpc, networking, troubleshooting, observabilidad, seguridad]
 exam: [DVA-C02, SAA-C03, DOP-C02]
-sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.10 VPC Flow Logs.md", "raw/notas curso mejorado/07 Monitoring and logging/07.08 VPC Flow Logs.md"]
-updated: 2026-09-24
+sources: ["raw/notas curso mejorado/05 Virtual private cloud (VPC) Basics/05.10 VPC Flow Logs.md", "raw/notas curso mejorado/07 Monitoring and logging/07.08 VPC Flow Logs.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.20 Amazon Athena 101.md"]
+updated: 2026-10-26
 ---
 
 # VPC Flow Logs
@@ -30,8 +30,8 @@ Cada flow log se configura para capturar el tráfico **ACCEPTED**, **REJECTED** 
 ### Destinos
 
 - **CloudWatch Logs** → [[CloudWatchLogs]] — para alarmas y métricas (con [[metric-filter|metric filters]]) o búsquedas con Logs Insights.
-- **S3** → [[S3]] — archivado barato y consultas puntuales con **Athena** (SQL, se paga por dato leído). Athena **no es un destino**: consulta lo que ya está en S3.
-- **Firehose** (Amazon Data Firehose, ex Kinesis Data Firehose) — análisis [[near-real-time|casi en tiempo real]] o envío a un tercero. *(El curso en 07.08 menciona solo S3 y CloudWatch Logs; Firehose se agregó después.)*
+- **S3** → [[S3]] — archivado barato y consultas puntuales con **[[Athena]]** (SQL, se paga por dato leído). Athena **no es un destino**: consulta lo que ya está en S3.
+- **Firehose** (Amazon Data Firehose, ex [[Kinesis]] Data Firehose) — análisis [[near-real-time|casi en tiempo real]] o envío a un tercero. *(El curso en 07.08 menciona solo S3 y CloudWatch Logs; Firehose se agregó después.)*
 
 ### Alcance y ciclo de vida
 

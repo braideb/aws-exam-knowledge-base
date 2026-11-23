@@ -3,8 +3,8 @@ title: AWS X-Ray
 category: service
 tags: [x-ray, tracing, observabilidad, microservices, troubleshooting]
 exam: [DVA-C02, DOP-C02]
-sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.07 AWS X-Ray — Service Map.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/07 Monitoring and logging/07.07 AWS X-Ray — Service Map.md", "raw/notas curso mejorado/14 Lambda en profundidad/14.05 Monitoring, Logging y Tracing.md", "raw/notas curso mejorado/16 APIs y API Gateway/16.13 Monitoreo y logging.md", "raw/notas curso mejorado/17 Elastic Beanstalk/17.20 Extra para el DVA.md"]
+updated: 2026-10-26
 ---
 
 # AWS X-Ray
@@ -17,7 +17,7 @@ El servicio de **[[distributed-tracing|distributed tracing]]** de AWS: sigue cad
 
 ## Casos de uso
 
-- "¿En qué servicio se pierde el tiempo de esta request?" — latencia en cadenas API Gateway → Lambda → DynamoDB.
+- "¿En qué servicio se pierde el tiempo de esta request?" — latencia en cadenas [[APIGateway|API Gateway]] → Lambda → [[DynamoDB]].
 - Encontrar qué dependencia devuelve errores (4xx/5xx, [[throttling]]) dentro de una arquitectura de microservicios.
 - Ver el **mapa** real de dependencias de una aplicación.
 - Rastrear **una request individual** — lo que no se puede hacer con una métrica sin caer en [[high-cardinality|alta cardinalidad]].
@@ -50,9 +50,9 @@ El servicio de **[[distributed-tracing|distributed tracing]]** de AWS: sigue cad
 | **EC2** | Instalar el **X-Ray daemon/agent** + SDK en la app |
 | **[[ECS]]** | Daemon como contenedor en la task ([[sidecar]]); permisos en el [[task-role\|task role]] |
 | **Lambda** | Toggle **Active tracing** |
-| **Elastic Beanstalk** | Daemon **preinstalado**, se activa en la config |
+| **[[ElasticBeanstalk\|Elastic Beanstalk]]** | Daemon **preinstalado**, se activa en la config |
 | **API Gateway** | Opción **por stage** |
-| **SNS / SQS** | SNS soporta active tracing; SQS propaga el trace header |
+| **[[SNS]] / [[SQS]]** | SNS soporta active tracing; SQS propaga el trace header |
 
 En **todos** los casos hacen falta **permisos IAM** para enviar datos: `xray:PutTraceSegments` y `xray:PutTelemetryRecords` (managed policy `AWSXRayDaemonWriteAccess`) en el [[instance-profile|instance role]] o [[execution-role|execution role]].
 
@@ -69,6 +69,8 @@ En **todos** los casos hacen falta **permisos IAM** para enviar datos: `xray:Put
 - [[CloudWatch]] — las trazas se consultan desde la consola de CloudWatch, junto a métricas y logs.
 - [[Lambda]] — el caso más preguntado: **active tracing** (`--tracing-config Mode=Active`), Lambda corre el daemon por vos; el execution role necesita `AWSXRayDaemonWriteAccess`; variables `_X_AMZN_TRACE_ID`, `AWS_XRAY_DAEMON_ADDRESS`, `AWS_XRAY_CONTEXT_MISSING`. Para la traza punta a punta, activar tracing también en el servicio que invoca (API Gateway) *(módulo 14, [[14.05 Monitoring, Logging y Tracing]])*.
 - [[EC2]] — requiere daemon + IAM role (igual que el CloudWatch Agent).
+- [[APIGateway]] — tracing por stage, **solo en REST APIs** (API Gateway → Lambda → DynamoDB).
+- [[ElasticBeanstalk]] — `XRayEnabled: true` levanta el daemon (UDP 2000), pero igual hay que instrumentar el código y dar permisos al instance profile.
 - [[dva-troubleshooting]] — la Task 2 del dominio pide explícitamente **annotations para tracing**.
 
 ## Gotchas y trampas del examen

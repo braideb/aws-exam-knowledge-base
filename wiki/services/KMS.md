@@ -98,7 +98,7 @@ Tercer mecanismo de autorización (además de key policy e IAM policies): un **g
 
 ### Multi-Region Keys
 
-Claves **relacionadas** en distintas regiones con el **mismo key ID y mismo material** (prefijo `mrk-`): cifrás en una region y descifrás en otra **sin llamada cross-region ni re-cifrado**. Casos de uso: **DR**, datos globales (ej. DynamoDB global tables con cifrado client-side), firmas distribuidas, apps activo-activo.
+Claves **relacionadas** en distintas regiones con el **mismo key ID y mismo material** (prefijo `mrk-`): cifrás en una region y descifrás en otra **sin llamada cross-region ni re-cifrado**. Casos de uso: **DR**, datos globales (ej. [[DynamoDB]] global tables con cifrado client-side), firmas distribuidas, apps activo-activo.
 
 - **No son globales**: creás una **primary** y la **replicás** explícitamente a regiones elegidas (misma partición). AWS nunca replica por su cuenta. **No se puede convertir** una single-region key existente en multi-region (ni al revés).
 - Cada réplica es una **clave completa e independiente**: key policy, grants, aliases, tags y estado enabled/disabled son **propiedades independientes**; key ID, material, spec/usage y rotación son **compartidas**.

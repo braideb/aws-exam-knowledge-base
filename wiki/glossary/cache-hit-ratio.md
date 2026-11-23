@@ -3,8 +3,8 @@ title: Cache hit ratio
 category: glossary
 tags: [cache, cloudfront, performance, cdn]
 exam: [DVA-C02, SAA-C03]
-sources: ["raw/notas curso mejorado/13 R53 y CloudFront/13.15 CloudFront Behaviours.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.16 TTL and Invalidations.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.25 Extra para el DVA.md"]
-updated: 2026-10-18
+sources: ["raw/notas curso mejorado/13 R53 y CloudFront/13.15 CloudFront Behaviours.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.16 TTL and Invalidations.md", "raw/notas curso mejorado/13 R53 y CloudFront/13.25 Extra para el DVA.md", "raw/notas curso mejorado/18 NoSQL Databases y DynamoDB/18.18 ElastiCache — Teoría y arquitectura.md"]
+updated: 2026-10-26
 ---
 
 # Cache hit ratio
@@ -19,6 +19,8 @@ updated: 2026-10-18
 
 - [[cloudfront-caching]] — cache key, TTL y policies
 - [[CloudFront]] — Origin Shield y regional edge caches
+- [[APIGateway]] — caching por stage (`CacheHitCount` / `CacheMissCount`)
+- [[ElastiCache]] y [[caching-strategies]] — muchos usuarios con el mismo patrón → muchos hits y la base no crece
 
 ## Dato de examen
 

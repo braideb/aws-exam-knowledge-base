@@ -13,7 +13,7 @@ updated: 2026-09-23
 
 ## Definición
 
-Es lo que hay por debajo de los **interface endpoints**: en vez de rutear hacia el servicio, AWS te coloca una interfaz de red con una IP de tu subnet, y el servicio queda accesible como si viviera en tu red. Como es una ENI, se protege con **security groups**. Sirve tanto para servicios de AWS (SQS, SNS, API Gateway…) como para servicios de terceros o propios publicados por otra cuenta.
+Es lo que hay por debajo de los **interface endpoints**: en vez de rutear hacia el servicio, AWS te coloca una interfaz de red con una IP de tu subnet, y el servicio queda accesible como si viviera en tu red. Como es una ENI, se protege con **security groups**. Sirve tanto para servicios de AWS ([[SQS]], [[SNS]], [[APIGateway|API Gateway]]…) como para servicios de terceros o propios publicados por otra cuenta.
 
 ## Dónde aparece
 
